@@ -79,6 +79,6 @@ Um modelo maior ou treinado pode ir melhor.
 4. Medir de novo os casos com o MCP, sem supor ganho.
 5. Validacao no Delphi: 20 casos (`docs/validacao-delphi.md`), **feito no Delphi 13**; falta mini sistema com telas e uma biblioteca aberta, 32 e 64 bits.
 6. Relatorio por modulo na linha de comando. **Feito** (`report.py`), testado no sistema de exemplo.
-7. Teste de estresse: sistemas gerados, com armadilhas em lugares conhecidos.
+7. Teste de estresse: sistemas gerados, com armadilhas em lugares conhecidos. **Feito** (`evals/stress`).
 8. Abbrevia 3.05 (Delphi 7): migrar com e sem o MCP e comparar.
 9. Publicacao no GitHub: testes automaticos, licenca e demonstracao.

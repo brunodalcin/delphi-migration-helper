@@ -1,0 +1,386 @@
+{
+ "traps": 28,
+ "found": 28,
+ "safe": 17,
+ "false_alarms": 3,
+ "snippets": [
+  {
+   "name": "write-pointer",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "write-first-char",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "read-char-buffer",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "read-into-string",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "move-named-size",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "byte-walk",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "compare-memory",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "fill-with-spaces",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "string-of-spaces",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "text-into-bytes",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "bytes-to-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "char-record-file",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "char-type-record",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "char-indexed-table",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "size-as-count",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "char-pointer-stride",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "nested-pointer-cast",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "plain-pointer-cast",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "field-pointer-cast",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast",
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "absolute-overlay",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "four-byte-pointers",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-stride"
+   ],
+   "right": true
+  },
+  {
+   "name": "copy-four-each",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-stride"
+   ],
+   "right": true
+  },
+  {
+   "name": "pointer-record-size",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "object-record-size",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "extended-in-file",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "extended-size"
+   ],
+   "right": true
+  },
+  {
+   "name": "tag-through-integer",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "tag-32bit"
+   ],
+   "right": true
+  },
+  {
+   "name": "pointer-as-parameter",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "register-assembly",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "inline-asm"
+   ],
+   "right": true
+  },
+  {
+   "name": "ansi-write",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "scaled-move",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "byte-buffer-write",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "short-string-record",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "ansi-char-record",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "digits-set",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "digit-value",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "native-cast",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "small-number-tag",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "tag-32bit"
+   ],
+   "right": false
+  },
+  {
+   "name": "number-in-list",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "integer-cast",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "clear-record",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "count-limited-copy",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "memory-only-char",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "words-in-comments",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "scaled-pointers",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "double-in-file",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  }
+ ]
+}

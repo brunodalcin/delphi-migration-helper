@@ -1,0 +1,13 @@
+{
+ "modules": 300,
+ "right": 300,
+ "wrong": {},
+ "summary": {
+  "passed": 25,
+  "failed": 41,
+  "compile error": 1,
+  "blocked": 70,
+  "untested": 141,
+  "check in Delphi": 22
+ }
+}

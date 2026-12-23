@@ -39,6 +39,7 @@ FILES = {
     "src/Menu.dfm": "object Menu: TMenu\n  object Ok: TButton\n    OnClick = OkClick\n  end\n"
                     "  object Lost: TLabel\n    OnClick = LostClick\n  end\nend\n",
     "src/UsesMenu.pas": unit("UsesMenu", "Menu"),
+    "src/Both.pas": unit("Both", "Menu, Broken"),
     "tests/TestGood.dpr": "program TestGood; uses Good; begin if Value <> 1 then Halt(1); end.",
     "tests/TestBad.dpr": "program TestBad; uses Bad; begin if Value <> 4 then begin "
                          "Writeln('wrong size ', ParamStr(0)); Halt(1); end; end.",
@@ -67,7 +68,7 @@ class ReportTest(unittest.TestCase):
         self.assertEqual({n: r["state"] for n, r in rows.items()}, {
             "Good": "passed", "Bad": "failed", "Broken": "compile error",
             "UsesBroken": "blocked", "Alone": "untested", "Menu": "check in Delphi",
-            "UsesMenu": "check in Delphi"})
+            "UsesMenu": "check in Delphi", "Both": "blocked"})
         self.assertEqual((rows["Bad"]["win32"], rows["Bad"]["win64"]), ("passed", "failed"))
         self.assertIn("wrong size TestBad.exe", rows["Bad"]["reason"])     # no private path
         self.assertIn("also fails in Delphi 7 mode", rows["Broken"]["reason"])

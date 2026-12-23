@@ -100,7 +100,8 @@ def build_units(builder, single, units, texts):
         queue = [root]
         while queue:
             for user in users[queue.pop()]:
-                if user not in states:
+                # A module with both problems is blocked, whichever the compiler meets first.
+                if user not in states or (state != DELPHI and states[user][0] == DELPHI):
                     states[user] = ((DELPHI, reason if "through" in reason
                                      else f"{reason}, through {root.stem}") if state == DELPHI
                                     else (BLOCKED, reason if state == BLOCKED

@@ -20,6 +20,8 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1] / "src"), str(HERE.parent)]
 from delphi_migration_helper.analyzer import RULES, analyze     # noqa: E402
 from delphi_migration_helper.compiler import find_fpc, run     # noqa: E402
+from delphi_migration_helper.project import Project     # noqa: E402
+from delphi_migration_helper.report import make_report     # noqa: E402
 
 ENDINGS = ("Pedido Cliente Nota Caixa Lote Fila Saldo Conta Rota Item Folha Grupo Venda Setor "
            "Turno Carga").split()
@@ -114,15 +116,57 @@ def analyze_all(name):
     return result
 
 
+def report_large(size=300):
+    """Hide the snippets in a large system and check the state the report gives every module."""
+    rng = random.Random(7)
+    snippets = [(s, s["name"].replace("-", "")) for n in ("snippets", "holdout") for s in load(n)]
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+        for part in ("src", "tests"):
+            (Path(temp) / part).mkdir()
+        expected = {}
+        for s, name in snippets:
+            (Path(temp) / f"src/{name}.pas").write_text(make_unit(name, s["code"], rng))
+            broken = s["name"] == "register-assembly"       # does not build for Win64
+            expected[name] = ("compile error" if broken else
+                              "failed" if s["kind"] == "trap" else "passed")
+            (Path(temp) / f"tests/Test_{name}.dpr").write_text(
+                f"program Test_{name}; {{$APPTYPE CONSOLE}} uses {name}; begin "
+                "if not Check then Halt(1); end.")
+        for i in range(size - len(snippets)):
+            uses, state = [f"Plain{j:03}" for j in rng.sample(range(i), min(i, 2))], "untested"
+            if i % 40 == 39:
+                uses, state = ["Forms"], "check in Delphi"
+            elif i % 40 == 19:
+                uses, state = ["registerassembly"], "blocked"
+            for state_below in ("blocked", "check in Delphi"):
+                if state == "untested" and state_below in (expected.get(u) for u in uses):
+                    state = state_below
+            expected[f"Plain{i:03}"] = state
+            text = make_unit(f"Plain{i:03}", "function Check: Boolean;\nbegin\n"
+                             "  Result := True;\nend;", rng)
+            (Path(temp) / f"src/Plain{i:03}.pas").write_text(
+                text.replace("uses SysUtils", f"uses {', '.join(uses + ['SysUtils'])}"))
+        start = time.time()
+        report = make_report(Project(temp))
+        seconds = time.time() - start
+    got = {Path(m["module"]).stem: m["state"] for m in report["modules"]}
+    wrong = {n: [state, got.get(n)] for n, state in expected.items() if got.get(n) != state}
+    print(f"{len(expected) - len(wrong)}/{len(expected)} modules in the expected state, "
+          f"{seconds:.0f} s, {report['summary']}")
+    print("wrong:", wrong or "none")
+    return {"modules": len(expected), "right": len(expected) - len(wrong), "wrong": wrong,
+            "summary": report["summary"]}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=["validate", "analyze"])
+    parser.add_argument("action", choices=["validate", "analyze", "report"])
     parser.add_argument("--set", choices=["snippets", "holdout"], default="snippets")
     parser.add_argument("--json", metavar="FILE")
     args = parser.parse_args()
     if args.action == "validate":
         sys.exit(bool(validate(args.set)))
-    result = analyze_all(args.set)
+    result = report_large() if args.action == "report" else analyze_all(args.set)
     if args.json:
         Path(args.json).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8",
                                    newline="\n")

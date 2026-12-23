@@ -116,6 +116,24 @@ decisive document in every case, usually by reading all 18. The whole sample sys
 
 The server itself completed one migration in a real Claude Code session, on the sample system.
 
+### The analyzer misses traps it has not seen
+
+![Stress test of the analyzer](docs/charts/stress.svg)
+
+| Set | Traps found, before | Traps found, after | False alarms, before | False alarms, after |
+|---|---|---|---|---|
+| Used to improve the rules | 10/28 | 28/28 | 6/17 | 3/17 |
+| Held out | 3/14 | 10/14 | 4/8 | 3/8 |
+
+Every trap was first proven with Free Pascal: it works in old mode and breaks in Unicode or 64-bit
+mode. The first set was committed before the analyzer ran on it, and the held-out set before any
+rule changed. The held-out number is the one to trust, with a caveat: the same author wrote the
+rules and both sets.
+
+In a generated system of 300 modules, the module report gave all 300 the expected state in about
+20 seconds. The first run got 275: modules with two problems at once were reported as one or the
+other depending on the order, which is now fixed.
+
 ### Semantic search did not help
 
 ![Search comparison](docs/charts/search.svg)
@@ -135,7 +153,7 @@ solutions, not the answers Claude gave.
 - Free Pascal only approximates Delphi. Screens, BDE and third-party components need Delphi itself.
 - The Community Edition has no command line compiler, so the Delphi step is done in the IDE.
 - The cases are small and synthetic, written by one Claude model and solved by another.
-- The analyzer matches patterns, and was written knowing these cases.
+- The analyzer guesses types from one unit at a time and misses traps. No findings does not mean safe.
 - Passing 20 of 20 does not show that migrating a real system this way is safe.
 
 Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md).
@@ -147,6 +165,9 @@ python -m unittest discover -s tests        # server and report
 python evals/validate.py                    # each case worked before, breaks now, can be solved
 python evals/validate.py --set hard
 python evals/analyzer_check.py              # does analyze point at the known traps?
+python evals/stress/stress.py validate      # prove the stress snippets (--set holdout)
+python evals/stress/stress.py analyze       # what the analyzer misses (--set holdout)
+python evals/stress/stress.py report        # module report on 300 generated modules
 python evals/sample_report.py               # data for the module chart
 python evals/charts.py                      # draw the charts from the result files
 python delphi/generate.py --check           # the 20 cases in one program, with Free Pascal

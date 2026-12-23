@@ -113,7 +113,23 @@ def retrieval():
                 "better.")
 
 
-CHARTS = {"modules": modules, "delphi13": delphi, "search": retrieval}
+def stress():
+    get = lambda name: json.loads((ROOT / f"evals/stress/{name}.json").read_text("utf-8"))
+    groups = []
+    for heading, old, new in (("Set used to improve the rules", "first", "second"),
+                              ("Held-out set, measured once", "holdout-first", "holdout")):
+        old, new = get(old), get(new)
+        groups.append((f"{heading}: {new['traps']} traps", [
+            ("Rules before", round(100 * old["found"] / old["traps"]), False),
+            ("Rules after", round(100 * new["found"] / new["traps"]), True)]))
+    after = get("holdout")
+    return bars("On unseen traps, the analyzer still misses some", "Traps found, in percent. "
+                "Snippets proven with Free Pascal", groups, 100,
+                f"Held-out set: {after['traps'] - after['found']} of {after['traps']} traps missed, "
+                f"{after['false_alarms']} false alarms on {after['safe']} safe snippets.")
+
+
+CHARTS = {"stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():

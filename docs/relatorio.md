@@ -103,6 +103,26 @@ Rodamos os 20 casos no Delphi 13 Community Edition (compilador 37.0), em 23/12/2
 O que rodou aqui foram as soluções de referência. As respostas que o Claude deu nas etapas 1 e 2
 foram conferidas só no Free Pascal. Os resultados estão em [delphi/results](../delphi/results).
 
+## Teste de estresse da análise
+
+Escrevemos 45 trechos novos: 28 com armadilha e 17 seguros, mas parecidos. O Free Pascal provou cada
+um. Eles foram congelados em um commit antes de a análise rodar neles. Depois, um segundo conjunto,
+com 14 armadilhas e 8 trechos seguros, foi congelado antes de mudarmos qualquer regra.
+
+![Teste de estresse](charts/stress.svg)
+
+| Conjunto | Armadilhas achadas antes | Depois | Alarmes falsos antes | Depois |
+|---|---|---|---|---|
+| Usado para melhorar as regras | 10 de 28 | 28 de 28 | 6 de 17 | 3 de 17 |
+| Reservado, medido uma vez | 3 de 14 | 10 de 14 | 4 de 8 | 3 de 8 |
+
+- **O número confiável é o do conjunto reservado.** Mesmo ele é otimista, porque o mesmo autor
+  escreveu as regras e os dois conjuntos.
+- **A melhora veio de olhar o tipo declarado das variáveis**, e não só o texto da linha.
+- **As 4 falhas ficaram sem correção de propósito.** Corrigi-las agora estragaria a medida.
+- **O relatório por módulo acertou 300 de 300** em um sistema gerado. Na primeira vez foram 275: um
+  módulo com dois problemas ao mesmo tempo podia receber um estado ou outro, conforme a ordem.
+
 ## Como o RAG está hoje
 
 - **Embeddings:** fora da ferramenta. O código da comparação continua em `evals/retrieval`.

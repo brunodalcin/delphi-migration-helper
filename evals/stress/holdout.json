@@ -1,0 +1,188 @@
+{
+ "traps": 14,
+ "found": 10,
+ "safe": 8,
+ "false_alarms": 3,
+ "snippets": [
+  {
+   "name": "byte-array-view",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "buffer-write",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "variant-overlay",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "partial-move",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "fixed-size-clear",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "signature-compare",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "bytes-into-string",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "list-item-cast",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "own-class-cast",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "event-in-record",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "string-in-record",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "extended-size",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "extended-size"
+   ],
+   "right": true
+  },
+  {
+   "name": "shifted-index",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-stride"
+   ],
+   "right": true
+  },
+  {
+   "name": "address-in-array",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "ansi-buffer-read",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "enum-in-tag",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "first-letter-case",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "ansi-walk",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "byte-array-move",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "linked-list",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "extended-math",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "enum-cast",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  }
+ ]
+}
