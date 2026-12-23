@@ -27,8 +27,8 @@ MODES = {"old": ("i386", "win32", "delphi"), "new32": ("i386", "win32", "delphiu
          "new64": ("x86_64", "win64", "delphiunicode")}
 
 
-def load():
-    parts = re.split(r"^=== (\S+) (trap|safe)(?: (\w+))?\n", (HERE / "snippets.txt").read_text(),
+def load(name):
+    parts = re.split(r"^=== (\S+) (trap|safe)(?: (\w+))?\n", (HERE / f"{name}.txt").read_text(),
                      flags=re.M)
     return [dict(zip(("name", "kind", "breaks", "code"), parts[i:i + 4]))
             for i in range(1, len(parts), 4)]
@@ -48,8 +48,8 @@ def make_unit(name, code, rng):
             f"{{$ENDIF}};\n{extra}{code.strip()}\nend.\n")
 
 
-def validate():
-    snippets = load()
+def validate(name):
+    snippets = load(name)
     fpc = find_fpc()
 
     def one(job):
@@ -87,7 +87,42 @@ def validate():
     return bad
 
 
+def analyze_all(name):
+    """One snippet counts once. A trap is found when a finding of its kind is in its own code;
+    findings in Check, which is test code, do not count."""
+    rows = []
+    for s in load(name):
+        seen = []
+        for seed in range(5):       # other names and other code around it
+            unit = make_unit("Module", s["code"], random.Random(f"{s['name']}{seed}"))
+            last = unit[:unit.rindex("function Check")].count("\n")
+            first = unit[:unit.index("$ENDIF")].count("\n") + 1
+            seen.append(sorted({f.rule for f in analyze(unit) if first < f.line <= last}))
+        assert all(x == seen[0] for x in seen), f"{s['name']} depends on names: {seen}"
+        kinds = {RULES[r][0] for r in seen[0]}
+        rows.append({"name": s["name"], "kind": s["kind"], "breaks": s["breaks"],
+                     "rules": seen[0], "right": s["breaks"] in kinds if s["kind"] == "trap"
+                     else not seen[0]})
+    traps, safe = ([r for r in rows if r["kind"] == k] for k in ("trap", "safe"))
+    result = {"traps": len(traps), "found": sum(r["right"] for r in traps), "safe": len(safe),
+              "false_alarms": sum(not r["right"] for r in safe), "snippets": rows}
+    print(f"traps found: {result['found']}/{result['traps']}")
+    print("missed:", ", ".join(r["name"] for r in traps if not r["right"]) or "none")
+    print(f"false alarms: {result['false_alarms']}/{result['safe']}")
+    print("alarmed:", ", ".join(f"{r['name']} ({', '.join(r['rules'])})" for r in safe
+                                if not r["right"]) or "none")
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=["validate"])
-    sys.exit(bool(globals()[parser.parse_args().action]()))
+    parser.add_argument("action", choices=["validate", "analyze"])
+    parser.add_argument("--set", choices=["snippets", "holdout"], default="snippets")
+    parser.add_argument("--json", metavar="FILE")
+    args = parser.parse_args()
+    if args.action == "validate":
+        sys.exit(bool(validate(args.set)))
+    result = analyze_all(args.set)
+    if args.json:
+        Path(args.json).write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8",
+                                   newline="\n")
