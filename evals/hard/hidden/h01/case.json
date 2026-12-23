@@ -1,0 +1,10 @@
+{
+  "unit": "EtiquetaBalanca",
+  "traps": [
+    "unicode",
+    "code page"
+  ],
+  "evidence": [
+    "docs/leiaute-etiqueta-v2.md"
+  ]
+}

@@ -1,0 +1,20 @@
+etiqueta: balança etiqueta rótulo pesagem peso hortifruti açougue gôndola código barras preço descrição acentuação ansi largura fixa registro layout toledo filizola
+indice: índice chave hash cliente cadastro busca ordenação posição dispersão checksum acento maiúsculas ansi bytes arquivo legado consulta colisão
+posicao: estoque saldo inventário posição lote produto quantidade depósito armazém registro binário packed alinhamento tamanho layout coletor leitura extended
+menu: menu ação atalho tag ponteiro objeto componente item evento integer nativeint conversão endereço tela permissão clique
+fila: fila mensagem pdv caixa frente mensageria protocolo cabeçalho versão tamanho bytes payload integração servidor retaguarda socket utf-8 comunicação
+importa: importação dos oem cp850 codepage acentuação legado clipper dbf conversão caracteres nome cadastro ansi página texto migração
+boleto: boleto cobrança banco assinatura hash remessa cnab linha digitável autenticação md5 bytes codificação ansi título validação chave
+config: configuração estação terminal parâmetros ini registro porta serial impressora caixa gravação contexto ponteiro unicode bom instalação leitura
+anexo: anexo documento criptografia proteção cifra chave arquivo binário bytes sigilo digitalização stream descriptografar conteúdo segurança lgpd
+memoria: memória bloco alocação ponteiro pool buffer heap endereço cabeçalho alinhamento liberação tamanho dono handle vazamento nativeint
+senha: senha usuário criptografia hash resumo md5 sha login autenticação acesso credencial operador bytes ansi acento legado segurança
+cheque: cheque impressora valor extenso favorecido nominal preenchimento bematech serial comando escape banco acentuação matricial colunas caracteres tesouraria
+nota: nota fiscal nfe exportação xml sefaz emitente série cnpj sintegra sped contabilidade layout encoding utf-8 acentuação escrituração txt
+cartao: cartão tef bandeira parcelas crédito débito adquirente pacote transação sitef operadora autorização pinpad iso8583 bytes tamanho mensagem
+biometria: biometria digital impressão dedo leitor sensor dll dispositivo handle ponto funcionário template captura fabricante driver ponteiro 32-bit
+foto: foto imagem produto bitmap jpeg miniatura largura altura pixel scanline resolução catálogo ponteiro memória stride figura
+log: log registro auditoria rastreamento histórico ocorrência evento mensagem nível erro arquivo texto monitoramento encoding utf-8 ansi coletor
+ordenacao: ordenação classificação alfabética comparação nomes acentos collation maiúsculas locale ordem lista relatório sequência binária cedilha busca
+callback: balança serial callback retorno dll ponteiro contexto evento peso stdcall porta com driver handle comunicação notificação userdata
+backup: backup cópia segurança compactação zip pasta volume restauração descompactar arquivo diretório caminho dados acentuação nomes retenção mídia

@@ -1,0 +1,11 @@
+{
+  "unit": "IndiceClientes",
+  "traps": [
+    "unicode",
+    "code page"
+  ],
+  "evidence": [
+    "docs/indice-clientes.md",
+    "src/ArquivoIndice.pas"
+  ]
+}

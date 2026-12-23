@@ -1,0 +1,4 @@
+{
+  "main_unit": "Selection",
+  "contract": "SelectedItem returns exactly the pointer given to SelectItem."
+}

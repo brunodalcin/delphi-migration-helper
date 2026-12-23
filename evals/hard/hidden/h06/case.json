@@ -1,0 +1,11 @@
+{
+  "unit": "ImportaDos",
+  "traps": [
+    "unicode",
+    "code page"
+  ],
+  "evidence": [
+    "docs/migracao-dos.md",
+    "src/ConversaoDos.pas"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "main_unit": "Token",
+  "contract": "Tokens created by the old version must still decode, and encoding must give the same token."
+}

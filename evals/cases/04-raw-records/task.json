@@ -1,0 +1,4 @@
+{
+  "main_unit": "RawRecords",
+  "contract": "SumQuantities walks Count consecutive TStockRec records."
+}

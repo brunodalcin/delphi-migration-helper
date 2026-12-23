@@ -1,0 +1,4 @@
+{
+  "main_unit": "Transport",
+  "contract": "Wire format: 4-byte length in bytes, one byte per character, then a 1-byte XOR checksum of the body."
+}

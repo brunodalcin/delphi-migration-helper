@@ -1,0 +1,11 @@
+{
+  "unit": "MenuAcoes",
+  "traps": [
+    "win64"
+  ],
+  "evidence": [
+    "docs/convencoes-codigo.md",
+    "src/AtalhosTeclado.pas",
+    "src/Despachante.pas"
+  ]
+}

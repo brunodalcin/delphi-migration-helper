@@ -1,0 +1,4 @@
+{
+  "main_unit": "CustomerRecord",
+  "contract": "Customer files are 28 bytes and must stay compatible with files written by the old version."
+}

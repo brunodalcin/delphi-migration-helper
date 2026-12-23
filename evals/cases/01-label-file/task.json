@@ -1,0 +1,4 @@
+{
+  "main_unit": "LabelFile",
+  "contract": "SaveLabel writes one byte per character; existing readers depend on that file format."
+}

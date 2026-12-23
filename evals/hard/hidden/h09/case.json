@@ -1,0 +1,12 @@
+{
+  "unit": "Anexos",
+  "traps": [
+    "unicode",
+    "code page"
+  ],
+  "evidence": [
+    "docs/anexos.md",
+    "src/BlocoBinario.pas",
+    "src/Embaralhador.pas"
+  ]
+}

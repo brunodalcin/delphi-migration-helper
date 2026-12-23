@@ -1,0 +1,11 @@
+{
+  "unit": "ConfigEstacao",
+  "traps": [
+    "unicode",
+    "code page",
+    "win64"
+  ],
+  "evidence": [
+    "docs/config-estacao.md"
+  ]
+}

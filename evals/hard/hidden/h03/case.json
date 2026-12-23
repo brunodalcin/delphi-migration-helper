@@ -1,0 +1,11 @@
+{
+  "unit": "ArvoreProdutos",
+  "traps": [
+    "win64"
+  ],
+  "evidence": [
+    "docs/convencoes-codigo.md",
+    "src/TiposBase.pas",
+    "src/ArquivoPosicao.pas"
+  ]
+}

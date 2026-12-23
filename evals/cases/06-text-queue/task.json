@@ -1,0 +1,4 @@
+{
+  "main_unit": "TextQueue",
+  "contract": "Pop returns the text and the exact Data pointer passed to Push."
+}

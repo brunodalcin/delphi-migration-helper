@@ -1,0 +1,12 @@
+{
+  "unit": "Assinatura",
+  "traps": [
+    "unicode",
+    "code page",
+    "win64"
+  ],
+  "evidence": [
+    "docs/assinatura-boleto.md",
+    "src/SomaAsm.pas"
+  ]
+}

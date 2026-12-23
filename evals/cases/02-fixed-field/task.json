@@ -1,0 +1,4 @@
+{
+  "main_unit": "FixedField",
+  "contract": "SetTitle stores at most 15 characters and never touches Guard."
+}

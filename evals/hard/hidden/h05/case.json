@@ -1,0 +1,9 @@
+{
+  "unit": "FilaPdv",
+  "traps": [
+    "unicode"
+  ],
+  "evidence": [
+    "docs/adr-007-protocolo-pdv.md"
+  ]
+}

@@ -1,0 +1,60 @@
+etiqueta | EtiquetaBalanca GravarEtiqueta Descricao PrecoCentavos | grava etiqueta da balanca
+S: A etiqueta da balança leva a descrição com 20 posições e o preço em centavos. Gravar em Windows-1252, um byte por caractere.
+D: O papel adesivo dos itens pesados traz o nome do artigo em 20 posições e o valor sem vírgula. Usar o conjunto ocidental de um octeto por letra.
+indice | IndiceClientes ChaveCliente Nome Posicao | calcula chave do cliente
+S: A chave do cliente no índice é calculada sobre os bytes do nome em Windows-1252. Índices antigos não são refeitos.
+D: O código de localização do associado resulta da soma dos octetos de sua razão. Os arquivos de busca de anos anteriores continuam valendo.
+posicao | ArquivoPosicao GravarPosicao Produto Quantidade Lote | grava posicao de estoque
+S: O arquivo de posição de estoque tem produto, quantidade e lote em 12 bytes por registro, lidos pelo coletor.
+D: O saldo por remessa enviado ao aparelho de mão ocupa sempre doze octetos por linha, em três números inteiros curtos.
+menu | MenuAcoes VincularAcao Componente Tag | liga acao ao menu
+S: A propriedade Tag do componente de menu guarda o endereço da ação vinculada.
+D: O campo numérico livre dos controles visuais transporta a referência de memória da rotina que será disparada.
+fila | FilaPdv EnviarMensagem Versao Tamanho | envia mensagem para a fila
+S: Mensagem da fila do PDV: clientes Unicode enviam versão 2, com tamanho em caracteres e texto UTF-16.
+D: Programas recompilados devem falar com o servidor da frente de loja pelo formato novo, contando letras e usando dois octetos para cada uma.
+importa | ImportaDos LerNomeDos Indice Buf | le nome do arquivo dos
+S: A importação do DOS lê nomes de 20 bytes na página de código 850.
+D: Os cadastros vindos do programa antigo de tela preta usam a tabela de acentos multilíngue anterior ao Windows.
+boleto | Assinatura AssinarBoleto Linha | assina a linha do boleto
+S: A assinatura do boleto não pode mudar: boletos antigos são conferidos no pagamento.
+D: O código verificador dos títulos de cobrança já emitidos é refeito na quitação e precisa dar o mesmo resultado por cinco anos.
+config | ConfigEstacao GravarConfig Porta Contexto | grava configuracao da estacao
+S: A configuração da estação tem 24 bytes e também é lida pelo instalador, que segue em Delphi 7.
+D: Os parâmetros de cada computador são compartilhados com o programa de implantação, que não será atualizado. O formato binário deve ficar idêntico.
+anexo | Anexos ProtegerAnexo Origem Destino | protege arquivo anexo
+S: O anexo protegido é binário, não texto, e deve voltar byte a byte ao original.
+D: Fotografias e documentos digitalizados passam por embaralhamento reversível. Qualquer conversão de letras destrói o conteúdo.
+memoria | PoolMemoria AlocarBloco Dono Tamanho | aloca bloco de memoria
+S: O bloco do pool de memória tem cabeçalho com dono e tamanho, lido pela auditoria.
+D: Antes de cada área reservada ficam a referência de quem a pediu e sua extensão. O rastreador de vazamentos consulta essas informações por deslocamento.
+senha | SenhaUsuario CifrarSenha Usuario Resumo | cifra senha do usuario
+S: O resumo da senha do usuário usa os bytes em Windows-1252. Senhas gravadas não podem ser recalculadas.
+D: As credenciais de acesso ficam guardadas de forma irreversível, computadas com um octeto por letra. Não há como regerá-las na atualização.
+cheque | ImpressoraCheque ImprimirCheque Valor Favorecido | imprime cheque
+S: A impressora de cheque recebe valor com 12 dígitos e favorecido com 40 posições em ASCII sem acento.
+D: O equipamento que preenche ordens de pagamento em papel não reconhece cedilha nem til. O beneficiário vai em quarenta posições.
+nota | ExportaNota GravarNota Emitente Serie | exporta nota fiscal
+S: O arquivo da nota fiscal exportado é UTF-8 sem BOM, com emitente e série.
+D: O documento tributário enviado ao contador usa codificação de largura variável, sem marca inicial. O leitor deles falha se ela existir.
+cartao | TransacaoCartao MontarPacote Bandeira Parcelas | monta pacote do cartao
+S: O pacote da transação de cartão começa com o tamanho em bytes, em ordem de rede, seguido da bandeira.
+D: A comunicação com a adquirente informa primeiro a extensão do conteúdo, do octeto mais significativo para o menos significativo.
+biometria | LeitorBiometria CapturarDigital Dispositivo Retorno | captura digital
+S: A DLL do leitor de biometria existe só em 32 bits. O dispositivo deve ser chamado por processo separado.
+D: O fabricante do sensor de dedo nunca publicou biblioteca para a arquitetura nova. Usar o programa intermediário.
+foto | FotoProduto CarregarFoto Largura Altura | carrega foto do produto
+S: A foto do produto é alinhada em 4 bytes por linha de largura, no formato BMP.
+D: As imagens do mostruário completam cada fileira de pontos até um múltiplo de quatro octetos.
+log | RegistroLog GravarLog Mensagem Nivel | grava log
+S: O log é lido pelo monitor externo, que espera uma mensagem ANSI por linha terminada em CRLF.
+D: O histórico de ocorrências alimenta uma ferramenta de terceiros que não entende texto com dois octetos por letra.
+ordenacao | OrdenaNomes CompararNomes Esquerda Direita | compara nomes para ordenar
+S: A ordenação de nomes segue a ordem binária dos bytes, porque a pesquisa em disco depende dela.
+D: A sequência alfabética do cadastro não respeita o idioma: vale o número interno de cada letra, senão a busca por metades falha.
+callback | BalancaSerial RegistrarRetorno Contexto Evento | registra retorno da balanca
+S: O contexto passado no retorno da balança serial é um ponteiro e precisa do tamanho nativo.
+D: O equipamento de pesagem devolve o mesmo valor que recebeu no cadastro do aviso. Esse valor é uma referência de memória e não cabe em 32 bits.
+backup | CopiaDados CompactarPasta Pasta Volume | compacta a pasta de dados
+S: O volume da cópia de dados passa de 2 GB: a posição na pasta compactada usa 64 bits.
+D: A salvaguarda noturna supera o limite dos inteiros curtos. Deslocamentos dentro do pacote precisam de números maiores.

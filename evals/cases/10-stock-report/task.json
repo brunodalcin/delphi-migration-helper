@@ -1,0 +1,4 @@
+{
+  "main_unit": "StockReport",
+  "contract": "Reads 16-byte records from old files; each line is the code padded with spaces to 12 characters, then the quantity."
+}
