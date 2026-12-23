@@ -30,6 +30,10 @@ RULES = {
                   "address, Win64 cuts it.", WIN64),
     "pointer-layout": ("win64", "XE2", "A record holds a pointer. Its size and offsets change "
                        "on Win64.", WIN64),
+    "pointer-stride": ("win64", "XE2", "Pointers are stepped over with a fixed size of 4 bytes. "
+                       "They take 8 on Win64.", WIN64),
+    "extended-size": ("win64", "XE2", "Extended takes 10 bytes on Win32 and 8 on Win64. Files and "
+                      "messages that hold it change.", WIN64),
     "inline-asm": ("win64", "XE2", "Inline assembly for 32 bits does not build for Win64.", WIN64),
     "window-long": ("win64", "XE2", "Use the LongPtr version of this call for pointers.", WIN64),
     "bde": ("out of scope", "XE7", "The unit uses the BDE. This tool only warns about it.", WIN64),
@@ -76,6 +80,90 @@ def declared(code, name, types):
     return re.search(rf"\b{re.escape(name)}\b(?:\s*,\s*\w+)*\s*:\s*(?:{types})\b", code, re.I)
 
 
+class Types:
+    """Guess what a name holds from the declaration nearest above it. Reads one unit only."""
+
+    ROUTINE = re.compile(r"\b(?:function|procedure|constructor|destructor)\b", re.I)
+    SIMPLE = {"string": "text", "char": "char", "pchar": "pchar", "pointer": "pointer",
+              "pbyte": "bytes", "pbytearray": "bytes", "byte": "byte", "extended": "extended",
+              "ptrint": "number", "ptruint": "number"}
+
+    def __init__(self, code, aliases):
+        self.code, self.aliases = code, aliases
+        self.types = {m[1].lower(): m[2] for m in re.finditer(
+            r"\b(\w+)\s*=\s*(?:type\s+|packed\s+)*(record\b|class\b|\^\s*\w+|string\s*\[|"
+            r"(?:procedure|function)\b|array\b[^;]*|\w+)", code, re.I)}
+
+    def of_type(self, name, depth=0):
+        name = name.strip().lower()
+        array = re.match(r"(?:packed\s+)?array\b.*?\bof\s+(.+)", name, re.S)
+        if array:
+            inner = self.of_type(array[1], depth)
+            return {"char": "chars", "byte": "bytes", "pointer": "pointers",
+                    "object": "pointers"}.get(inner, "array")
+        if re.match(r"string\s*\[", name):
+            return "short text"
+        if name.startswith("^"):
+            return "pointer"
+        if name in ("record", "class", "procedure", "function"):
+            return {"record": "record", "class": "object"}.get(name, "pointer")
+        if name in self.aliases:
+            return "int32"
+        if name in self.SIMPLE:
+            return self.SIMPLE[name]
+        if name in self.types and depth < 9:
+            return self.of_type(self.types[name], depth + 1)
+        if re.fullmatch(OBJECTS, name, re.I) and name[0] == "t":
+            return "object"
+        return "unknown"
+
+    def of(self, name, position):
+        if name.lower() == "self":
+            return "object"
+        if name.lower() == "result":
+            heads = re.findall(r"\bfunction\b[^;()]*(?:\([^)]*\))?\s*:\s*(\w+)",
+                               self.code[:position], re.I)
+            return self.of_type(heads[-1]) if heads else "unknown"
+        pattern = re.compile(rf"\b{re.escape(name)}\b(?:\s*,\s*\w+)*\s*:\s*(?!=)"
+                             r"(string\s*\[|(?:packed\s+)?array\b[^;)]*|\^?\s*\w+)", re.I)
+        found = list(pattern.finditer(self.code))
+        if not found:
+            return "unknown"
+        above = [m for m in found if m.start() < position]
+        return self.of_type((above[-1] if above else found[0])[1])
+
+    def root(self, expression, position):
+        """Kind of the variable inside casts, as in Pointer(Name)^, @Name[0] or Item.Name."""
+        text = expression.strip()
+        while True:
+            cast = re.match(r"@?\s*(?:Pointer|P[A-Z]\w*)\s*\((.*)\)\s*\^?$", text, re.S)
+            if not cast:
+                break
+            text = cast[1].strip()
+        name = re.match(r"@?\s*(?:\w+\^?\.)*(\w+)\s*(?:\[[^\]]*\])?\^?$", text)
+        return self.of(name[1], position) if name else "unknown"
+
+    def routine(self, position):
+        """Return the text from the routine's heading to the next heading."""
+        starts = [m.start() for m in self.ROUTINE.finditer(self.code)]
+        begin = max((s for s in starts if s <= position), default=0)
+        return self.code[begin:min((s for s in starts if s > position), default=len(self.code))]
+
+
+def calls(code, names):
+    """Yield (match, arguments) for each call, respecting nested brackets."""
+    for match in re.finditer(rf"(?:{names})\s*\(", code, re.I):
+        depth, start, parts = 1, match.end(), []
+        for i in range(match.end(), len(code)):
+            depth += (code[i] in "([") - (code[i] in ")]")
+            if depth == 0 or (depth == 1 and code[i] == ","):
+                parts.append(code[start:i].strip())
+                start = i + 1
+            if depth == 0:
+                yield match, parts
+                break
+
+
 def analyze(text, aliases=INT32):
     code = blank(text)
     lines = text.split("\n")
@@ -91,16 +179,48 @@ def analyze(text, aliases=INT32):
                 add(rule, match.start())
 
     io = r"\b(?:Read|Write|ReadBuffer|WriteBuffer|BlockRead|BlockWrite)\s*\("
-    scan("string-bytes", io + r"[^;]*?(?:\w\[1\]|PChar\s*\()")
-    scan("char-count", r"\b(?:Move|FillChar|GetMem|ReallocMem)\s*\([^;]*\bLength\s*\(")
-    scan("char-count", r"\b(?:FillChar|Move)\s*\(\s*\w+\[1\]")
+    types = Types(code, aliases)
+    root = lambda expression, match: types.root(expression, match.start())
+    unlike_text = {"bytes", "array", "short text", "record", "pointers"}
+    scaled = re.compile(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)", re.I)
+
+    old_bytes = lambda m: (name := re.search(r"(\w+)\[1\]", m[0])) is None or types.of(
+        name[1], m.start()) in ("text", "chars", "unknown") and not declared(
+        code, name[1], "AnsiString|RawByteString")
+    scan("string-bytes", io + r"[^;]*?(?:\w+\[1\]|PChar\s*\()", old_bytes)
+    for match, given in calls(code, r"\.\s*(?:Read|Write|ReadBuffer|WriteBuffer)|"
+                                    r"\bBlock(?:Read|Write)"):
+        data = given[1:2] if match[0].lower().startswith("block") else given[:1]
+        if len(given) > 1 and data and root(data[0], match) in ("text", "chars", "pchar"):
+            add("string-bytes", match.start())
+    for match, given in calls(code, r"\b(?:Move|FillChar|GetMem|ReallocMem|CompareMem)"):
+        whole = ", ".join(given)
+        kinds = {root(g, match) for g in given[:1 if "fill" in match[0].lower() else 2]}
+        if scaled.search(whole):
+            continue
+        if re.search(r"\bLength\s*\(|\w\[1\]", whole, re.I) and not kinds <= unlike_text:
+            add("char-count", match.start())
+        elif kinds & {"text", "chars", "pchar"}:
+            # Clearing a whole array to zero is fine; filling it with a character is not.
+            full = re.search(r"\bSizeOf\s*\(", whole, re.I)
+            if not full or ("fill" in match[0].lower() and given[-1] not in ("0", "#0")):
+                add("char-count", match.start())
+    scan("char-count", r"\bSizeOf\s*\(\s*(\w+)\s*\)\s*-\s*1\b",
+         lambda m: types.of(m[1], m.start()) == "chars")
     scan("char-count", r"\b(?:StrLCopy|StrPLCopy|SetString|StrLCat)\s*\([^;]*\bSizeOf\s*\(")
     scan("char-count", r"\bPChar\s*\(\s*(\w+)\s*\)\s*,\s*Length\s*\(\s*\1\b")
-    scan("char-as-byte", r"\bOrd\s*\(\s*\w+\s*\[")
+    scan("char-as-byte", r"\bOrd\s*\(\s*(\w+)\s*\[[^\]]*\]\s*\)(?!\s*-\s*(?:Ord\s*\(\s*'|48\b))",
+         lambda m: not declared(code, m[1], "AnsiString"))
+    scan("char-as-byte", r"\b(\w+)\s*:=\s*(\w+\s*\([^;]*\))\s*;",
+         lambda m: types.of(m[1], m.start()) == "bytes" and root(m[2], m) == "text")
     scan("char-as-byte", r"\bPByte\s*\(\s*(?:PChar\s*\(|@?\w+\[1\])")
-    scan("char-as-byte", r"\bin\s*\[\s*(?:'|#)")
+    scan("char-as-byte", r"\bin\s*\[\s*(?:'|#)[^\]]*\]", lambda m: re.search(
+        r"[^\x00-\x7f]|#(?:\$[89a-f]\w|1[3-9]\d|12[89]|2\d\d)", text[m.start():m.end()], re.I))
     scan("pchar-step", r"\bPChar\s*\(\s*(\w+)", lambda m: declared(code, m[1], "Pointer"))
     scan("pchar-step", r"\bPChar\s*\(\s*\w+\s*\)\s*[-+]")
+    for match, given in calls(code, r"\bPChar"):
+        if root(given[0], match) in {"pointer"} | unlike_text:
+            add("pchar-step", match.start())
     scan("pchar-step", r"\b(\w+)\s*:\s*PChar\b",
          lambda m: re.search(rf"\bInc\s*\(\s*{m[1]}\s*,|\b{m[1]}\s*\+", code, re.I))
     scan("ansi-codepage", r"\bAnsiString\b(?!\s*\(\s*\d)")
@@ -110,17 +230,40 @@ def analyze(text, aliases=INT32):
     scan("pointer-cast", rf"\b(?:{names})\s*\(\s*@?(\w+)\s*\)",
          lambda m: "@" in m[0] or pointers(m[1]))
     scan("pointer-cast", r"\bPointer\s*\(\s*(\w+)",
-         lambda m: m[1].lower() not in {"nil", "nativeint", "nativeuint"} and not pointers(m[1]))
+         lambda m: m[1].lower() not in {"nil", "nativeint", "nativeuint"} and not pointers(m[1])
+         and types.of(m[1], m.start()) in ("int32", "unknown"))
+    for match, given in calls(code, rf"\b(?:{names})"):
+        if len(given) == 1 and (root(given[0], match) in ("pointer", "object")
+                                and not given[0].endswith("^")):
+            add("pointer-cast", match.start())
+    scan("pointer-cast", rf"\b\w+\s*:\s*(?:{names})\s+absolute\s+(\w+)",
+         lambda m: types.of(m[1], m.start()) in ("pointer", "object"))
+    scan("extended-size", r"\bSizeOf\s*\(\s*(\w+)\s*\)", lambda m: "extended" in (
+        types.of(m[1], m.start()), types.of_type(m[1])))
+    for match in re.finditer(r"\*\s*4\b|\b4\s*\*|\bshl\s+2\b", code, re.I):
+        body = types.routine(match.start())
+        if re.search(r"\bPPointer\w*\b", body, re.I) or any(
+                types.of(n, match.start()) == "pointers" for n in set(re.findall(r"\w+", body))):
+            add("pointer-stride", match.start())
     scan("tag-32bit", r"\b(\w+)\s*:=\s*[\w.]*\.Tag\b", lambda m: declared(code, m[1], names))
     scan("tag-32bit", r"\.Tag\s*:=\s*(\w+)\s*;", lambda m: declared(code, m[1], names))
     scan("inline-asm", r"\basm\b")
     scan("window-long", r"\b[GS]etWindowLong\b")
     scan("bde", r"\b(?:DBTables|BDE)\s*[,;]")
-    for record in re.finditer(r"\brecord\b(.*?)\bend\b", code, re.I | re.S):
+    scan("char-layout", r"\barray\s*\[\s*Char\s*\]")
+    for record in re.finditer(r"(\bpacked\s+)?\brecord\b(.*?)\bend\b", code, re.I | re.S):
+        for field in re.finditer(r":\s*(string\s*\[|array\b[^;]*|\^?\w+)", record[2], re.I):
+            kind = types.of_type(field[1])
+            rule = {"char": "char-layout", "chars": "char-layout", "pointer": "pointer-layout",
+                    "pointers": "pointer-layout", "extended": "extended-size"}.get(kind)
+            if record[1] and (kind in ("object", "text") or re.fullmatch(r"T\w+Event", field[1])):
+                rule = "pointer-layout"     # only packed records are likely to be stored
+            if rule:
+                add(rule, record.start(2) + field.start())
         for rule, pattern in (("char-layout", r"\bof\s+Char\b|:\s*Char\b"),
                               ("pointer-layout", r":\s*(?:Pointer|P[A-Z]\w*)\s*;")):
-            for field in re.finditer(pattern, record[1], re.I if rule == "char-layout" else 0):
-                add(rule, record.start(1) + field.start())
+            for field in re.finditer(pattern, record[2], re.I if rule == "char-layout" else 0):
+                add(rule, record.start(2) + field.start())
     return [found[key] for key in sorted(found)]
 
 
