@@ -3,7 +3,8 @@
 The other cases in this repository are small and synthetic. This one is a real library of about
 28,000 lines from the Delphi 7 era. Its sources are not copied here (MPL 1.1).
 
-**Status: pilot done, one run per arm. Both passed 22 of 22, so it is a tie.** The rules below were
+**Status: pilot done, one run per arm. Both passed 22 of 22, with Free Pascal and with Delphi 13, so
+it is a tie.** The rules below were
 written and committed before the first run.
 
 ## What is compared
@@ -54,6 +55,27 @@ deflate output as the original on 3 sample files, and both write accented names 
 correctly. For a tar name over 100 bytes, where the original wrote a damaged file, the arm without
 the server raises an error and the arm with it cuts the name silently.
 
+## Same checks in Delphi 13
+
+`delphi.py` creates projects that build the test program against each copy. They were built in the
+IDE of Delphi 13 Community Edition and judged by the same hidden checks.
+
+| Copy | Win32 | Win64 | Warnings, Win32 |
+|---|---|---|---|
+| Original, not migrated | 6/11 | does not build | 7, all "deprecated" |
+| Without the server | 11/11 | 11/11 | 1 |
+| With the server | 11/11 | 11/11 | 3 |
+
+- **Both migrations built at the first attempt.** Neither session had access to Delphi.
+- **The original builds for Win32 and is broken.** Its zip files hold 2 of the 5 files, while the test
+  program ends without an error. All 7 warnings are about functions that moved to another unit; none
+  points at the problem. The library may report the failure through an event the program does not use.
+- **A likely cause is `PPointerList`.** In Delphi 13 `TPointerList` is a dynamic array, and the original
+  uses it for the hash tables of deflate. Both sessions found this trap and avoided it. Our analyzer
+  does not know it.
+- **Free Pascal and Delphi disagree about the original.** Free Pascal refuses to build it, for reasons
+  that include a limit of its own; Delphi builds it for Win32. For the migrated copies they agree.
+
 The migrated sources are not published here.
 
 ## Known limits
@@ -61,6 +83,6 @@ The migrated sources are not published here.
 - The original passes 11 of 11 when built as Delphi 7 would. The pilot showed that 22 of 22 can be
   reached in Unicode mode with Free Pascal.
 - Later versions of Abbrevia are public, so the model may remember them. This affects both arms.
-- Free Pascal is not Delphi. Abbrevia 5.0 is no reference here, because it switches Unicode strings
+- The visual, CLX and COM units were not migrated or tested. Abbrevia 5.0 is no reference here, because it switches Unicode strings
   off for Free Pascal.
 - One obstacle that only Free Pascal has was removed from the start of both arms (`prepare.py`).

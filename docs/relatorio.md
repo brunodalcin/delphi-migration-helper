@@ -135,7 +135,11 @@ e o teste oculto tiveram commit antes da primeira execução.
   um único commit grande.
 - **O teste bateu no teto,** então ele não consegue separar os dois lados.
 - **Uma execução de cada lado mostra que a tarefa é possível,** e não qual jeito é melhor.
-- **Falta conferir no Delphi 13.** Tudo foi testado com o Free Pascal.
+- **O Delphi 13 confirmou:** as duas versões compilaram na primeira tentativa e passaram em 22 de 22.
+- **Sem migrar, o Abbrevia engana:** no Delphi 13 ele compila em Win32, só com avisos de função
+  obsoleta, e grava zips com 2 dos 5 arquivos. Em Win64 ele não compila.
+- **A causa provável é o `PPointerList`,** que virou um array dinâmico. O Claude achou essa armadilha
+  nas duas sessões, e a nossa análise não a conhece.
 
 Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
 

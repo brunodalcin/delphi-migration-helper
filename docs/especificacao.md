@@ -81,5 +81,5 @@ Um modelo maior ou treinado pode ir melhor.
 6. Relatorio por modulo na linha de comando. **Feito** (`report.py`), testado no sistema de exemplo.
 7. Teste de estresse: sistemas gerados, com armadilhas em lugares conhecidos. **Feito** (`evals/stress`).
 8. Abbrevia 3.05 (Delphi 7): migrar com e sem o MCP e comparar. **Piloto feito** (`evals/abbrevia`):
-   empate, 22 de 22 dos dois lados, uma execucao de cada.
+   empate, 22 de 22 dos dois lados, tambem no Delphi 13, uma execucao de cada.
 9. Publicacao no GitHub: testes automaticos, licenca e demonstracao.

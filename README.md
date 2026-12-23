@@ -4,7 +4,10 @@
 This project helps Claude Code migrate Delphi 7-2007 code to Delphi 12 or 13, and measures which
 modules really work afterwards.
 
-![Old and migrated cases in Delphi 13](docs/charts/delphi13.svg)
+![Abbrevia in Delphi 13](docs/charts/abbrevia.svg)
+
+Abbrevia 3.05 is a real library from the Delphi 7 era. In Delphi 13 it builds for Win32 with nothing but
+"deprecated" warnings, and then leaves files out of the zips it writes.
 
 - **An MCP server** with six tools: find risky lines, search the project, propose a diff, apply it
   after approval, test it, and undo it.
@@ -13,7 +16,7 @@ modules really work afterwards.
 - **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
 
 **Status: early version.** On one real library, Claude did equally well with and without it. It has not
-been shown that Claude migrates better with the server, and that result was not checked in Delphi yet. See [Limits](#limits).
+been shown that Claude migrates better with the server, and there is only one run of each so far. See [Limits](#limits).
 
 ## How it works
 
@@ -146,17 +149,17 @@ terms chosen by Claude.
 
 ### Delphi 13 agrees with Free Pascal
 
-The chart at the top comes from [delphi/results](delphi/results). On these 20 cases, Free Pascal and
+![Old and migrated cases in Delphi 13](docs/charts/delphi13.svg)
+
+The data is in [delphi/results](delphi/results). On these 20 cases, Free Pascal and
 Delphi 13 gave the same pass or fail result in every run. What ran there are the reference
 solutions, not the answers Claude gave.
 
 ### A real library: a tie
 
-![Abbrevia pilot](docs/charts/abbrevia.svg)
-
 Claude migrated the core of Abbrevia 3.05, a library from the Delphi 7 era, once with the server and
 once without it. Both runs passed all 22 hidden checks, which exchange zip, tar and gzip files with
-Python. The server run left 14 small commits instead of one large one, but did not score
+Python, in Free Pascal and in Delphi 13 (chart at the top). The server run left 14 small commits instead of one large one, but did not score
 higher. Rules, details and limits: [evals/abbrevia](evals/abbrevia/README.md).
 
 ## Limits

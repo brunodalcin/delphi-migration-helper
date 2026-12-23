@@ -122,6 +122,21 @@ def checks(tool, base):
             "gzip write": gzip_write}
 
 
+def judge(tool, base):
+    """Run every check with a built AbTool. base must be an empty or scratch folder."""
+    def one(item):
+        number, (name, function) = item
+        folder = base / f"c{number}"
+        folder.mkdir()
+        try:
+            function(folder)
+            return name, "pass"
+        except Exception as error:      # any failure to read a file counts as a failure
+            return name, f"{type(error).__name__}: {error}"[:300]
+    with ThreadPoolExecutor(4) as pool:
+        return dict(pool.map(one, enumerate(checks(tool, base).items())))
+
+
 def check(source, target, dialect):
     fpc, cpu = find_fpc(), {"win32": "i386", "win64": "x86_64"}[target]
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
@@ -134,19 +149,7 @@ def check(source, target, dialect):
         result = {"target": target, "units built": sum(units.values()), "units": units}
         if code:
             return result | {"tool": output[-600:], "checks": {}}
-
-        def one(item):
-            number, (name, function) = item
-            folder = base / f"c{number}"
-            folder.mkdir()
-            try:
-                function(folder)
-                return name, "pass"
-            except Exception as error:      # any failure to read a file counts as a failure
-                return name, f"{type(error).__name__}: {error}"[:300]
-        with ThreadPoolExecutor(4) as pool:
-            return result | {"checks": dict(pool.map(one, enumerate(
-                checks(base / "AbTool.exe", base).items())))}
+        return result | {"checks": judge(base / "AbTool.exe", base)}
 
 
 if __name__ == "__main__":

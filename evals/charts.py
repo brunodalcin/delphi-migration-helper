@@ -130,14 +130,16 @@ def stress():
 
 
 def abbrevia():
-    data = json.loads((ROOT / "evals/abbrevia/results/pilot.json").read_text("utf-8"))
-    rows = [("Not migrated", "original_as_delphi_12", False), ("Claude alone", "without", False),
-            ("Claude with the server", "with", True)]
-    return bars("A real library: both ways solved it, so it is a tie",
-                "Hidden checks passed on Abbrevia 3.05, Win32 and Win64, out of 22. Free Pascal",
-                [("One run each", [(label, data[key]["checks_passed"], strong)
-                                   for label, key, strong in rows])], 22,
-                "One run per arm shows that the task can be done, not which way is better.")
+    data = json.loads((ROOT / "evals/abbrevia/results/delphi13.json").read_text("utf-8"))["copies"]
+    passed = lambda key, target: sum(s == "pass" for s in data[key][target]["checks"].values())
+    rows = (("Not migrated", "original", False), ("Claude alone", "without", False),
+            ("Claude with the server", "with", True))
+    return bars("A real library: both migrations work in Delphi 13",
+                "Hidden checks passed on Abbrevia 3.05, out of 11. One run per arm",
+                [(target, [(label, passed(key, target), strong) for label, key, strong in rows])
+                 for target in ("Win32", "Win64")], 11,
+                "Not migrated: builds for Win32 and loses files from archives; does not build "
+                "for Win64.")
 
 
 CHARTS = {"abbrevia": abbrevia, "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}

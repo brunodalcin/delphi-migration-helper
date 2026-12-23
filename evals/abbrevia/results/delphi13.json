@@ -1,0 +1,103 @@
+{
+ "date": "2026-12-23",
+ "compiler": "Delphi 13 Community Edition, Debug",
+ "copies": {
+  "original": {
+   "Win32": {
+    "built": true,
+    "warnings": 7,
+    "checks": {
+     "deflate": "AssertionError: exit 1: ERROR EAccessViolation: Access violation",
+     "inflate": "pass",
+     "zip write": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read": "pass",
+     "zip write with password": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read with password": "AssertionError",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+    }
+   },
+   "Win64": {
+    "built": false,
+    "warnings": null,
+    "checks": {},
+    "error": "AbArcTyp.pas(2006): E2064 Left side cannot be assigned to"
+   }
+  },
+  "without": {
+   "Win32": {
+    "built": true,
+    "warnings": 1,
+    "checks": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "Win64": {
+    "built": true,
+    "warnings": 1,
+    "checks": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   }
+  },
+  "with": {
+   "Win32": {
+    "built": true,
+    "warnings": 3,
+    "checks": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "Win64": {
+    "built": true,
+    "warnings": 3,
+    "checks": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   }
+  }
+ }
+}
