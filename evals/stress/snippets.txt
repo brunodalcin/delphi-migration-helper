@@ -1,0 +1,636 @@
+# Each snippet is the body of a unit. Check returns True when the code does its job.
+# trap: works in old Delphi, and Check is False, crashes or does not build after the upgrade.
+# safe: looks similar, and works before and after.
+# Names ending in _ get a random ending, so that no rule can depend on them.
+
+=== write-pointer trap unicode
+procedure Save_(Stream_: TStream; const Text_: string);
+begin
+  Stream_.WriteBuffer(Pointer(Text_)^, Length(Text_));
+end;
+function Check: Boolean;
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  Save_(M, 'ABCD');
+  Result := (M.Size = 4) and (PByteArray(M.Memory)^[1] = $42);
+  M.Free;
+end;
+
+=== write-first-char trap unicode
+procedure Send_(Stream_: TStream; Text_: string);
+var Size_: Integer;
+begin
+  Size_ := Length(Text_);
+  Stream_.Write(Text_[1], Size_);
+end;
+function Check: Boolean;
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  Send_(M, 'ABCD');
+  Result := (M.Size = 4) and (PByteArray(M.Memory)^[1] = $42);
+  M.Free;
+end;
+
+=== read-char-buffer trap unicode
+function Load_(Stream_: TStream): string;
+var Buffer_: array[0..4] of Char;
+begin
+  FillChar(Buffer_, SizeOf(Buffer_), 0);
+  Stream_.ReadBuffer(Buffer_, 4);
+  Result := Buffer_;
+end;
+function Check: Boolean;
+const Data: array[0..3] of Byte = ($41, $42, $43, $44);
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  M.Write(Data, 4);
+  M.Position := 0;
+  Result := Load_(M) = 'ABCD';
+  M.Free;
+end;
+
+=== read-into-string trap unicode
+function Load_(Stream_: TStream; Count_: Integer): string;
+begin
+  SetLength(Result, Count_);
+  Stream_.ReadBuffer(Result[1], Count_);
+end;
+function Check: Boolean;
+const Data: array[0..3] of Byte = ($41, $42, $43, $44);
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  M.Write(Data, 4);
+  M.Position := 0;
+  Result := Load_(M, 4) = 'ABCD';
+  M.Free;
+end;
+
+=== move-named-size trap unicode
+type TBlock_ = array[0..7] of Byte;
+procedure Pack_(const Text_: string; var Block_: TBlock_);
+var Size_: Integer;
+begin
+  FillChar(Block_, SizeOf(Block_), 0);
+  Size_ := Length(Text_);
+  Move(Pointer(Text_)^, Block_, Size_);
+end;
+function Check: Boolean;
+var B: TBlock_;
+begin
+  Pack_('ABCD', B);
+  Result := (B[1] = $42) and (B[3] = $44);
+end;
+
+=== byte-walk trap unicode
+function Sum_(const Text_: string): Integer;
+var Cursor_: PByte; I: Integer;
+begin
+  Result := 0;
+  Cursor_ := Pointer(Text_);
+  for I := 1 to Length(Text_) do
+  begin
+    Result := Result + Cursor_^;
+    Inc(Cursor_);
+  end;
+end;
+function Check: Boolean;
+begin
+  Result := Sum_('ABCD') = $41 + $42 + $43 + $44;
+end;
+
+=== compare-memory trap unicode
+function Same_(const Left_, Right_: string): Boolean;
+begin
+  Result := (Length(Left_) = Length(Right_)) and
+    CompareMem(Pointer(Left_), Pointer(Right_), Length(Left_));
+end;
+function Check: Boolean;
+begin
+  Result := Same_('ABCD', 'ABCD') and not Same_('ABCD', 'ABXY');
+end;
+
+=== fill-with-spaces trap unicode
+type TLine_ = array[0..9] of Char;
+procedure Clear_(var Line_: TLine_);
+begin
+  FillChar(Line_, SizeOf(Line_), ' ');
+end;
+function Check: Boolean;
+var L: TLine_;
+begin
+  Clear_(L);
+  Result := (L[0] = ' ') and (L[9] = ' ');
+end;
+
+=== string-of-spaces trap unicode
+function Blank_(Count_: Integer): string;
+begin
+  SetLength(Result, Count_);
+  FillChar(Pointer(Result)^, Count_, 32);
+end;
+function Check: Boolean;
+begin
+  Result := Blank_(6) = '      ';
+end;
+
+=== text-into-bytes trap unicode
+type TFrame_ = array[0..15] of Byte;
+procedure Fill_(var Frame_: TFrame_; const Text_: string);
+begin
+  FillChar(Frame_, SizeOf(Frame_), 0);
+  StrPCopy(PChar(@Frame_[0]), Text_);
+end;
+function Check: Boolean;
+var F: TFrame_;
+begin
+  Fill_(F, 'ABCD');
+  Result := F[1] = $42;
+end;
+
+=== bytes-to-text trap unicode
+function Name_(Data_: PByte; Count_: Integer): string;
+begin
+  SetString(Result, PChar(Data_), Count_);
+end;
+function Check: Boolean;
+const Data: array[0..15] of Byte = ($41, $42, $43, $44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+begin
+  Result := Name_(@Data[0], 4) = 'ABCD';
+end;
+
+=== char-record-file trap unicode
+type
+  THeader_ = packed record
+    Mark: array[1..4] of Char;
+    Total: Longint;
+  end;
+procedure Store_(Stream_: TStream; const Header_: THeader_);
+begin
+  Stream_.WriteBuffer(Header_, SizeOf(Header_));
+end;
+function Check: Boolean;
+var H: THeader_; M: TMemoryStream;
+begin
+  FillChar(H, SizeOf(H), 0);
+  M := TMemoryStream.Create;
+  Store_(M, H);
+  Result := M.Size = 8;
+  M.Free;
+end;
+
+=== char-type-record trap unicode
+type
+  TCode_ = array[0..5] of Char;
+  TItem_ = packed record
+    Code: TCode_;
+    Amount: Word;
+  end;
+function Offset_: Integer;
+begin
+  Result := SizeOf(TItem_);
+end;
+function Check: Boolean;
+begin
+  Result := Offset_ = 8;
+end;
+
+=== char-indexed-table trap unicode
+type TTable_ = array[Char] of Byte;
+function TableBytes_: Integer;
+begin
+  Result := SizeOf(TTable_);
+end;
+function Check: Boolean;
+begin
+  Result := TableBytes_ = 256;
+end;
+
+=== size-as-count trap unicode
+function Cut_(const Text_: string): string;
+var Buffer_: array[0..7] of Char; Last_: Integer;
+begin
+  Last_ := SizeOf(Buffer_) - 1;
+  Result := Copy(Text_, 1, Last_);
+end;
+function Check: Boolean;
+begin
+  Result := Cut_('ABCDEFGHIJKLMNOPQRST') = 'ABCDEFG';
+end;
+
+=== char-pointer-stride trap unicode
+type PEntry_ = ^TEntry_;
+  TEntry_ = packed record Id, Value: Longint; end;
+function Second_(Base_: Pointer): Longint;
+var Cursor_: PChar;
+begin
+  Cursor_ := Base_;
+  Inc(Cursor_, SizeOf(TEntry_));
+  Result := PEntry_(Cursor_)^.Value;
+end;
+function Check: Boolean;
+var E: array[0..3] of TEntry_; I: Integer;
+begin
+  for I := 0 to 3 do E[I].Value := I;
+  Result := Second_(@E[0]) = 1;
+end;
+
+=== nested-pointer-cast trap win64
+function Key_(Owner_: Pointer): Longint;
+begin
+  Result := Longint(Pointer(Owner_));
+end;
+function Check: Boolean;
+begin
+  Result := Pointer(PtrUInt(Key_(Pointer(Fake)))) = Pointer(Fake);
+end;
+
+=== plain-pointer-cast trap win64
+type TSlot_ = class FValue: Integer; end;
+procedure Keep_(Slot_: TSlot_; Data_: Pointer);
+begin
+  Slot_.FValue := Integer(Data_);
+end;
+function Check: Boolean;
+var S: TSlot_;
+begin
+  S := TSlot_.Create;
+  Keep_(S, Pointer(Fake));
+  Result := Pointer(PtrInt(S.FValue)) = Pointer(Fake);
+  S.Free;
+end;
+
+=== field-pointer-cast trap win64
+type TNode_ = record Data: Pointer; end;
+function Handle_(const Node_: TNode_): Cardinal;
+begin
+  Result := Cardinal(Node_.Data);
+end;
+function Check: Boolean;
+var N: TNode_;
+begin
+  N.Data := Pointer(Fake);
+  Result := Pointer(PtrUInt(Handle_(N))) = Pointer(Fake);
+end;
+
+=== absolute-overlay trap win64
+function Number_(Item_: Pointer): Int64;
+var Raw_: Longint absolute Item_;
+begin
+  Result := Raw_;
+end;
+function Check: Boolean;
+begin
+  Result := Number_(Pointer(Fake)) = Int64(PtrUInt(Fake));
+end;
+
+=== four-byte-pointers trap win64
+type TRefs_ = array[0..3] of Pointer;
+function Pick_(const Refs_: TRefs_; Index_: Integer): Pointer;
+var Cursor_: PByte;
+begin
+  Cursor_ := @Refs_[0];
+  Inc(Cursor_, Index_ * 4);
+  Result := PPointer(Cursor_)^;
+end;
+function Check: Boolean;
+var R: TRefs_; I: Integer;
+begin
+  for I := 0 to 3 do R[I] := Pointer(PtrUInt(I + 1));
+  Result := Pick_(R, 2) = Pointer(3);
+end;
+
+=== copy-four-each trap win64
+type TRefs_ = array[0..3] of Pointer;
+procedure Copy_(const Source_: TRefs_; var Target_: TRefs_; Count_: Integer);
+begin
+  Move(Source_, Target_, Count_ * 4);
+end;
+function Check: Boolean;
+var A, B: TRefs_; I: Integer;
+begin
+  FillChar(B, SizeOf(B), 0);
+  for I := 0 to 3 do A[I] := Pointer(PtrUInt(I + 1));
+  Copy_(A, B, 4);
+  Result := B[3] = A[3];
+end;
+
+=== pointer-record-size trap win64
+type
+  TLink_ = packed record
+    Next: Pointer;
+    Count: Longint;
+  end;
+function Bytes_: Integer;
+begin
+  Result := SizeOf(TLink_);
+end;
+function Check: Boolean;
+begin
+  Result := Bytes_ = 8;
+end;
+
+=== object-record-size trap win64
+type
+  TEntry_ = packed record
+    Owner: TStringList;
+    Position: Longint;
+  end;
+function Bytes_: Integer;
+begin
+  Result := SizeOf(TEntry_);
+end;
+function Check: Boolean;
+begin
+  Result := Bytes_ = 8;
+end;
+
+=== extended-in-file trap win64
+type
+  TReading_ = packed record
+    Value: Extended;
+    Flag: Word;
+  end;
+function RowSize_: Integer;
+begin
+  Result := SizeOf(TReading_);
+end;
+function Check: Boolean;
+begin
+  Result := RowSize_ = 12;
+end;
+
+=== tag-through-integer trap win64
+procedure Swap_(Left_, Right_: TComponent);
+var Saved_: Integer;
+begin
+  Saved_ := Left_.Tag;
+  Left_.Tag := Right_.Tag;
+  Right_.Tag := Saved_;
+end;
+function Check: Boolean;
+var A, B: TComponent;
+begin
+  A := TComponent.Create(nil);
+  B := TComponent.Create(nil);
+  A.Tag := PtrInt(Fake);
+  Swap_(A, B);
+  Result := B.Tag = PtrInt(Fake);
+  A.Free;
+  B.Free;
+end;
+
+=== pointer-as-parameter trap win64
+var Last_: Pointer;
+procedure Notify_(Code_: Integer; Param_: Longint);
+begin
+  Last_ := Pointer(PtrUInt(Cardinal(Param_)));
+end;
+procedure Raise_(Data_: PChar);
+begin
+  Notify_(1, Longint(Data_));
+end;
+function Check: Boolean;
+begin
+  Raise_(PChar(Fake));
+  Result := Last_ = Pointer(Fake);
+end;
+
+=== register-assembly trap win64
+function Twice_(Value_: Integer): Integer;
+asm
+  push ebx
+  mov ebx, eax
+  add eax, ebx
+  pop ebx
+end;
+function Check: Boolean;
+begin
+  Result := Twice_(21) = 42;
+end;
+
+=== ansi-write safe
+procedure Save_(Stream_: TStream; const Text_: string);
+var Raw_: AnsiString;
+begin
+  Raw_ := AnsiString(Text_);
+  Stream_.WriteBuffer(Raw_[1], Length(Raw_));
+end;
+function Check: Boolean;
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  Save_(M, 'ABCD');
+  Result := (M.Size = 4) and (PByteArray(M.Memory)^[1] = $42);
+  M.Free;
+end;
+
+=== scaled-move safe
+function Clone_(const Text_: string): string;
+begin
+  SetLength(Result, Length(Text_));
+  Move(Text_[1], Result[1], Length(Text_) * SizeOf(Char));
+end;
+function Check: Boolean;
+begin
+  Result := Clone_('ABCD') = 'ABCD';
+end;
+
+=== byte-buffer-write safe
+procedure Save_(Stream_: TStream; Total_: Longint);
+var Buffer_: array[0..3] of Byte;
+begin
+  Move(Total_, Buffer_, SizeOf(Total_));
+  Stream_.WriteBuffer(Buffer_, SizeOf(Buffer_));
+end;
+function Check: Boolean;
+var M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  Save_(M, 66);
+  Result := (M.Size = 4) and (PByteArray(M.Memory)^[0] = 66);
+  M.Free;
+end;
+
+=== short-string-record safe
+type
+  THeader_ = packed record
+    Mark: string[7];
+    Total: Longint;
+  end;
+function Bytes_: Integer;
+begin
+  Result := SizeOf(THeader_);
+end;
+function Check: Boolean;
+begin
+  Result := Bytes_ = 12;
+end;
+
+=== ansi-char-record safe
+type
+  THeader_ = packed record
+    Mark: array[1..4] of AnsiChar;
+    Total: Longint;
+  end;
+function Bytes_: Integer;
+begin
+  Result := SizeOf(THeader_);
+end;
+function Check: Boolean;
+begin
+  Result := Bytes_ = 8;
+end;
+
+=== digits-set safe
+function Digits_(const Text_: string): string;
+var I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(Text_) do
+    if Text_[I] in ['0'..'9'] then Result := Result + Text_[I];
+end;
+function Check: Boolean;
+begin
+  Result := Digits_('A1-B2') = '12';
+end;
+
+=== digit-value safe
+function Total_(const Text_: string): Integer;
+var I: Integer;
+begin
+  Result := 0;
+  for I := 1 to Length(Text_) do Result := Result + Ord(Text_[I]) - Ord('0');
+end;
+function Check: Boolean;
+begin
+  Result := Total_('1234') = 10;
+end;
+
+=== native-cast safe
+function Key_(Owner_: Pointer): PtrInt;
+begin
+  Result := PtrInt(Owner_);
+end;
+function Check: Boolean;
+begin
+  Result := Pointer(Key_(Pointer(Fake))) = Pointer(Fake);
+end;
+
+=== small-number-tag safe
+procedure Mark_(Item_: TComponent; Row_: Integer);
+begin
+  Item_.Tag := Row_;
+end;
+function Check: Boolean;
+var A: TComponent;
+begin
+  A := TComponent.Create(nil);
+  Mark_(A, 7);
+  Result := A.Tag = 7;
+  A.Free;
+end;
+
+=== number-in-list safe
+function Second_: Integer;
+var List_: TStringList;
+begin
+  List_ := TStringList.Create;
+  List_.AddObject('a', TObject(PtrInt(10)));
+  List_.AddObject('b', TObject(PtrInt(20)));
+  Result := Integer(PtrInt(List_.Objects[1]));
+  List_.Free;
+end;
+function Check: Boolean;
+begin
+  Result := Second_ = 20;
+end;
+
+=== integer-cast safe
+function Whole_(Amount_: Int64): Integer;
+begin
+  Result := Integer(Amount_ div 100);
+end;
+function Check: Boolean;
+begin
+  Result := Whole_(12345) = 123;
+end;
+
+=== clear-record safe
+type TState_ = record Count, Limit: Integer; Open: Boolean; end;
+procedure Reset_(var State_: TState_);
+begin
+  FillChar(State_, SizeOf(State_), 0);
+end;
+function Check: Boolean;
+var S: TState_;
+begin
+  S.Count := 5;
+  Reset_(S);
+  Result := (S.Count = 0) and not S.Open;
+end;
+
+=== count-limited-copy safe
+function Cut_(const Text_: string): string;
+var Buffer_: array[0..7] of Char;
+begin
+  StrLCopy(Buffer_, PChar(Text_), Length(Buffer_) - 1);
+  Result := Buffer_;
+end;
+function Check: Boolean;
+begin
+  Result := Cut_('ABCDEFGHIJKLMNOPQRST') = 'ABCDEFG';
+end;
+
+=== memory-only-char safe
+type TKey_ = record Letter: Char; Row: Integer; end;
+function Label_(const Key_: TKey_): string;
+begin
+  Result := Key_.Letter + IntToStr(Key_.Row);
+end;
+function Check: Boolean;
+var K: TKey_;
+begin
+  K.Letter := 'B';
+  K.Row := 3;
+  Result := Label_(K) = 'B3';
+end;
+
+=== words-in-comments safe
+{ Old version: asm mov eax, [edx] end; Integer(Self); Stream.Write(S[1], Length(S)) }
+function Title_: string;
+begin
+  Result := 'asm Integer(Self) Move(S[1], B, Length(S))'; // GetWindowLong(Handle, 0)
+end;
+function Check: Boolean;
+begin
+  Result := Pos('Self', Title_) > 0;
+end;
+
+=== scaled-pointers safe
+type TRefs_ = array[0..3] of Pointer;
+procedure Copy_(const Source_: TRefs_; var Target_: TRefs_; Count_: Integer);
+begin
+  Move(Source_, Target_, Count_ * SizeOf(Pointer));
+end;
+function Check: Boolean;
+var A, B: TRefs_; I: Integer;
+begin
+  for I := 0 to 3 do A[I] := Pointer(PtrUInt(I + 1));
+  Copy_(A, B, 4);
+  Result := B[3] = A[3];
+end;
+
+=== double-in-file safe
+type TReading_ = packed record Value: Double; Flag: Word; end;
+function RowSize_: Integer;
+begin
+  Result := SizeOf(TReading_);
+end;
+function Check: Boolean;
+begin
+  Result := RowSize_ = 10;
+end;
