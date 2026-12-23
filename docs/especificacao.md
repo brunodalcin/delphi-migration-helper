@@ -61,7 +61,8 @@
 | Semantica com sinonimos (exploratorio) | 14/20 | 2/20 |
 | Hibrido com sinonimos (exploratorio) | 18/20 | 7/20 |
 
-**Criterio nao atendido:** semantica e hibrido perderam nos dois conjuntos. A busca
+**Criterio nao atendido:** semantica e hibrido ficaram abaixo do BM25 com sinonimos nos dois
+conjuntos e perderam mais de 1 de 20 em `same`. A busca
 semantica nao entra no MCP; a busca por palavras, com termos escolhidos pelo Claude, entra.
 
 Limites: um unico modelo pequeno (paraphrase-multilingual-MiniLM-L12-v2), sem ajuste;

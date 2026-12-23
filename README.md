@@ -6,6 +6,8 @@ project search and tested edits.
 **Status: early version.** The MCP server works with Free Pascal on the sample system here.
 It has not been tried on Delphi 12 or on a real legacy system yet.
 
+Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md).
+
 Independent project, not affiliated with or endorsed by Embarcadero.
 
 ## Tools
