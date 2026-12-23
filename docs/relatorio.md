@@ -122,7 +122,8 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 
 ## Próximos passos
 
-1. **Validar no Delphi 12 Community Edition,** começando pelos 20 casos. É o que mais pode mudar
+1. **Validar no Delphi Community Edition** (hoje na versão 13), começando pelos 20 casos, com este
+   [roteiro](validacao-delphi.md). É o que mais pode mudar
    as conclusões.
 2. **Usar um projeto aberto real,** com telas e código que não escrevemos.
 3. **Comparar o Claude com e sem o servidor,** com várias execuções por caso, medindo acertos,

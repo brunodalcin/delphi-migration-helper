@@ -59,7 +59,12 @@ combine that with a rule that always allows the `apply` tool.
 ```
 python -m unittest discover -s tests
 python evals/analyzer_check.py
+python delphi/generate.py --check
 ```
+
+The `delphi` folder has two projects that run the 20 cases in the Delphi IDE, for Win32 and
+Win64. They pass with Free Pascal and have not been opened in Delphi yet. Steps, in Portuguese:
+[docs/validacao-delphi.md](docs/validacao-delphi.md).
 
 ## Evaluation cases
 

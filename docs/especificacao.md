@@ -1,6 +1,7 @@
 # Especificacao
 
 - **Origem e destino:** Delphi 7 a 2007 para Delphi 12 (Community Edition).
+  Desde agosto de 2026 a edicao gratuita e a 13; a validacao usa a versao disponivel.
 - **Cobre:** Unicode e 64 bits. BDE/FireDAC e componentes de terceiros: so avisa.
 - **Fluxo:** analisa, busca a regra, mostra o diff, usuario aprova, aplica, testa.
 - **Seguranca:** branch Git separada; se falhar, desfaz so aquela mudanca.
@@ -76,5 +77,5 @@ Um modelo maior ou treinado pode ir melhor.
 3. MCP: analisar, buscar por palavras, propor diff, aplicar com aprovacao, testar, desfazer.
    **Feito no Free Pascal,** com uma migracao completa em sessao real do Claude Code.
 4. Medir de novo os casos com o MCP, sem supor ganho.
-5. Validacao no Delphi 12: mini sistema com telas e uma biblioteca aberta, 32 e 64 bits.
+5. Validacao no Delphi: primeiro os 20 casos (`docs/validacao-delphi.md`), depois mini sistema com telas e uma biblioteca aberta, 32 e 64 bits.
 6. Publicacao no GitHub.

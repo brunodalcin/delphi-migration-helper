@@ -1,1 +1,4 @@
 * text=auto eol=lf
+delphi/**/*.pas eol=crlf
+delphi/*.dpr eol=crlf
+delphi/*.dproj eol=crlf

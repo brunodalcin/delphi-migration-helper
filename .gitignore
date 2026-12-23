@@ -6,3 +6,11 @@ __pycache__/
 .env
 .venv/
 .cache/
+delphi/out/
+__history/
+__recovery/
+*.dproj.local
+*.identcache
+*.dsk
+*.stat
+*.res
