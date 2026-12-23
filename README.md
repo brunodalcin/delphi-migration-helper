@@ -168,6 +168,7 @@ higher. Rules, details and limits: [evals/abbrevia](evals/abbrevia/README.md).
 - The Community Edition has no command line compiler, so the Delphi step is done in the IDE.
 - The cases are small and synthetic, written by one Claude model and solved by another.
 - The analyzer guesses types from one unit at a time and misses traps. No findings does not mean safe.
+- Results come from Delphi 13. Delphi 12 was not tested.
 - Passing 20 of 20 does not show that migrating a real system this way is safe.
 
 Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md).
@@ -175,16 +176,18 @@ Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md
 ## Reproduce
 
 ```
-python -m unittest discover -s tests        # server and report
+python evals/check_all.py
+```
+
+This one command proves the cases, tests the server and the report, and stresses the module report. It
+needs Python, Git and Free Pascal, and takes about two minutes. GitHub Actions runs
+the same command. To look at one result by itself:
+
+```
 python evals/validate.py                    # each case worked before, breaks now, can be solved
-python evals/validate.py --set hard
-python evals/analyzer_check.py              # does analyze point at the known traps?
-python evals/stress/stress.py validate      # prove the stress snippets (--set holdout)
 python evals/stress/stress.py analyze       # what the analyzer misses (--set holdout)
-python evals/stress/stress.py report        # module report on 300 generated modules
 python evals/sample_report.py               # data for the module chart
 python evals/charts.py                      # draw the charts from the result files
-python delphi/generate.py --check           # the 20 cases in one program, with Free Pascal
 python evals/retrieval/search.py            # keyword search
 ```
 
@@ -226,7 +229,7 @@ Delphi, but on these 20 cases Delphi 13 gave the same pass or fail result in eve
 |---|---|
 | `src/` | The MCP server and the module report |
 | `tests/` | Tests of both |
-| `evals/` | Cases, hidden tests, search comparison and chart scripts |
+| `evals/` | Cases, hidden tests, the Abbrevia comparison, stress tests and chart scripts |
 | `delphi/` | Projects that run the 20 cases in the Delphi IDE, and their results |
 | `docs/` | Study report, decisions, charts and Delphi guide, in Portuguese |
 
@@ -235,4 +238,11 @@ Delphi, but on these 20 cases Delphi 13 gave the same pass or fail result in eve
 Comparing with a baseline and refusing binary forms are ideas from the tests of
 [claude-delphi](https://github.com/gsut/claude-delphi) (MIT). No code was copied.
 
+[Abbrevia](https://sourceforge.net/projects/tpabbrevia/) (MPL 1.1) is used in one comparison. Its code is
+not in this repository.
+
 Independent project, not affiliated with or endorsed by Embarcadero.
+
+## License
+
+[MIT](LICENSE).

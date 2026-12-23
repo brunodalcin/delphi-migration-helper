@@ -12,8 +12,10 @@ Dezembro de 2026. Estudo feito com Claude Opus 5.6, Free Pascal 3.2.2 e Delphi 1
 - **O que construímos foi um servidor MCP** que organiza a migração: aponta riscos, busca regras
   no projeto, pede aprovação, testa e desfaz. Ele já completou uma migração em uma sessão real.
 - **As 20 soluções de referência passam no Delphi 13,** em 32 e 64 bits.
-- **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que isso vale para um
-  sistema real.
+- **Em uma biblioteca real, deu empate.** O Claude migrou o núcleo do Abbrevia 3.05 com e sem o
+  servidor, e os dois resultados passaram em 22 de 22 verificações, também no Delphi 13.
+- **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que isso vale para sistemas
+  com telas e banco de dados.
 
 ## O que está sendo feito
 
@@ -130,7 +132,7 @@ e o teste oculto tiveram commit antes da primeira execução.
 
 ![Piloto do Abbrevia](charts/abbrevia.svg)
 
-- **Empate:** os dois lados passaram em 22 de 22 verificações. Sem migrar, o resultado é 0 de 22.
+- **Empate:** os dois lados passaram em 22 de 22 verificações. Sem migrar, no Free Pascal, é 0 de 22.
 - **O MCP não aumentou o acerto.** O que mudou foi o rastro: 14 commits pequenos, contra
   um único commit grande.
 - **O teste bateu no teto,** então ele não consegue separar os dois lados.
@@ -167,10 +169,11 @@ Um modelo maior ou treinado pode ir melhor.
 
 ## Limites
 
-- **No Delphi, só as soluções de referência foram testadas,** e na versão 13. A 12 não foi testada.
+- **Nos 20 casos, só as soluções de referência rodaram no Delphi.** Do que o Claude escreveu, só o
+  Abbrevia rodou lá. Tudo foi na versão 13; a 12 não foi testada.
 - **Os casos são sintéticos e pequenos,** criados por um modelo Claude e resolvidos por outro. Isso
   pode favorecer o Claude.
-- **Houve uma execução por caso.** Não sabemos quanto o resultado varia.
+- **Houve uma execução por caso,** e uma de cada lado no Abbrevia. Não sabemos quanto o resultado varia.
 - **O isolamento dependeu de instrução.** Conferimos os registros e não achamos acesso aos testes.
 - **As 24 de 24 armadilhas apontadas por `analyze` não medem precisão.** As regras foram escritas
   por quem conhecia os casos e ajustadas depois de duas falhas.
@@ -180,21 +183,16 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 
 ## Próximos passos
 
-1. **Migrar um projeto aberto real,** com telas e código que não escrevemos, e testar no Delphi 13.
-   É o que mais pode mudar as conclusões.
-2. **Validar no Delphi as respostas do Claude,** não só as soluções de referência.
-3. **Comparar o Claude com e sem o servidor,** com várias execuções por caso, medindo acertos,
-   custo e mudanças indevidas.
+1. **Migrar um projeto com telas** que não escrevemos e testar no Delphi 13.
+2. **Comparar com e sem o servidor em algo mais difícil,** com pelo menos 3 execuções de cada lado. O
+   Abbrevia foi resolvido por completo pelos dois, então não separa um do outro.
+3. **Ensinar a análise a reconhecer o `PPointerList`,** e medir com trechos novos.
 
 ## Como reproduzir
 
 ```
-python evals/validate.py
-python evals/validate.py --set hard
-python evals/analyzer_check.py
-python evals/retrieval/search.py
+python evals/check_all.py
 ```
 
-Os três primeiros usam os casos de migração; os dois `validate.py` precisam do Free Pascal. As
-instruções para a busca semântica estão no [README](../README.md). As decisões e critérios, na
+Ele roda todas as checagens e precisa do Python, do Git e do Free Pascal. As instruções para a busca semântica estão no [README](../README.md). As decisões e critérios, na
 ordem em que foram tomados, estão na [especificação](especificacao.md).

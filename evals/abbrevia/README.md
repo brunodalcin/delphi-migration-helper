@@ -83,6 +83,6 @@ The migrated sources are not published here.
 - The original passes 11 of 11 when built as Delphi 7 would. The pilot showed that 22 of 22 can be
   reached in Unicode mode with Free Pascal.
 - Later versions of Abbrevia are public, so the model may remember them. This affects both arms.
-- The visual, CLX and COM units were not migrated or tested. Abbrevia 5.0 is no reference here, because it switches Unicode strings
-  off for Free Pascal.
+- The visual, CLX and COM units were not migrated or tested.
+- Abbrevia 5.0 is no reference here, because it switches Unicode strings off for Free Pascal.
 - One obstacle that only Free Pascal has was removed from the start of both arms (`prepare.py`).
