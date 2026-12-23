@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .analyzer import analyze, blank, int32_aliases, used_units
-from .compiler import TARGETS, find_fpc, run
+from .compiler import TARGETS, find_fpc, run, without_unicode
 from .project import Project, ToolError, decode
 
 PASSED, FAILED, ERROR, BLOCKED, UNTESTED, DELPHI = STATES = (
@@ -122,6 +122,9 @@ def explain(output, full, units):
     if not found:
         return ERROR, output.strip().splitlines()[-1][:200] if output.strip() else "no output"
     where = Path(found[1]).name
+    if "cannot be converted to ansi/shortstring at compile-time" in found[3]:
+        # Free Pascal refuses a resourcestring in a typed constant in Unicode mode; Delphi does not.
+        return DELPHI, f"{where} line {found[2]}: likely a Free Pascal limit on string constants"
     if where.lower() == full.name.lower():
         return ERROR, f"line {found[2]}: {found[3]}"
     return BLOCKED, f"{where} line {found[2]}: {found[3]}"
@@ -216,6 +219,8 @@ def make_report(project, fpc=None, run_tests=True):
         old = Builder(project, fpc, "win32", "delphi", folder / "old") if broken else None
         old_errors = {f for f in broken if old.build(f) is not None}
     aliases = int32_aliases(texts.values())
+    sources = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
+    old_strings = without_unicode(sources)
     rows = []
     for full in modules:
         per_target = {t: done[i][0][full] for i, t in enumerate(TARGETS)}
@@ -224,6 +229,8 @@ def make_report(project, fpc=None, run_tests=True):
         reasons = [f"{t}: {r}" for t, (s, r) in per_target.items() if s == state and r]
         same = len({r for s, r in per_target.values()}) == 1
         reason = per_target["win32"][1] if same else "; ".join(reasons)
+        if full in old_strings and state in (PASSED, UNTESTED):
+            state, reason = DELPHI, "its source turns Unicode strings off for Free Pascal"
         if full in old_errors:
             reason += " (also fails in Delphi 7 mode: broken code or a Free Pascal limit)"
         rows.append({"module": project.name(full), "state": state,

@@ -1,5 +1,6 @@
 """Build and run project tests with Free Pascal, as an approximation of Delphi 12."""
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -10,6 +11,25 @@ from .project import ToolError
 
 TARGETS = {"win32": "i386", "win64": "x86_64"}
 WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi 12."
+
+
+# A source can switch Free Pascal back to one-byte strings, and then a pass proves nothing.
+NOT_UNICODE = re.compile(r"\{\$mode\s+(?!delphiunicode\b)\w+|\{\$modeswitch\s+unicodestrings\s*-",
+                         re.I)
+
+
+def without_unicode(texts):
+    """Return the files that turn Unicode strings off, directly or through an include file."""
+    bad = {f for f, text in texts.items() if NOT_UNICODE.search(text)}
+    while True:
+        names = {n for f in bad for n in (f.name.lower(), f.stem.lower())
+                 if f.suffix.lower() == ".inc"}
+        new = {f for f, text in texts.items() if f not in bad and any(
+            Path(i.strip("'")).name.lower() in names
+            for i in re.findall(r"\{\$I(?:NCLUDE)?\s+([^\s}]+)", text, re.I))}
+        if not new:
+            return bad
+        bad |= new
 
 
 def find_fpc(explicit=None):
@@ -63,5 +83,12 @@ def test(project, fpc, units=(), tests=()):
         verdict = "failed"
     else:
         verdict = "passed" if tests else "review by hand"
+    texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
+    old_strings = sorted(project.name(f) for f in without_unicode(texts))
+    if old_strings and verdict == "passed":
+        verdict = "review by hand"
     note = WARNING if tests else WARNING + " It compiles, but no behaviour was tested."
+    if old_strings:
+        note += (" These files turn Unicode strings off for Free Pascal, so this run does not show "
+                 f"what Delphi 12 does: {', '.join(old_strings[:10])}")
     return {"verdict": verdict, "results": results, "note": note}

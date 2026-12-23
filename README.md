@@ -47,10 +47,12 @@ python -m delphi_migration_helper.report C:/path/to/project
 | compile error | The error is in this module |
 | blocked | A module it depends on does not compile |
 | untested | It builds, but no test uses it, so nobody knows if it works |
-| check in Delphi | It needs a unit that Free Pascal does not have, such as VCL screens |
+| check in Delphi | Free Pascal cannot decide, for example because it has no VCL screens |
 
 - Tests are `.dpr` programs in a folder named `test`, `tests`, `teste` or `testes`. They exit with 0
   on success. The report runs them on your machine, so use it on code you trust, or add `--no-run`.
+- A source that turns Unicode strings off with `{$MODE DELPHI}` never counts as passed. Neither does
+  an error known to be a limit of Free Pascal; both become "check in Delphi".
 - For screens, it also checks the `.dfm` against the unit: components and event handlers that are
   missing from the code are listed even without Delphi.
 - `--json FILE` and `--markdown FILE` save the report. `--baseline FILE` compares it with an older
@@ -147,6 +149,12 @@ terms chosen by Claude.
 The chart at the top comes from [delphi/results](delphi/results). On these 20 cases, Free Pascal and
 Delphi 13 gave the same pass or fail result in every run. What ran there are the reference
 solutions, not the answers Claude gave.
+
+### Next: a real library
+
+The 28,000 lines of Abbrevia 3.05, from the Delphi 7 era, are ready to be migrated with and without
+the server. The rules and the hidden checks were written before the first run, which has not happened
+yet: [evals/abbrevia](evals/abbrevia/README.md).
 
 ## Limits
 
