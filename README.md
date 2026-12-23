@@ -66,17 +66,20 @@ python -m delphi_migration_helper.report C:/path/to/project
 
 | Tool | What it does | Changes files |
 |---|---|---|
-| `analyze` | Points at lines that Unicode strings or 64-bit pointers may break, and related units | No |
+| `analyze` | Points at lines that Unicode strings, 64-bit pointers or changed list types may break, and shows where each routine is used: code, form events and strings | No |
 | `search` | Keyword search in the project's documents and code | No |
 | `propose` | Prepares an edit and returns its diff | No |
 | `apply` | Asks you to approve the diff, then commits it on the `delphi-migration` branch | Yes |
-| `test` | Compiles units and runs test programs for Win32 and Win64 with Free Pascal | No |
+| `test` | Compiles units and runs test programs for Win32 and Win64 with Free Pascal, and lists only the compiler warnings that are new since the migration began | No |
 | `undo` | Reverts one applied change with a new commit | Yes |
 
 - A clean compile without a behaviour test is reported as `review by hand`, never as passed.
 - Edits keep the file's encoding and line ends, and stay inside the project folder.
 - `test` runs the project's own test programs on your machine. Use it on code you trust.
 - `analyze` matches patterns. A unit with no findings is not proven safe.
+- Uses are matched by name. A routine with no use found is not proven dead.
+- New warnings can only be listed when the old code also builds with Free Pascal. The original Abbrevia
+  does not, so there `test` says that it could not compare. No new warnings is not proof either.
 - BDE is only reported. Other third-party components are not detected.
 
 ## Setup
@@ -134,6 +137,11 @@ Every trap was first proven with Free Pascal: it works in old mode and breaks in
 mode. The first set was committed before the analyzer ran on it, and the held-out set before any
 rule changed. The held-out number is the one to trust, with a caveat: the same author wrote the
 rules and both sets.
+
+A third set covers list types that became dynamic arrays in Delphi XE2, the trap found in Abbrevia. The
+rule finds 6 of 6 traps with 1 false alarm in 5 safe snippets. That is no measure of accuracy, because the
+rule was written for this trap. Free Pascal kept the old type, so the proof uses a small unit that
+declares both versions.
 
 In a generated system of 300 modules, the module report gave all 300 the expected state in about
 20 seconds. The first run got 275: modules with two problems at once were reported as one or the
@@ -235,8 +243,10 @@ Delphi, but on these 20 cases Delphi 13 gave the same pass or fail result in eve
 
 ## Credits
 
-Comparing with a baseline and refusing binary forms are ideas from the tests of
-[claude-delphi](https://github.com/gsut/claude-delphi) (MIT). No code was copied.
+Comparing with a baseline, refusing binary forms, showing only new warnings and listing uses by kind are
+ideas from [claude-delphi](https://github.com/gsut/claude-delphi) (MIT) and its author's
+[article](https://medium.com/@gokhan.sut_29411/the-empty-twin-rows-using-claude-code-on-a-legacy-delphi-code-base-9d0f7fbd723a).
+No code was copied.
 
 [Abbrevia](https://sourceforge.net/projects/tpabbrevia/) (MPL 1.1) is used in one comparison. Its code is
 not in this repository.

@@ -36,7 +36,7 @@ def load(name):
             for i in range(1, len(parts), 4)]
 
 
-def make_unit(name, code, rng):
+def make_unit(name, code, rng, uses="SysUtils, Classes"):
     """Return a unit around one snippet, with random names and some ordinary code."""
     names = {n: n[:-1] + rng.choice(ENDINGS) + str(rng.randint(1, 99))
              for n in sorted(set(re.findall(r"\b\w+_\b", code)))}
@@ -46,13 +46,15 @@ def make_unit(name, code, rng):
         f"  Result := A * {rng.randint(2, 9)} + B;\nend;\n" for i in range(rng.randint(0, 6)))
     # Fake stands for an address that does not fit in 32 bits when pointers are larger.
     return (f"unit {name};\ninterface\nfunction Check: Boolean;\nimplementation\n"
-            "uses SysUtils, Classes;\nconst Fake = {$IFDEF WIN64}$123456789A{$ELSE}$12345678"
+            f"uses {uses};\n"
+            "const Fake = {$IFDEF WIN64}$123456789A{$ELSE}$12345678"
             f"{{$ENDIF}};\n{extra}{code.strip()}\nend.\n")
 
 
 def validate(name):
     snippets = load(name)
     fpc = find_fpc()
+    uses = "SysUtils, Classes" + (", ListTypes" if name == "lists" else "")
 
     def one(job):
         snippet, mode = job
@@ -60,11 +62,12 @@ def validate(name):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
             folder = Path(temp)
             (folder / "Module.pas").write_text(make_unit("Module", snippet["code"],
-                                                         random.Random(snippet["name"])))
+                                                         random.Random(snippet["name"]), uses))
             (folder / "Run.dpr").write_text("program Run; {$APPTYPE CONSOLE} uses Module; begin "
                                             "if Check then Writeln('OK') else Halt(1); end.")
             code, output = run([fpc, f"-P{cpu}", f"-T{target}", f"-M{dialect}", "-Rintel", "-l-",
-                                "-ve", "Run.dpr"], folder, 60)
+                                "-ve", f"-Fu{HERE}", f"-FU{folder}",
+                                *([] if mode == "old" else ["-dMODERN"]), "Run.dpr"], folder, 60)
             if code:
                 return "no build", output
             code, output = run([str(folder / "Run.exe")], folder, 20)
@@ -161,7 +164,7 @@ def report_large(size=300):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=["validate", "analyze", "report"])
-    parser.add_argument("--set", choices=["snippets", "holdout"], default="snippets")
+    parser.add_argument("--set", choices=["snippets", "holdout", "lists"], default="snippets")
     parser.add_argument("--json", metavar="FILE")
     args = parser.parse_args()
     if args.action == "validate":

@@ -10,6 +10,8 @@ DOCS = "https://docwiki.embarcadero.com/RADStudio/"
 UNICODE = DOCS + "Alexandria/en/Unicode_in_RAD_Studio"
 WIN64 = DOCS + "Sydney/en/Converting_32-bit_Delphi_Applications_to_64-bit_Windows"
 
+LISTS = "https://docwiki.embarcadero.com/Libraries/Sydney/en/API:System.Classes.TPointerList"
+
 # id: (kind, first version that breaks, message, source)
 RULES = {
     "string-bytes": ("unicode", "2009", "A string is read or written as raw bytes. Char is now "
@@ -36,6 +38,9 @@ RULES = {
                       "messages that hold it change.", WIN64),
     "inline-asm": ("win64", "XE2", "Inline assembly for 32 bits does not build for Win64.", WIN64),
     "window-long": ("win64", "XE2", "Use the LongPtr version of this call for pointers.", WIN64),
+    "list-type": ("rtl", "XE2", "This list type of Classes was a fixed array and is now a dynamic "
+                  "array. Code that allocates it, casts to it or writes List^[I] breaks. Declare "
+                  "your own array type, or use Items.", LISTS),
     "bde": ("out of scope", "XE7", "The unit uses the BDE. This tool only warns about it.", WIN64),
 }
 INT32 = {"integer", "longint", "cardinal", "longword", "dword"}
@@ -147,7 +152,10 @@ class Types:
         """Return the text from the routine's heading to the next heading."""
         starts = [m.start() for m in self.ROUTINE.finditer(self.code)]
         begin = max((s for s in starts if s <= position), default=0)
-        return self.code[begin:min((s for s in starts if s > position), default=len(self.code))]
+        body = self.code[begin:min((s for s in starts if s > position), default=len(self.code))]
+        # Declarations after the routine are not part of it.
+        return re.split(r"^end\s*;[^\n]*\n\s*(?=(?:type|const|var)\b)", body, maxsplit=1,
+                        flags=re.I | re.M)[0]
 
 
 def calls(code, names):
@@ -240,13 +248,18 @@ def analyze(text, aliases=INT32):
          lambda m: types.of(m[1], m.start()) in ("pointer", "object"))
     scan("extended-size", r"\bSizeOf\s*\(\s*(\w+)\s*\)", lambda m: "extended" in (
         types.of(m[1], m.start()), types.of_type(m[1])))
-    for match in re.finditer(r"\*\s*4\b|\b4\s*\*|\bshl\s+2\b", code, re.I):
+    for match in re.finditer(r"\*\s*4\b|\b4\s*\*(?!\s*SizeOf\b)|\bshl\s+2\b", code, re.I):
+        if re.search(r"\bSizeOf\s*\(\s*\w+\s*\)\s*$", code[:match.start()], re.I):
+            continue        # four items, not four bytes
         body = types.routine(match.start())
         if re.search(r"\bPPointer\w*\b", body, re.I) or any(
                 types.of(n, match.start()) == "pointers" for n in set(re.findall(r"\w+", body))):
             add("pointer-stride", match.start())
     scan("tag-32bit", r"\b(\w+)\s*:=\s*[\w.]*\.Tag\b", lambda m: declared(code, m[1], names))
     scan("tag-32bit", r"\.Tag\s*:=\s*(\w+)\s*;", lambda m: declared(code, m[1], names))
+    scan("list-type", r"\b[PT](?:Pointer|StringItem)List\b",
+         lambda m: m[0].lower() not in types.types)
+    scan("list-type", r"\.\s*List\s*\^\s*\[")
     scan("inline-asm", r"\basm\b")
     scan("window-long", r"\b[GS]etWindowLong\b")
     scan("bde", r"\b(?:DBTables|BDE)\s*[,;]")

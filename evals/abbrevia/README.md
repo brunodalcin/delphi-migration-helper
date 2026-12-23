@@ -72,7 +72,7 @@ IDE of Delphi 13 Community Edition and judged by the same hidden checks.
   points at the problem. The library may report the failure through an event the program does not use.
 - **A likely cause is `PPointerList`.** In Delphi 13 `TPointerList` is a dynamic array, and the original
   uses it for the hash tables of deflate. Both sessions found this trap and avoided it. Our analyzer
-  does not know it.
+  did not know it during the pilot. A rule was added afterwards.
 - **Free Pascal and Delphi disagree about the original.** Free Pascal refuses to build it, for reasons
   that include a limit of its own; Delphi builds it for Win32. For the migrated copies they agree.
 

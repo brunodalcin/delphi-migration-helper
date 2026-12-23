@@ -24,11 +24,11 @@ MCP é o protocolo que permite ao Claude usar ferramentas externas. O servidor o
 
 | Ferramenta | Função |
 |---|---|
-| `analyze` | Aponta linhas que podem quebrar e as units relacionadas |
+| `analyze` | Aponta linhas que podem quebrar, units relacionadas e onde cada rotina é usada |
 | `search` | Procura regras nos documentos e no código do projeto |
 | `propose` | Prepara a mudança e mostra o diff, sem alterar nada |
 | `apply` | Aplica a mudança aprovada em uma branch separada |
-| `test` | Compila e testa em 32 e 64 bits |
+| `test` | Compila e testa em 32 e 64 bits, e mostra só os avisos novos |
 | `undo` | Desfaz uma mudança específica |
 
 O Claude entende o código e escreve a correção. O servidor fornece informação e controle.
@@ -141,7 +141,7 @@ e o teste oculto tiveram commit antes da primeira execução.
 - **Sem migrar, o Abbrevia engana:** no Delphi 13 ele compila em Win32, só com avisos de função
   obsoleta, e grava zips com 2 dos 5 arquivos. Em Win64 ele não compila.
 - **A causa provável é o `PPointerList`,** que virou um array dinâmico. O Claude achou essa armadilha
-  nas duas sessões, e a nossa análise não a conhece.
+  nas duas sessões. A nossa análise não a conhecia; a regra foi criada depois do piloto.
 
 Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
 
@@ -186,7 +186,8 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 1. **Migrar um projeto com telas** que não escrevemos e testar no Delphi 13.
 2. **Comparar com e sem o servidor em algo mais difícil,** com pelo menos 3 execuções de cada lado. O
    Abbrevia foi resolvido por completo pelos dois, então não separa um do outro.
-3. **Ensinar a análise a reconhecer o `PPointerList`,** e medir com trechos novos.
+3. **Medir se a lista de usos e os avisos novos ajudam** em uma migração. Eles foram criados depois do
+   piloto e ainda não passaram por uma comparação.
 
 ## Como reproduzir
 

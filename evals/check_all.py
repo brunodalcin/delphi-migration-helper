@@ -16,6 +16,7 @@ evals/validate.py --set hard
 evals/stress/stress.py validate
 evals/stress/stress.py validate --set holdout
 evals/validate.py
+evals/stress/stress.py validate --set lists
 -m unittest tests/test_server.py
 evals/stress/stress.py report
 -m unittest tests/test_report.py tests/test_analyzer.py

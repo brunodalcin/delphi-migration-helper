@@ -1,0 +1,173 @@
+# Third set, in the format of snippets.txt, written before the rule for list types.
+# TPointerList was a fixed array in Delphi 7 and is a dynamic array in newer versions. Free Pascal
+# kept the old type, so ListTypes.pas supplies both: the old one, and with MODERN the new one.
+
+=== raw-block trap rtl
+function Sum_(Count_: Integer): Integer;
+var Table_: PPointerList; I: Integer;
+begin
+  GetMem(Table_, Count_ * SizeOf(Pointer));
+  for I := 0 to Count_ - 1 do Table_^[I] := Pointer(PtrInt(I));
+  Result := 0;
+  for I := 0 to Count_ - 1 do Inc(Result, Integer(PtrInt(Table_^[I])));
+  FreeMem(Table_);
+end;
+function Check: Boolean;
+begin
+  Result := Sum_(5) = 10;
+end;
+
+=== cast-block trap rtl
+function Third_(Block_: Pointer): Pointer;
+begin
+  Result := PPointerList(Block_)^[2];
+end;
+function Check: Boolean;
+var Data_: array[0..3] of Pointer;
+begin
+  Data_[0] := nil; Data_[1] := nil; Data_[2] := @Data_; Data_[3] := nil;
+  Result := Third_(@Data_) = @Data_;
+end;
+
+=== field-table trap rtl
+type
+  TChain_ = class
+    Heads: PPointerList;
+    constructor Create;
+    destructor Destroy; override;
+  end;
+constructor TChain_.Create;
+begin
+  Heads := AllocMem(16 * SizeOf(Pointer));
+end;
+destructor TChain_.Destroy;
+begin
+  FreeMem(Heads);
+  inherited;
+end;
+function Check: Boolean;
+var Chain_: TChain_;
+begin
+  Chain_ := TChain_.Create;
+  Chain_.Heads^[3] := Chain_;
+  Result := Chain_.Heads^[3] = Chain_;
+  Chain_.Free;
+end;
+
+=== list-caret trap rtl
+function Last_(Source_: TList): Pointer;
+begin
+  Result := Source_.List^[Source_.Count - 1];
+end;
+function Check: Boolean;
+var Items_: TList;
+begin
+  Items_ := TList.Create;
+  Items_.Add(nil);
+  Items_.Add(Items_);
+  Result := Last_(Items_) = Items_;
+  Items_.Free;
+end;
+
+=== list-variable trap rtl
+function Count_(Source_: TList; Wanted_: Pointer): Integer;
+var Slots_: PPointerList; I: Integer;
+begin
+  Slots_ := Source_.List;
+  Result := 0;
+  for I := 0 to Source_.Count - 1 do
+    if Slots_^[I] = Wanted_ then Inc(Result);
+end;
+function Check: Boolean;
+var Items_: TList;
+begin
+  Items_ := TList.Create;
+  Items_.Add(Items_);
+  Items_.Add(nil);
+  Items_.Add(Items_);
+  Result := Count_(Items_, Items_) = 2;
+  Items_.Free;
+end;
+
+=== fixed-variable trap rtl
+function Room_: Integer;
+begin
+  Result := SizeOf(TPointerList) div SizeOf(Pointer);
+end;
+function Check: Boolean;
+begin
+  Result := Room_ >= 100;
+end;
+
+=== own-type safe
+type
+  TPointerList = array[0..99] of Pointer;
+  PPointerList = ^TPointerList;
+function Sum_: Boolean;
+var Table_: PPointerList;
+begin
+  GetMem(Table_, 4 * SizeOf(Pointer));
+  Table_^[3] := Table_;
+  Result := Table_^[3] = Table_;
+  FreeMem(Table_);
+end;
+function Check: Boolean;
+begin
+  Result := Sum_;
+end;
+
+=== items-property safe
+function Last_(Source_: TList): Pointer;
+begin
+  Result := Source_.Items[Source_.Count - 1];
+end;
+function Check: Boolean;
+var Items_: TList;
+begin
+  Items_ := TList.Create;
+  Items_.Add(Items_);
+  Result := Last_(Items_) = Items_;
+  Items_.Free;
+end;
+
+=== other-array safe
+type
+  TSlots_ = array[0..99] of Pointer;
+  PSlots_ = ^TSlots_;
+function Check: Boolean;
+var Table_: PSlots_;
+begin
+  GetMem(Table_, 4 * SizeOf(Pointer));
+  Table_^[3] := Table_;
+  Result := Table_^[3] = Table_;
+  FreeMem(Table_);
+end;
+
+=== field-called-list safe
+type
+  PNode_ = ^TNode_;
+  TNode_ = record
+    List: PNode_;
+    Value: Integer;
+  end;
+function Check: Boolean;
+var Outer_, Inner_: TNode_;
+begin
+  Inner_.Value := 7;
+  Outer_.List := @Inner_;
+  Result := Outer_.List^.Value = 7;
+end;
+
+=== similar-name safe
+type
+  TPointerListOwner_ = class
+    Count: Integer;
+  end;
+function Check: Boolean;
+var Owner_: TPointerListOwner_;
+begin
+  Owner_ := TPointerListOwner_.Create;
+  Owner_.Count := 3;
+  Result := Owner_.Count = 3;
+  Owner_.Free;
+end;

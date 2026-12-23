@@ -22,6 +22,9 @@ class StressTest(unittest.TestCase):
     def test_holdout(self):
         self.check("holdout", 10, 3)
 
+    def test_lists(self):
+        self.check("lists", 6, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

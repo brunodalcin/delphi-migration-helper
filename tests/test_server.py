@@ -117,7 +117,9 @@ class ServerTest(unittest.TestCase):
         _, found = client.tool("search", query="Tag componente endereço ação")
         self.assertIn("docs/convencoes-codigo.md", [r["file"] for r in found["results"]])
         tests = ["tests/CaseTest.dpr"]
-        self.assertEqual(client.tool("test", tests=tests)[1]["verdict"], "failed")
+        first = client.tool("test", tests=tests)[1]
+        self.assertEqual(first["verdict"], "failed")
+        self.assertIsNone(first["warnings"]["new"])
         key = self.propose(client)
         self.assertEqual(self.git("status", "--porcelain"), "")
         failed, applied = client.tool("apply", proposal=key)
@@ -125,13 +127,72 @@ class ServerTest(unittest.TestCase):
         self.assertIn("user approved", applied["approval"])
         self.assertIn("+  Componente.Tag := NativeInt(Acao);", client.questions[0])
         self.assertEqual(self.git("branch", "--show-current"), "delphi-migration")
-        self.assertEqual(client.tool("test", tests=tests)[1]["verdict"], "passed")
+        after = client.tool("test", tests=tests)[1]
+        self.assertEqual(after["verdict"], "passed")
+        self.assertEqual(after["warnings"]["new"], [])
         only = client.tool("test", units=["src/MenuAcoes.pas"])[1]
         self.assertEqual(only["verdict"], "review by hand")
         self.assertFalse(client.tool("undo", change=key)[0])
         self.assertEqual(self.git("diff", "main", "--stat"), "")
         self.assertIn("already undone", client.tool("undo", change=key)[1])
         self.assertEqual(self.git("status", "--porcelain"), "")
+
+    @unittest.skipUnless(HAS_FPC, "needs Free Pascal")
+    def test_only_new_warnings(self):
+        unit = self.folder / "src/Avisos.pas"
+        unit.write_bytes(b"unit Avisos;\ninterface\nfunction Codigo(P: Pointer): Integer;\n"
+                         b"implementation\nfunction Codigo(P: Pointer): Integer;\nbegin\n"
+                         b"  Result := Integer(P);\nend;\nend.\n")
+        self.git("add", ".")
+        self.git("commit", "-qm", "old code with one warning")
+        client = self.client(YES)
+
+        def change(old, new):
+            _, made = client.tool("propose", summary="x", edits=[
+                {"file": "src/Avisos.pas", "old_text": old, "new_text": new}])
+            self.assertFalse(client.tool("apply", proposal=made["proposal"])[0])
+            return client.tool("test", units=["src/Avisos.pas"])[1]["warnings"]
+
+        # The old warning moves to another line and is not reported.
+        moved = change("implementation\n", "implementation\n\n\n")
+        self.assertEqual((moved["new"], moved["total"]["win64"] > 0), ([], True))
+        new = change("Integer(P);\n", "Integer(P);\n  Result := Result + Integer(P);\n")["new"]
+        self.assertEqual([(w["file"], w["times"]) for w in new
+                          if "win64" in w["targets"] and "ordinals" in w["message"]],
+                         [("Avisos.pas", 1)])
+        broken = change("Result + Integer(P)", "Missing")
+        self.assertIsNone(broken["new"])
+        self.assertIn("does not build", broken["why"])
+
+    def test_uses(self):
+        files = {
+            "Tela.pas": "unit Tela;\ninterface\ntype TTela = class(TForm)\n"
+                        "  procedure SalvarClick(Sender: TObject);\n  procedure Sozinha;\nend;\n"
+                        "procedure Abrir(Codigo: Integer);\nimplementation\n"
+                        "procedure TTela.SalvarClick(Sender: TObject);\nbegin\n  Abrir(1);\nend;\n"
+                        "procedure TTela.Sozinha;\nbegin\nend;\n"
+                        "procedure Abrir(Codigo: Integer);\nbegin\nend;\nend.\n",
+            "Tela.dfm": "object Tela: TTela\n  object Salvar: TButton\n"
+                        "    OnClick = SalvarClick\n  end\nend\n",
+            "Outra.dfm": "object Outra: TOutra\n  OnClick = SalvarClick\nend\n",
+            "Velha.dfm": "TPF0 binary",
+            "Menu.pas": "unit Menu;\ninterface\nimplementation\nuses Tela;\n// Abrir(2)\n"
+                        "procedure Mostrar;\nbegin\n  Abrir(3);\n  Chamar('Abrir');\nend;\nend.\n",
+            "Longe.pas": "unit Longe;\ninterface\nimplementation\nprocedure X;\nbegin\n"
+                         "  Abrir(4);\nend;\nend.\n"}
+        for name, text in files.items():
+            (self.folder / "src" / name).write_text(text)
+        client = self.client()
+        _, report = client.tool("analyze", file="src/Tela.pas")
+        self.assertEqual(report["uses"], {
+            "SalvarClick": {"form": ["src/Tela.dfm:3 Salvar.OnClick"]},
+            "Abrir": {"code": ["src/Menu.pas:8 in Mostrar", "src/Tela.pas:11 in TTela.SalvarClick"],
+                      "string": ["src/Menu.pas:9 in Mostrar"]}})
+        self.assertEqual(report["no_use_found"], ["Sozinha"])
+        self.assertEqual(report["binary_forms_not_read"], ["src/Velha.dfm"])
+        _, one = client.tool("analyze", file="src/Tela.pas", routine="Abrir")
+        self.assertIn("src/Longe.pas:6 in X", one["uses"]["Abrir"]["code"])
+        self.assertTrue(client.tool("analyze", file="src/Tela.pas", routine="a b")[0])
 
     def test_refusal_changes_nothing(self):
         for answer, expected in (

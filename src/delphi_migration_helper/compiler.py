@@ -4,10 +4,12 @@ import re
 import shutil
 import subprocess
 import tempfile
+import zipfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from .project import ToolError
+from .project import Project, ToolError
 
 TARGETS = {"win32": "i386", "win64": "x86_64"}
 WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi 12."
@@ -60,7 +62,7 @@ def build(project, fpc, full, target, execute, timeout=60):
         for folder in folders:
             command += [f"-Fu{folder}", f"-Fi{folder}"]
         code, output = run(command + [str(full)], out, timeout)
-        result = {"file": project.name(full), "target": target}
+        result = {"file": project.name(full), "target": target, "warnings": find_warnings(output)}
         if code:
             return result | {"status": "compile error", "output": output[-3000:]}
         if not execute:
@@ -69,7 +71,65 @@ def build(project, fpc, full, target, execute, timeout=60):
         return result | {"status": "failed" if code else "passed", "output": output[-3000:]}
 
 
-def test(project, fpc, units=(), tests=()):
+def find_warnings(output):
+    """Return (file, message, line) for each compiler warning."""
+    return [(Path(file).name, message.strip(), int(line)) for file, line, message in re.findall(
+        r"^(.+?)\((\d+),\d+\) Warning: (.*)$", output, re.M)]
+
+
+def old_copy(project, changes, commit, folder):
+    """Write the project as it was in a commit. Files that are new since then are added to it."""
+    archive = Path(folder) / "old.zip"
+    changes.git("archive", "--format=zip", "-o", str(archive), commit)
+    old = Path(folder) / "old"
+    old.mkdir()
+    with zipfile.ZipFile(archive) as packed:
+        packed.extractall(old)
+    for full in project.files({".pas", ".dpr", ".inc"}):
+        copy = old / project.name(full)
+        if not copy.exists():
+            copy.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(full, copy)
+    return Project(old)
+
+
+def count(results, target, names):
+    """Count each warning once, even when several programs compile the same unit."""
+    total = Counter()
+    for result in results:
+        if result["target"] == target:
+            total |= Counter((f, m) for f, m, _ in result["warnings"] if f.lower() in names)
+    return total
+
+
+def compare_warnings(project, now, before, commit):
+    names = {f.name.lower() for f in project.files({".pas", ".dpr", ".inc"})}
+    summary = {"total": {t: sum(count(now, t, names).values()) for t in TARGETS}}
+    if before is None:
+        return summary | {"new": None, "why": "No applied change to compare with, or the older code could not be read"}
+    summary["compared_with"] = commit[:12]
+    broken = {r["target"] for r in now + before if r["status"] == "compile error"}
+    found = {}
+    for target in TARGETS:
+        if target in broken:
+            continue
+        for (file, message), times in (count(now, target, names)
+                                       - count(before, target, names)).items():
+            row = found.setdefault((file, message), {
+                "file": file, "message": message, "times": 0, "targets": [], "lines": sorted({
+                    line for r in now for f, m, line in r["warnings"] if (f, m) == (file, message)})})
+            row["times"] = max(row["times"], times)
+            row["targets"].append(target)
+    summary["new"] = list(found.values())[:30] if len(broken) < len(TARGETS) else None
+    if len(found) > 30:
+        summary["not_listed"] = len(found) - 30
+    if broken:
+        summary["why"] = ("Not compared, because the code does not build now or did not build "
+                          f"before: {', '.join(sorted(broken))}")
+    return summary
+
+
+def test(project, fpc, units=(), tests=(), changes=None):
     """Verdict is passed only when behaviour was tested, never for a clean compile alone."""
     if not units and not tests:
         raise ToolError("Give units to compile, test programs to run, or both")
@@ -77,8 +137,22 @@ def test(project, fpc, units=(), tests=()):
     jobs += [(project.path(t, {".dpr"}), True) for t in tests]
     fpc = find_fpc(fpc)
     work = [(full, target, execute) for full, execute in jobs for target in TARGETS]
-    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
-        results = list(pool.map(lambda job: build(project, fpc, *job), work))
+    commit = changes.before() if changes else None
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
+            ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        running = pool.map(lambda job: build(project, fpc, *job), work)
+        before = None
+        try:
+            old = commit and old_copy(project, changes, commit, Path(folder).resolve())
+        except (ToolError, OSError, zipfile.BadZipFile):
+            old = None      # the comparison is extra; the test itself must still run
+        if old:
+            before = list(pool.map(lambda job: build(
+                old, fpc, old.root / project.name(job[0]), job[1], False), work))
+        results = list(running)
+    warnings = compare_warnings(project, results, before, commit)
+    for result in results:
+        del result["warnings"]
     if any(r["status"] in ("compile error", "failed") for r in results):
         verdict = "failed"
     else:
@@ -91,4 +165,4 @@ def test(project, fpc, units=(), tests=()):
     if old_strings:
         note += (" These files turn Unicode strings off for Free Pascal, so this run does not show "
                  f"what Delphi 12 does: {', '.join(old_strings[:10])}")
-    return {"verdict": verdict, "results": results, "note": note}
+    return {"verdict": verdict, "results": results, "warnings": warnings, "note": note}

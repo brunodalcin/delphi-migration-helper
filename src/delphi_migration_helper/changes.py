@@ -102,6 +102,14 @@ class Changes:
         return {"change": key, "commit": commit, "branch": BRANCH, "files": names,
                 "next": "Run test. If it fails, call undo with this change id."}
 
+    def before(self):
+        """Return the commit before the first change this server applied, or None."""
+        log = self.git("log", "--format=%H", f"--grep=^{TRAILER}: ", check=False)
+        if log.returncode or not log.stdout.strip():
+            return None
+        parent = self.git("rev-parse", "--verify", log.stdout.split()[-1] + "^", check=False)
+        return parent.stdout.strip() if parent.returncode == 0 else None
+
     def undo(self, key):
         if not re.fullmatch(r"[0-9a-f]{12}", key):
             raise ToolError("Invalid change id")
