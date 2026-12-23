@@ -123,6 +123,22 @@ com 14 armadilhas e 8 trechos seguros, foi congelado antes de mudarmos qualquer 
 - **O relatório por módulo acertou 300 de 300** em um sistema gerado. Na primeira vez foram 275: um
   módulo com dois problemas ao mesmo tempo podia receber um estado ou outro, conforme a ordem.
 
+## Uma biblioteca real: Abbrevia 3.05
+
+O Claude migrou o núcleo do Abbrevia, da época do Delphi 7, uma vez com o MCP e outra sem. As regras
+e o teste oculto tiveram commit antes da primeira execução.
+
+![Piloto do Abbrevia](charts/abbrevia.svg)
+
+- **Empate:** os dois lados passaram em 22 de 22 verificações. Sem migrar, o resultado é 0 de 22.
+- **O MCP não aumentou o acerto.** O que mudou foi o rastro: 14 commits pequenos, contra
+  um único commit grande.
+- **O teste bateu no teto,** então ele não consegue separar os dois lados.
+- **Uma execução de cada lado mostra que a tarefa é possível,** e não qual jeito é melhor.
+- **Falta conferir no Delphi 13.** Tudo foi testado com o Free Pascal.
+
+Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
+
 ## Como o RAG está hoje
 
 - **Embeddings:** fora da ferramenta. O código da comparação continua em `evals/retrieval`.

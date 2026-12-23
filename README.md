@@ -12,8 +12,8 @@ modules really work afterwards.
   checked in Delphi.
 - **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
 
-**Status: early version.** It has not been tried on a real legacy system yet, and it has not been
-shown that Claude migrates better with it than without it. See [Limits](#limits).
+**Status: early version.** On one real library, Claude did equally well with and without it. It has not
+been shown that Claude migrates better with the server, and that result was not checked in Delphi yet. See [Limits](#limits).
 
 ## How it works
 
@@ -150,11 +150,14 @@ The chart at the top comes from [delphi/results](delphi/results). On these 20 ca
 Delphi 13 gave the same pass or fail result in every run. What ran there are the reference
 solutions, not the answers Claude gave.
 
-### Next: a real library
+### A real library: a tie
 
-The 28,000 lines of Abbrevia 3.05, from the Delphi 7 era, are ready to be migrated with and without
-the server. The rules and the hidden checks were written before the first run, which has not happened
-yet: [evals/abbrevia](evals/abbrevia/README.md).
+![Abbrevia pilot](docs/charts/abbrevia.svg)
+
+Claude migrated the core of Abbrevia 3.05, a library from the Delphi 7 era, once with the server and
+once without it. Both runs passed all 22 hidden checks, which exchange zip, tar and gzip files with
+Python. The server run left 14 small commits instead of one large one, but did not score
+higher. Rules, details and limits: [evals/abbrevia](evals/abbrevia/README.md).
 
 ## Limits
 

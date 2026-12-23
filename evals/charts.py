@@ -129,7 +129,18 @@ def stress():
                 f"{after['false_alarms']} false alarms on {after['safe']} safe snippets.")
 
 
-CHARTS = {"stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+def abbrevia():
+    data = json.loads((ROOT / "evals/abbrevia/results/pilot.json").read_text("utf-8"))
+    rows = [("Not migrated", "original_as_delphi_12", False), ("Claude alone", "without", False),
+            ("Claude with the server", "with", True)]
+    return bars("A real library: both ways solved it, so it is a tie",
+                "Hidden checks passed on Abbrevia 3.05, Win32 and Win64, out of 22. Free Pascal",
+                [("One run each", [(label, data[key]["checks_passed"], strong)
+                                   for label, key, strong in rows])], 22,
+                "One run per arm shows that the task can be done, not which way is better.")
+
+
+CHARTS = {"abbrevia": abbrevia, "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():
