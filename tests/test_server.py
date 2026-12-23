@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from delphi_migration_mcp import analyzer, compiler, project     # noqa: E402
+from delphi_migration_helper import analyzer, compiler, project     # noqa: E402
 
 ENV = os.environ | {"PYTHONPATH": str(ROOT / "src"), "GIT_CONFIG_GLOBAL": os.devnull,
                     "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
@@ -31,7 +31,7 @@ class Client:
     def __init__(self, folder, answer=None, extra=()):
         self.answer, self.questions, self.count = answer, [], 0
         self.process = subprocess.Popen(
-            [sys.executable, "-m", "delphi_migration_mcp", str(folder), *extra], env=ENV,
+            [sys.executable, "-m", "delphi_migration_helper", str(folder), *extra], env=ENV,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         ability = {"elicitation": {}} if answer is not None else {}
         self.info = self.request("initialize", {"protocolVersion": "2025-06-18",

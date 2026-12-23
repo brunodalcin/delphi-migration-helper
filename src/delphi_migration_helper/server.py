@@ -170,7 +170,7 @@ class Server:
             wanted = params.get("protocolVersion")
             result = {"protocolVersion": wanted if wanted in VERSIONS else VERSIONS[0],
                       "capabilities": {"tools": {}}, "instructions": INSTRUCTIONS,
-                      "serverInfo": {"name": "delphi-migration", "version": __version__}}
+                      "serverInfo": {"name": "delphi-migration-helper", "version": __version__}}
         elif method == "ping":
             result = {}
         elif method == "tools/list":
@@ -202,7 +202,7 @@ class Server:
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="delphi-migration-mcp", description=__doc__)
+    parser = argparse.ArgumentParser(prog="delphi-migration-helper", description=__doc__)
     parser.add_argument("project", nargs="?", default=".", help="folder of the Delphi project")
     parser.add_argument("--fpc", help="path to the Free Pascal compiler")
     parser.add_argument("--approval", choices=["ask", "client"], default="ask",

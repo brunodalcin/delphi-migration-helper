@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from delphi_migration_mcp.analyzer import RULES, analyze, int32_aliases, used_units     # noqa: E402
+from delphi_migration_helper.analyzer import RULES, analyze, int32_aliases, used_units     # noqa: E402
 from validate import load_cases     # noqa: E402
 
 wanted = hit = 0

@@ -1,0 +1,22 @@
+Legacy, Win32, Delphi, CompilerVersion 37.0
+FAIL 01-label-file (exit 1 FAIL: label bytes)
+FAIL 02-fixed-field (exit 1 FAIL: guard overwritten)
+PASS 03-bookmark
+FAIL 04-raw-records (exit 1 FAIL: sum of four)
+FAIL 05-customer-record (exit 2 FAIL: EReadError)
+FAIL 06-text-queue (exit 1 FAIL: text changed)
+FAIL 07-token (exit 1 FAIL: encoded token)
+FAIL 08-frame (exit 1 FAIL: frame bytes)
+PASS 09-selection
+FAIL 10-stock-report (exit 1 FAIL: line count)
+FAIL h01 (exit 1 FAIL: label bytes)
+FAIL h02 (exit 1 FAIL: key from old index)
+PASS h03
+PASS h04
+FAIL h05 (exit 1 FAIL: protocol 2)
+FAIL h06 (exit 1 FAIL: first name)
+FAIL h07 (exit 1 FAIL: signature)
+FAIL h08 (exit 2 FAIL: EReadError)
+FAIL h09 (exit 1 FAIL: protected bytes)
+PASS h10
+5 of 20 passed

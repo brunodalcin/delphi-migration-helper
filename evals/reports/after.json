@@ -1,0 +1,554 @@
+{
+ "summary": {
+  "passed": 14,
+  "failed": 0,
+  "compile error": 0,
+  "blocked": 0,
+  "untested": 27,
+  "check in Delphi": 0
+ },
+ "modules": [
+  {
+   "module": "src/Anexos.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h09.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/Armazem.dpr",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/ArquivoIndice.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h02.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/ArquivoPosicao.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h03.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/ArvoreProdutos.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h03.dpr",
+   "risks": [
+    "pointer-layout"
+   ]
+  },
+  {
+   "module": "src/Assinatura.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h07.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/AtalhosTeclado.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h04.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/Auditoria.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h10.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/BlocoBinario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/CadBanco.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCategoria.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCliente.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCobranca.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCompra.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadDeposito.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadDevolucao.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadEntrega.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadFilial.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadFornecedor.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadInventario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadMarca.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadOrcamento.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadPedido.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadProduto.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadPromocao.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadTransportadora.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadTurno.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadUsuario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadVendedor.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/ConfigEstacao.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h08.dpr",
+   "risks": [
+    "char-count"
+   ]
+  },
+  {
+   "module": "src/ConversaoDos.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/Despachante.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h04.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/Embaralhador.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/EtiquetaBalanca.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h01.dpr",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/FilaPdv.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h05.dpr",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/ImportaDos.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h06.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/IndiceClientes.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/MenuAcoes.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h04.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/PoolMemoria.pas",
+   "state": "passed",
+   "win32": "passed",
+   "win64": "passed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h10.dpr",
+   "risks": []
+  },
+  {
+   "module": "src/SomaAsm.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/TiposBase.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "pointer-layout"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "test": "tests/Test_h01.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h02.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h03.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h04.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h05.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h06.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h07.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h08.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h09.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  },
+  {
+   "test": "tests/Test_h10.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "passed",
+    "reason": ""
+   }
+  }
+ ],
+ "repeated_names": [],
+ "note": "Built with Free Pascal in Unicode mode, not with Delphi. Passed means only that the tests using the module passed."
+}

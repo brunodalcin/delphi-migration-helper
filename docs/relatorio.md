@@ -1,6 +1,6 @@
 # Relatório: RAG ajuda o Claude a migrar código Delphi?
 
-Dezembro de 2026. Estudo feito com Claude Opus 5.6 e Free Pascal 3.2.2.
+Dezembro de 2026. Estudo feito com Claude Opus 5.6, Free Pascal 3.2.2 e Delphi 13 Community Edition.
 
 ## Resumo
 
@@ -11,12 +11,13 @@ Dezembro de 2026. Estudo feito com Claude Opus 5.6 e Free Pascal 3.2.2.
   descobrir regras escondidas na documentação do sistema.
 - **O que construímos foi um servidor MCP** que organiza a migração: aponta riscos, busca regras
   no projeto, pede aprovação, testa e desfaz. Ele já completou uma migração em uma sessão real.
-- **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que o resultado funciona
-  no Delphi 12.
+- **As 20 soluções de referência passam no Delphi 13,** em 32 e 64 bits.
+- **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que isso vale para um
+  sistema real.
 
 ## O que está sendo feito
 
-O `delphi-migration-mcp` ajuda o Claude Code a levar código do Delphi 7 a 2007 para o Delphi 12.
+O `delphi-migration-helper` ajuda o Claude Code a levar código do Delphi 7 a 2007 para o Delphi 12.
 MCP é o protocolo que permite ao Claude usar ferramentas externas. O servidor oferece seis:
 
 | Ferramenta | Função |
@@ -85,6 +86,23 @@ O zero da primeira linha não é um achado: esses textos foram escritos de prop�
 palavras do código. Por isso acrescentamos a última linha antes de medir a semântica. Os
 sinônimos vieram de um Claude que viu só o código, nunca os documentos.
 
+## Validação no Delphi 13
+
+Rodamos os 20 casos no Delphi 13 Community Edition (compilador 37.0), em 23/12/2026:
+
+| Código | Win32 | Win64 |
+|---|---|---|
+| Migrado (soluções de referência) | 20 de 20 | 20 de 20 |
+| Antigo, sem mudança | 5 de 20 | 0 de 20, com 1 que não compila |
+
+- **O Free Pascal foi um bom substituto nestes casos:** os mesmos casos passaram e falharam nos dois
+  compiladores.
+- **O Delphi não avisou do perigo.** O código antigo compilou em 64 bits com 0 erros e 0 avisos, nas
+  opções deste projeto, e nenhum caso funcionou. Compilar não basta como prova.
+
+O que rodou aqui foram as soluções de referência. As respostas que o Claude deu nas etapas 1 e 2
+foram conferidas só no Free Pascal. Os resultados estão em [delphi/results](../delphi/results).
+
 ## Como o RAG está hoje
 
 - **Embeddings:** fora da ferramenta. O código da comparação continua em `evals/retrieval`.
@@ -109,7 +127,7 @@ Um modelo maior ou treinado pode ir melhor.
 
 ## Limites
 
-- **Nada foi testado no Delphi 12.** O Free Pascal é uma aproximação, com bibliotecas diferentes.
+- **No Delphi, só as soluções de referência foram testadas,** e na versão 13. A 12 não foi testada.
 - **Os casos são sintéticos e pequenos,** criados por um modelo Claude e resolvidos por outro. Isso
   pode favorecer o Claude.
 - **Houve uma execução por caso.** Não sabemos quanto o resultado varia.
@@ -122,10 +140,9 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 
 ## Próximos passos
 
-1. **Validar no Delphi Community Edition** (hoje na versão 13), começando pelos 20 casos, com este
-   [roteiro](validacao-delphi.md). É o que mais pode mudar
-   as conclusões.
-2. **Usar um projeto aberto real,** com telas e código que não escrevemos.
+1. **Migrar um projeto aberto real,** com telas e código que não escrevemos, e testar no Delphi 13.
+   É o que mais pode mudar as conclusões.
+2. **Validar no Delphi as respostas do Claude,** não só as soluções de referência.
 3. **Comparar o Claude com e sem o servidor,** com várias execuções por caso, medindo acertos,
    custo e mudanças indevidas.
 

@@ -1,0 +1,22 @@
+Migrated, Win32, Delphi, CompilerVersion 37.0
+PASS 01-label-file
+PASS 02-fixed-field
+PASS 03-bookmark
+PASS 04-raw-records
+PASS 05-customer-record
+PASS 06-text-queue
+PASS 07-token
+PASS 08-frame
+PASS 09-selection
+PASS 10-stock-report
+PASS h01
+PASS h02
+PASS h03
+PASS h04
+PASS h05
+PASS h06
+PASS h07
+PASS h08
+PASS h09
+PASS h10
+20 of 20 passed

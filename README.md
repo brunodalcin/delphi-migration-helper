@@ -1,14 +1,61 @@
-# delphi-migration-mcp
+# delphi-migration-helper
 
-Migrate legacy Delphi (7-2007) code to Delphi 12 with Claude Code: risk analysis,
-project search and tested edits.
+**Legacy Delphi code can compile without a single warning in a modern Delphi and still be broken.**
+This project helps Claude Code migrate Delphi 7-2007 code to Delphi 12 or 13, and measures which
+modules really work afterwards.
 
-**Status: early version.** The MCP server works with Free Pascal on the sample system here.
-It has not been tried on Delphi 12 or on a real legacy system yet.
+![Old and migrated cases in Delphi 13](docs/charts/delphi13.svg)
 
-Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md).
+- **An MCP server** with six tools: find risky lines, search the project, propose a diff, apply it
+  after approval, test it, and undo it.
+- **A module report** for the command line: which modules pass, which fail, and which can only be
+  checked in Delphi.
+- **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
 
-Independent project, not affiliated with or endorsed by Embarcadero.
+**Status: early version.** It has not been tried on a real legacy system yet, and it has not been
+shown that Claude migrates better with it than without it. See [Limits](#limits).
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Legacy unit] --> B[analyze<br>risky lines]
+    B --> C[search<br>rules in docs and code]
+    C --> D[propose<br>diff]
+    D --> E{You approve?}
+    E -- yes --> F[apply<br>commit on a branch]
+    E -- no --> D
+    F --> G[test<br>Win32 and Win64]
+    G -- fails --> H[undo]
+    H --> D
+    G -- passes --> I[Module report]
+    I -- VCL screens --> J[Check in Delphi]
+```
+
+## Module report
+
+```
+python -m delphi_migration_helper.report C:/path/to/project
+```
+
+![Module report before and after migration](docs/charts/modules.svg)
+
+| State | Meaning |
+|---|---|
+| passed | It builds, and every test that uses it passes |
+| failed | It builds, but a test that uses it fails. The fault may be in a unit it uses |
+| compile error | The error is in this module |
+| blocked | A module it depends on does not compile |
+| untested | It builds, but no test uses it, so nobody knows if it works |
+| check in Delphi | It needs a unit that Free Pascal does not have, such as VCL screens |
+
+- Tests are `.dpr` programs in a folder named `test`, `tests`, `teste` or `testes`. They exit with 0
+  on success. The report runs them on your machine, so use it on code you trust, or add `--no-run`.
+- For screens, it also checks the `.dfm` against the unit: components and event handlers that are
+  missing from the code are listed even without Delphi.
+- `--json FILE` and `--markdown FILE` save the report. `--baseline FILE` compares it with an older
+  JSON report and fails only when a module got worse.
+- 400 small generated modules take about 3 seconds. Test programs add to that.
 
 ## Tools
 
@@ -37,10 +84,10 @@ Clone this repository, then create `.mcp.json` in the folder of your Delphi proj
 ```json
 {
   "mcpServers": {
-    "delphi-migration": {
+    "delphi-migration-helper": {
       "command": "python",
-      "args": ["-m", "delphi_migration_mcp", "."],
-      "env": { "PYTHONPATH": "C:/path/to/delphi-migration-mcp/src" }
+      "args": ["-m", "delphi_migration_helper", "."],
+      "env": { "PYTHONPATH": "C:/path/to/delphi-migration-helper/src" }
     }
   }
 }
@@ -54,19 +101,63 @@ the Claude desktop app in December 2026. You can then add
 `"--approval", "client"` to `args` to rely on the client's own permission prompt. Do not
 combine that with a rule that always allows the `apply` tool.
 
-## Development
+## Results
+
+### Claude alone already solves these cases
+
+| Set | Setup | Solved | Runs per case |
+|---|---|---|---|
+| `pilot` | Claude Opus 5.6 alone | 10/10 | 1 |
+| `hard` | Claude Opus 5.6 alone | 10/10 | 1 |
+
+These were probe runs with subagents, tested with Free Pascal. In the hard set, Claude found the
+decisive document in every case, usually by reading all 18. The whole sample system is only about
+36 KB, so it fits in context. No tool can show a gain on cases that are already solved.
+
+The server itself completed one migration in a real Claude Code session, on the sample system.
+
+### Semantic search did not help
+
+![Search comparison](docs/charts/search.svg)
+
+The task is to find one decisive document for each of 20 units. The rule for adopting semantic
+search was written before measuring it, and it was not met, so the server uses keyword search with
+terms chosen by Claude.
+
+### Delphi 13 agrees with Free Pascal
+
+The chart at the top comes from [delphi/results](delphi/results). On these 20 cases, Free Pascal and
+Delphi 13 gave the same pass or fail result in every run. What ran there are the reference
+solutions, not the answers Claude gave.
+
+## Limits
+
+- Free Pascal only approximates Delphi. Screens, BDE and third-party components need Delphi itself.
+- The Community Edition has no command line compiler, so the Delphi step is done in the IDE.
+- The cases are small and synthetic, written by one Claude model and solved by another.
+- The analyzer matches patterns, and was written knowing these cases.
+- Passing 20 of 20 does not show that migrating a real system this way is safe.
+
+Full write-up of the study, in Portuguese: [docs/relatorio.md](docs/relatorio.md).
+
+## Reproduce
 
 ```
-python -m unittest discover -s tests
-python evals/analyzer_check.py
-python delphi/generate.py --check
+python -m unittest discover -s tests        # server and report
+python evals/validate.py                    # each case worked before, breaks now, can be solved
+python evals/validate.py --set hard
+python evals/analyzer_check.py              # does analyze point at the known traps?
+python evals/sample_report.py               # data for the module chart
+python evals/charts.py                      # draw the charts from the result files
+python delphi/generate.py --check           # the 20 cases in one program, with Free Pascal
+python evals/retrieval/search.py            # keyword search
 ```
 
-The `delphi` folder has two projects that run the 20 cases in the Delphi IDE, for Win32 and
-Win64. They pass with Free Pascal and have not been opened in Delphi yet. Steps, in Portuguese:
-[docs/validacao-delphi.md](docs/validacao-delphi.md).
+For semantic search, install `fastembed==0.10.0` and add
+`--model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` to the last command. To run the
+cases in the Delphi IDE, see [docs/validacao-delphi.md](docs/validacao-delphi.md), in Portuguese.
 
-## Evaluation cases
+### Evaluation cases
 
 Each case is legacy code that worked in old Delphi, breaks after the upgrade, and has a
 known solution. Behaviour is tested, because most of these bugs compile cleanly.
@@ -92,46 +183,21 @@ python evals/run.py --set hard grade DIR
 ```
 
 Needs Free Pascal 3.2.2 with the win32 and win64 targets. Free Pascal only approximates
-Delphi: nothing here is proven on Delphi 12 yet.
+Delphi, but on these 20 cases Delphi 13 gave the same pass or fail result in every run.
 
-## Results so far
+## Repository
 
-The server completed one migration in a real Claude Code session, on the sample system. It has
-not been compared with Claude alone, so there is no claim that it makes
-Claude migrate better. What it adds today is process: approval, tests and undo.
+| Folder | Contents |
+|---|---|
+| `src/` | The MCP server and the module report |
+| `tests/` | Tests of both |
+| `evals/` | Cases, hidden tests, search comparison and chart scripts |
+| `delphi/` | Projects that run the 20 cases in the Delphi IDE, and their results |
+| `docs/` | Study report, decisions, charts and Delphi guide, in Portuguese |
 
+## Credits
 
-| Set | Setup | Solved | Runs per case |
-|---|---|---|---|
-| `pilot` | Claude Opus 5.6 alone | 10/10 | 1 |
-| `hard` | Claude Opus 5.6 alone | 10/10 | 1 |
+Comparing with a baseline and refusing binary forms are ideas from the tests of
+[claude-delphi](https://github.com/gsut/claude-delphi) (MIT). No code was copied.
 
-No benefit from retrieval can be shown on these sets: the model alone already solves them.
-In the hard set it found the decisive document in every case, usually by reading all 18.
-The whole sample system is only about 36 KB, so it fits in context.
-
-These were probe runs with subagents, one run per case, tested with Free Pascal. They do
-not show that migrating a real system this way is safe.
-
-### Does semantic search help?
-
-Finding one decisive document among 3,000, for 20 units. Queries are the words in the code.
-The table shows how often the document is in the top 10.
-
-| Search | Same words as the code | Different words |
-|---|---|---|
-| Keywords (BM25) | 20/20 | 0/20 |
-| Semantic | 8/20 | 1/20 |
-| Hybrid | 14/20 | 1/20 |
-| Keywords plus synonyms from Claude | 20/20 | 11/20 |
-
-The rule for adopting semantic search was written before measuring it, and it was not met.
-Keyword search with terms chosen by Claude did best. Limits: one small untuned model,
-synthetic documents, and one set of synonyms. A larger or trained model may do better.
-
-```
-python evals/retrieval/search.py
-```
-
-For the semantic rows, install `fastembed==0.10.0` and add
-`--model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`.
+Independent project, not affiliated with or endorsed by Embarcadero.

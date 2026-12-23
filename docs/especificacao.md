@@ -77,5 +77,8 @@ Um modelo maior ou treinado pode ir melhor.
 3. MCP: analisar, buscar por palavras, propor diff, aplicar com aprovacao, testar, desfazer.
    **Feito no Free Pascal,** com uma migracao completa em sessao real do Claude Code.
 4. Medir de novo os casos com o MCP, sem supor ganho.
-5. Validacao no Delphi: primeiro os 20 casos (`docs/validacao-delphi.md`), depois mini sistema com telas e uma biblioteca aberta, 32 e 64 bits.
-6. Publicacao no GitHub.
+5. Validacao no Delphi: 20 casos (`docs/validacao-delphi.md`), **feito no Delphi 13**; falta mini sistema com telas e uma biblioteca aberta, 32 e 64 bits.
+6. Relatorio por modulo na linha de comando. **Feito** (`report.py`), testado no sistema de exemplo.
+7. Teste de estresse: sistemas gerados, com armadilhas em lugares conhecidos.
+8. Abbrevia 3.05 (Delphi 7): migrar com e sem o MCP e comparar.
+9. Publicacao no GitHub: testes automaticos, licenca e demonstracao.

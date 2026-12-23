@@ -1,6 +1,7 @@
 # Roteiro: validar no Delphi
 
-O objetivo é repetir no Delphi os 20 casos que hoje só passaram no Free Pascal.
+**Feito em 23/12/2026 no Delphi 13 Community Edition,** com os números esperados nas quatro
+execuções. Este roteiro serve para repetir a validação.
 
 ## Qual versão instalar
 
@@ -33,7 +34,7 @@ São dois projetos na pasta `delphi`, cada um rodado em 32 e 64 bits:
 | `Migrated.dproj` | Migrado | 20 de 20 | 20 de 20 |
 | `Legacy.dproj` | Antigo, sem mudança | 5 de 20 | 0 de 20, com 1 pulado |
 
-Os números são os do Free Pascal. O importante no `Migrated` é dar 20 de 20. No `Legacy`, o
+Os números foram iguais no Free Pascal e no Delphi 13. O importante no `Migrated` é dar 20 de 20. No `Legacy`, o
 esperado é falhar em 64 bits, o que confirma que as armadilhas são reais. Em 32 bits o número pode
 variar.
 
@@ -45,13 +46,15 @@ Para cada projeto:
 4. Espere a mensagem `Press Enter to close` e aperte Enter.
 5. Repita com **Windows 64-bit**.
 
+Se o Delphi perguntar se quer salvar o projeto ao fechar, pode responder que não.
+
 Cada execução grava um arquivo em `delphi/results`, por exemplo `Migrated-Win64.txt`. No fim devem
 existir quatro. Se algum projeto não compilar, copie as mensagens do painel **Messages**: um erro
 de compilação também é um resultado do estudo.
 
 ## Se o projeto não abrir
 
-Os arquivos `.dproj` foram escritos sem um Delphi para conferir. Se um deles não abrir, apague-o e
+Os arquivos `.dproj` abriram no Delphi 13, mas não foram testados na 12. Se um deles não abrir, apague-o e
 abra o `.dpr` de mesmo nome: o Delphi cria outro. Depois, clique com o botão direito em **Target
 Platforms**, escolha **Add Platform** e adicione o Windows 64-bit.
 

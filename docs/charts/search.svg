@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 452" width="860" height="452" role="img" aria-label="Keywords chosen by Claude beat semantic search" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="452" rx="10" fill="#ffffff"/>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">Keywords chosen by Claude beat semantic search</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Searches that put the right document in the top 10 of about 3,000, out of 20</text>
+<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Document uses the words in the code</text>
+<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Keywords + synonyms</text>
+<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="114" width="570" height="20" rx="4" fill="#2a78d6"/>
+<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20</text>
+<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Keywords</text>
+<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="146" width="570" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20</text>
+<text x="28" y="193" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Hybrid</text>
+<rect x="230" y="178" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="178" width="399" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="193" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">14</text>
+<text x="28" y="225" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Semantic</text>
+<rect x="230" y="210" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="210" width="228" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="225" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">8</text>
+<text x="28" y="264" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Document uses other words</text>
+<text x="28" y="293" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Keywords + synonyms</text>
+<rect x="230" y="278" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="278" width="313.5" height="20" rx="4" fill="#2a78d6"/>
+<text x="812" y="293" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">11</text>
+<text x="28" y="325" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Keywords</text>
+<rect x="230" y="310" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="310" width="0" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="325" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">0</text>
+<text x="28" y="357" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Hybrid</text>
+<rect x="230" y="342" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="342" width="28.5" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="357" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">1</text>
+<text x="28" y="389" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Semantic</text>
+<rect x="230" y="374" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="374" width="28.5" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="389" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">1</text>
+<text x="28" y="432" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">One small, untuned embedding model on synthetic documents. A larger one may do better.</text>
+</svg>

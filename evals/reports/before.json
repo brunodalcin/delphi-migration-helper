@@ -1,0 +1,573 @@
+{
+ "summary": {
+  "passed": 0,
+  "failed": 14,
+  "compile error": 1,
+  "blocked": 1,
+  "untested": 25,
+  "check in Delphi": 0
+ },
+ "modules": [
+  {
+   "module": "src/Anexos.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h09.dpr: FAIL: protected bytes (exit 1)",
+   "risks": []
+  },
+  {
+   "module": "src/Armazem.dpr",
+   "state": "blocked",
+   "win32": "untested",
+   "win64": "blocked",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: SomaAsm.pas line 11: Asm: [push reg32] invalid combination of opcode and operands",
+   "risks": []
+  },
+  {
+   "module": "src/ArquivoIndice.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h02.dpr: FAIL: key from old index (exit 1)",
+   "risks": []
+  },
+  {
+   "module": "src/ArquivoPosicao.pas",
+   "state": "failed",
+   "win32": "passed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: Test_h03.dpr: FAIL: node pointer (exit 1)",
+   "risks": []
+  },
+  {
+   "module": "src/ArvoreProdutos.pas",
+   "state": "failed",
+   "win32": "passed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: Test_h03.dpr: FAIL: node pointer (exit 1)",
+   "risks": [
+    "pointer-cast"
+   ]
+  },
+  {
+   "module": "src/Assinatura.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "blocked",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win32: Test_h07.dpr: FAIL: signature (exit 1)",
+   "risks": [
+    "char-count"
+   ]
+  },
+  {
+   "module": "src/AtalhosTeclado.pas",
+   "state": "failed",
+   "win32": "passed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: Test_h04.dpr: FAIL: dispatched action (exit 1)",
+   "risks": [
+    "tag-32bit"
+   ]
+  },
+  {
+   "module": "src/Auditoria.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win32: Test_h10.dpr: Marked memory at $address invalid Wrong signature $address instead of $address (exit 1); win64: Test_h10.dpr: FAIL: owner Heap dump by heaptrc unit of Test_h10.exe (exit 1)",
+   "risks": [
+    "pchar-step",
+    "pointer-cast"
+   ]
+  },
+  {
+   "module": "src/BlocoBinario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/CadBanco.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCategoria.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCliente.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCobranca.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadCompra.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadDeposito.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadDevolucao.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadEntrega.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadFilial.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadFornecedor.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadInventario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadMarca.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadOrcamento.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadPedido.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadProduto.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadPromocao.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadTransportadora.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadTurno.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadUsuario.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/CadVendedor.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  },
+  {
+   "module": "src/ConfigEstacao.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win32: Test_h08.dpr: An unhandled exception occurred at $address: EReadError: Stream read error (exit 217); win64: Test_h08.dpr: An unhandled exception occurred at $address: EReadError: Stream read error (exit 217)",
+   "risks": [
+    "char-count",
+    "char-layout",
+    "pointer-layout"
+   ]
+  },
+  {
+   "module": "src/ConversaoDos.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/Despachante.pas",
+   "state": "failed",
+   "win32": "passed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: Test_h04.dpr: FAIL: dispatched action (exit 1)",
+   "risks": [
+    "pointer-cast",
+    "tag-32bit"
+   ]
+  },
+  {
+   "module": "src/Embaralhador.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/EtiquetaBalanca.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h01.dpr: FAIL: label bytes (exit 1)",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/FilaPdv.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h05.dpr: FAIL: protocol 2 (exit 1)",
+   "risks": [
+    "string-bytes"
+   ]
+  },
+  {
+   "module": "src/ImportaDos.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "Test_h06.dpr: FAIL: first name (exit 1)",
+   "risks": [
+    "char-count"
+   ]
+  },
+  {
+   "module": "src/IndiceClientes.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": [
+    "char-as-byte"
+   ]
+  },
+  {
+   "module": "src/MenuAcoes.pas",
+   "state": "failed",
+   "win32": "passed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: Test_h04.dpr: FAIL: dispatched action (exit 1)",
+   "risks": [
+    "pointer-cast"
+   ]
+  },
+  {
+   "module": "src/PoolMemoria.pas",
+   "state": "failed",
+   "win32": "failed",
+   "win64": "failed",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win32: Test_h10.dpr: Marked memory at $address invalid Wrong signature $address instead of $address (exit 1); win64: Test_h10.dpr: FAIL: owner Heap dump by heaptrc unit of Test_h10.exe (exit 1)",
+   "risks": [
+    "pchar-step",
+    "pointer-cast"
+   ]
+  },
+  {
+   "module": "src/SomaAsm.pas",
+   "state": "compile error",
+   "win32": "untested",
+   "win64": "compile error",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "win64: line 11: Asm: [push reg32] invalid combination of opcode and operands",
+   "risks": [
+    "inline-asm"
+   ]
+  },
+  {
+   "module": "src/TiposBase.pas",
+   "state": "untested",
+   "win32": "untested",
+   "win64": "untested",
+   "screen": false,
+   "screen_problems": [],
+   "reason": "",
+   "risks": []
+  }
+ ],
+ "tests": [
+  {
+   "test": "tests/Test_h01.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: label bytes (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: label bytes (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h02.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: key from old index (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: key from old index (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h03.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: node pointer (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h04.dpr",
+   "win32": {
+    "state": "passed",
+    "reason": ""
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: dispatched action (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h05.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: protocol 2 (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: protocol 2 (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h06.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: first name (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: first name (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h07.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: signature (exit 1)"
+   },
+   "win64": {
+    "state": "blocked",
+    "reason": "SomaAsm.pas line 11: Asm: [push reg32] invalid combination of opcode and operands"
+   }
+  },
+  {
+   "test": "tests/Test_h08.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "An unhandled exception occurred at $address: EReadError: Stream read error (exit 217)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "An unhandled exception occurred at $address: EReadError: Stream read error (exit 217)"
+   }
+  },
+  {
+   "test": "tests/Test_h09.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "FAIL: protected bytes (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: protected bytes (exit 1)"
+   }
+  },
+  {
+   "test": "tests/Test_h10.dpr",
+   "win32": {
+    "state": "failed",
+    "reason": "Marked memory at $address invalid Wrong signature $address instead of $address (exit 1)"
+   },
+   "win64": {
+    "state": "failed",
+    "reason": "FAIL: owner Heap dump by heaptrc unit of Test_h10.exe (exit 1)"
+   }
+  }
+ ],
+ "repeated_names": [],
+ "note": "Built with Free Pascal in Unicode mode, not with Delphi. Passed means only that the tests using the module passed."
+}
