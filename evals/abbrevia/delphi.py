@@ -17,8 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "delphi"))
 from check import judge     # noqa: E402
 from generate import PROJECT     # noqa: E402
-
-NS = "http://schemas.microsoft.com/developer/msbuild/2003"
+from delphi_migration_helper.ide import write_group     # noqa: E402
 
 
 def create(folder, copies, tool=HERE / "AbTool.dpr"):
@@ -42,41 +41,8 @@ def create(folder, copies, tool=HERE / "AbTool.dpr"):
                             "</DCC_UnitSearchPath>\n        <DCC_ConsoleTarget>"))
             (folder / f"{project}.dproj").write_text(xml, encoding="utf-8")
     write_group(folder, projects)
-    return projects
-
-
-def write_group(folder, projects):
-    # The IDE opens the group empty unless it is laid out like its own files.
-    items = "".join(f"""        <Projects Include="{p}.dproj">
-            <Dependencies/>
-        </Projects>
-""" for p in projects)
-    targets = "".join(f"""    <Target Name="{p}{suffix}">
-        <MSBuild Projects="{p}.dproj"{action}/>
-    </Target>
-""" for p in projects for suffix, action in (
-        ("", ""), (":Clean", ' Targets="Clean"'), (":Make", ' Targets="Make"')))
-    calls = "".join(f"""    <Target Name="{name}">
-        <CallTarget Targets="{';'.join(p + suffix for p in projects)}"/>
-    </Target>
-""" for name, suffix in (("Build", ""), ("Clean", ":Clean"), ("Make", ":Make")))
-    (folder / "All.groupproj").write_text(f"""<Project xmlns="{NS}">
-    <PropertyGroup>
-        <ProjectGuid>{{{str(uuid.uuid5(uuid.NAMESPACE_URL, "abbrevia/all")).upper()}}}</ProjectGuid>
-    </PropertyGroup>
-    <ItemGroup>
-{items}    </ItemGroup>
-    <ProjectExtensions>
-        <Borland.Personality>Default.Personality.12</Borland.Personality>
-        <Borland.ProjectType/>
-        <BorlandProject>
-            <Default.Personality/>
-        </BorlandProject>
-    </ProjectExtensions>
-{targets}{calls}    <Import Project="$(BDS)\\Bin\\CodeGear.Group.Targets" Condition="Exists('$(BDS)\\Bin\\CodeGear.Group.Targets')"/>
-</Project>
-""", encoding="utf-8-sig", newline="\r\n")
     print("open in Delphi:", folder / "All.groupproj")
+    return projects
 
 
 def check(folder):

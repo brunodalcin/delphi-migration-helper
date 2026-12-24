@@ -19,7 +19,7 @@ evals/validate.py
 evals/stress/stress.py validate --set lists
 -m unittest tests/test_server.py
 evals/stress/stress.py report
--m unittest tests/test_report.py tests/test_analyzer.py
+-m unittest tests/test_report.py tests/test_analyzer.py tests/test_ide.py
 delphi/generate.py --check
 evals/analyzer_check.py
 evals/charts.py --check

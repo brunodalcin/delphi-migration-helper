@@ -43,8 +43,9 @@ Delphi replaces Docker. The differences are in the steps below.
 
 ## 4. Judge in Delphi
 
-Free Pascal is a quick filter. Delphi decides. Community Edition refuses to compile from the command line, so
-use **Project > Build All Projects** in the IDE. Confirm that each `.exe` is newer than the last change, then judge it.
+Free Pascal is a quick filter. Delphi decides. Call `build` with the main `.dpr`, correct what Delphi refuses, and look
+for the same mistake in other places. It also works in the Community Edition. To run the judge you need the `.exe`, and
+`build` does not keep it: use `evals/delphi_build.py`, or **Project > Build All Projects** in the IDE. Confirm that each `.exe` is newer than the last change, then judge it.
 
 When a check fails, suspect in this order: the check, the adaptation for Free Pascal, then the library.
 Real false alarms from this repository:

@@ -99,7 +99,7 @@ class ServerTest(unittest.TestCase):
         client = self.client()
         self.assertEqual(client.info["result"]["protocolVersion"], "2025-06-18")
         names = [t["name"] for t in client.request("tools/list")["result"]["tools"]]
-        self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "undo"])
+        self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "build", "undo"])
         self.assertIn("error", client.request("nope"))
         self.assertTrue(client.tool("search")[0])
         self.assertEqual(client.request("ping")["result"], {})

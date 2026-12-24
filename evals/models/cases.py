@@ -55,7 +55,8 @@ def start(claude, base, model, arm, folder, log, minutes):
     if arm == "with":
         config["mcpServers"][SERVER] = {
             "command": sys.executable,
-            "args": ["-m", "delphi_migration_helper", "--approval", "client", str(folder)],
+            "args": ["-m", "delphi_migration_helper", "--approval", "client",
+                     "--delphi", "off", str(folder)],
             "env": {"PYTHONPATH": str(base / "server")}}
     settings = base / f"{arm}-{folder.parent.name}-{folder.name}.json"
     settings.write_text(json.dumps(config))
