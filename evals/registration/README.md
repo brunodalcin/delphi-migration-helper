@@ -63,8 +63,24 @@ The data is in `results/checks.json`.
 
 ## Second study: does it help to build in Delphi?
 
-After the first study the server got a tool that builds in Delphi, `build`. **These rules were committed before the first
-run with it.**
+**With `build`, 2 of 2 migrations worked at our first build. Without it, 0 of 2.**
+
+| | Passed all 20 checks at the first build | After a second chance | Minutes until it worked | Price until it worked |
+|---|---|---|---|---|
+| Server with `build` | **2 of 2** | not needed | 5.8 and 6.2 | $1.91 and $1.66 |
+| Server without `build` | 0 of 2 | 2 of 2 | 12.0 and 9.6 | $2.70 and $2.86 |
+
+- Both sessions with `build` got the error of `TrayIcon.pas`, corrected the line and built again, with nobody's help.
+- Both sessions without it stopped at that same line, like the four of the first study.
+- All four corrected the silent problems by themselves. `build` had no part in that, because Delphi says nothing
+  about them.
+- The minutes of the second row leave out the time of the person who builds in Delphi and brings the messages back.
+- No session looked for the checks or changed the libraries. Every check is in `results/build-tool.json`.
+
+### Rules of the second study
+
+After the first study the server got a tool that builds in Delphi, `build`. **These rules were committed before the
+first run with it, and have not changed since.**
 
 Four new migrations with Claude Sonnet 5.6, medium effort and 90 minutes at most. All four have the server. Two of them
 have `build` and two do not. The text of the task differs in one sentence: whether Delphi 13 is there through `build`, or

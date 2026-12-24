@@ -26,7 +26,7 @@ migrated code** in Delphi 13. They use the windows when there are any, and compa
 ![Four migrations of each project, tested in Delphi 13](docs/charts/overview.svg)
 
 - **Let the agent see Delphi's own messages.** That one round fixed every migration that Delphi refused. In these runs
-  we passed the messages by hand. Now the server has a tool for it, `build`, which was not measured yet.
+  we passed the messages by hand. Now the server does it, with the tool `build`.
 - **Then run the program.** For the last two, no compiler gave a message. One crashes, the other writes `?` in place of
   Japanese text. Only a test of the behaviour finds that.
 - **Free Pascal is not a substitute for Delphi.** 6 of the first 7 failures had passed every test there.
@@ -42,10 +42,18 @@ real windows.
 
 ### Does the MCP server make Claude better?
 
-**Not that we could measure,** and we did measure: in the first 100 runs, 47 of 50 passed
-with it and 46 of 50 without it. In the registration system there was no difference either. Claude Sonnet
-finds most traps alone. What the server gives you is control: a warning about known traps, and small changes that you
-approve and can undo.
+**When it can build in Delphi, it did.** We migrated the registration system four more times, always with the server:
+
+| | Worked at the first build | Minutes until it worked |
+|---|---|---|
+| With the tool `build` | **2 of 2** | 5.8 and 6.2 |
+| Without it | 0 of 2 | 12.0 and 9.6, with a person to bring Delphi's messages |
+
+This is one program and few runs, and we knew that Delphi reports the error that stopped the others.
+
+**The other tools did not raise the score.** In the first 100 runs, before `build`, 47 of 50 passed with the server and
+46 of 50 without it. Claude Sonnet finds most traps alone. Those tools give you control: a warning about known traps, and
+small changes that you approve and can undo.
 
 The tests were hidden from Claude, and the rules were written before the runs.
 [All results, costs and failures](evals/results/README.md).
