@@ -52,7 +52,7 @@ Two rounds, two arms, 25 tasks: 100 runs. `freepascal.json` and `delphi13.json` 
 **The 100 runs are not all alike.** 80 of them are small cases, and 79 of those pass at the first build. Of the 20
 runs on the five larger projects, 14 pass at the first build and 18 after the second chance.
 
-Time by project: [chart](../../docs/charts/time.svg) and [report in Portuguese](../../docs/relatorio-sistemas.md).
+Time by project: [chart](../../docs/charts/time.svg) and [report by system](../../docs/report-by-system.md).
 
 By rule 2, Sonnet can migrate all six projects. SysTools only gets there with the second chance: **0 of 4 runs
 built at first**, so by the original rule alone the count is five of six.

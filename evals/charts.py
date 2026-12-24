@@ -272,6 +272,7 @@ def risks():
 
 
 PLAIN = (("Mercadinho", "mercadinho", "Shop: login, products and sales"),
+         ("Register", "registration", "Login, people and SQLite, by others"),
          ("Abbrevia", "abbrevia", "Creates and opens zip files"),
          ("PowerPDF", "powerpdf", "Writes PDF documents"),
          ("SysTools", "systools", "E-mail attachments and text search"),
@@ -291,6 +292,9 @@ def overview():
         else:
             first[key(row)] = good(row)
     fixed = {key(row) for row in rows("delphi13-second-chance") if good(row)}
+    people = json.loads((ROOT / "evals/registration/results/sonnet.json").read_text("utf-8"))["runs"]
+    first |= {key(row): good(row) for row in people if row["stage"] == "first"}
+    fixed |= {key(row) for row in people if row["stage"] == "second" and good(row)}
     looks = {"once": ("#0b8a20", "#ffffff", "\u2713", "Works at the first build"),
              "later": ("#cdebd2", INK, "\u2713", "Works after reading Delphi's error"),
              "no": ("#dc3c3d", "#ffffff", "\u2717", "Wrong results")}
@@ -311,8 +315,9 @@ def overview():
     once, total = sum(first.values()), len(first)
     later = sum(ok or run in fixed for run, ok in first.items())
     return page(f"{once} of {total} migrations worked at the first build, {later} of {total} after one retry",
-                "Each project was migrated four times by Claude Sonnet 5.6 and tested in Delphi 13, Win32 and Win64",
-                body, y + 64, f"Not shown: 20 small cases, where {sum(small)} of {len(small)} runs worked at the first build.")
+                "Each project was migrated four times by Claude Sonnet 5.6 and tested in Delphi 13",
+                body, y + 64, f"Win32 and Win64, but Register only Win32. Not shown: 20 small cases, where {sum(small)} of "
+                f"{len(small)} runs worked at the first build.")
 
 
 def story():

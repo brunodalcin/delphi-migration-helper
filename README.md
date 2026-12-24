@@ -5,23 +5,47 @@
 ![The demo shop refuses the right password before the migration, and works after it](docs/charts/story.svg)
 
 A `string` in Delphi 13 holds two bytes per letter, and the old password check still counts one. The compiler
-says nothing. This project helps Claude Code find and fix bugs like that, and tests the result by **running the
-program**, not just building it.
+says nothing. So the question is not whether AI can make old Delphi code compile. **It is how you know that the
+program still works.**
 
-## Does it work?
+This repository answers that with evidence: tools for Claude Code to migrate Delphi 7 code, and tests that **run the
+migrated code** in Delphi 13. They use the windows when there are any, and compare the files and data that it writes.
+
+## What we found
+
+**We had Claude migrate Delphi code 104 times and ran every result in Delphi 13.**
+
+| | Migrations |
+|---|---|
+| Worked at the first build | 93 |
+| Did not build, and **all worked** after Claude read Delphi's messages once | 9 of 9 |
+| Built without an error and **gave wrong results** | 2 |
+
+80 of the 104 are small cases. These are the whole projects:
 
 ![Four migrations of each project, tested in Delphi 13](docs/charts/overview.svg)
 
-- **Claude can do it, but not every time.** You still need tests.
-- **"It compiles" is not enough, and one compiler is not enough.** 6 of the 7 failed runs, small cases included,
-  had passed every test in Free Pascal. Only Delphi showed the problem.
-- **Our server did not raise the score.** With it 47 of 50 runs passed, without it 46 of 50. What it gives you is
-  a warning about known traps, and a trail of changes that you can review and undo.
+- **Let the agent see Delphi's own messages.** That one round fixed every migration that Delphi refused. In these runs
+  we passed the messages by hand. Now the server has a tool for it, `build`, which was not measured yet.
+- **Then run the program.** For the last two, no compiler gave a message. One crashes, the other writes `?` in place of
+  Japanese text. Only a test of the behaviour finds that.
+- **Free Pascal is not a substitute for Delphi.** 6 of the first 7 failures had passed every test there.
 
-**A real program, written by somebody else:** login, registration, search and an SQLite database. As it was, it does
-not build in Delphi 13, and with only the build errors fixed it closes at the start. Claude migrated it four times.
-None built at first, all for the same line. After one round of compiler messages, **all 4 passed the 20 checks on
-the real screens**, with and without our server. [What broke, and how we tested it](evals/registration/README.md).
+### A real program, written by somebody else
+
+[A Delphi 7 registration system](evals/registration/README.md) with login, search and SQLite. In Delphi 13 it does not
+build. With only the build errors fixed, it closes at the start. After that the right password is refused, every CPF
+is invalid, and a salary of 1500 is stored as 15000000, right after "Successfully inserted.".
+
+Claude fixed all of it in 4 of 4 migrations, each after one round of Delphi's messages. We checked 20 actions on the
+real windows.
+
+### Does the MCP server make Claude better?
+
+**Not that we could measure,** and we did measure: in the first 100 runs, 47 of 50 passed
+with it and 46 of 50 without it. In the registration system there was no difference either. Claude Sonnet
+finds most traps alone. What the server gives you is control: a warning about known traps, and small changes that you
+approve and can undo.
 
 The tests were hidden from Claude, and the rules were written before the runs.
 [All results, costs and failures](evals/results/README.md).
@@ -34,7 +58,9 @@ flowchart LR
     D -- yes --> E[Commit] --> F[Test Win32 and Win64]
     D -- no --> C
     F -- fails --> G[Undo] --> C
-    F -- passes --> H[Confirm in Delphi]
+    F -- passes --> H[Build in Delphi]
+    H -- refuses --> C
+    H -- builds --> I[Use the program]
 ```
 
 | Tool | What it does |
@@ -44,6 +70,7 @@ flowchart LR
 | `propose` | Shows the change before anything is touched |
 | `apply` | Asks you, then commits on the `delphi-migration` branch |
 | `test` | Builds and runs your tests with Free Pascal, and lists the risks that remain |
+| `build` | Builds in your Delphi, also the Community Edition, and gives its errors and warnings to Claude |
 | `undo` | Takes one change back |
 
 ## Try it
@@ -85,8 +112,23 @@ client does not show the question, it refuses. That happened in the Claude deskt
 that always allows `apply`.
 </details>
 
+## Other tools
+
+They solve other parts of the problem, and can be used together with this.
+
+| Tool | What it is for |
+|---|---|
+| [Kai](https://www.theregister.com/devops/2026/06/01/agentic-ai-arrives-for-delphi-and-c-builder/5249638), by Embarcadero, paid | An AI agent inside the Delphi IDE, which also resolves build errors |
+| [Daofy](https://github.com/chinawsb/daofy) | Lets an agent compile Delphi projects and search the documentation. It can test screens, with a unit added to your program |
+| [DelphiMCP](https://github.com/JavierusTk/DelphiMCP) | Controls the screens of a VCL program that you extend with its units |
+
+Our tests use the windows from outside, so the program under test needs no change. For now they are written for each
+program and are not a tool of the server.
+
 ## Limits
 
+- `build` opens a minimized Delphi, and closes only that one. It was tried with Delphi 13 in English. It finds the
+  installed libraries and the ones inside your project. Start the server with `--delphi off` to never open Delphi.
 - `analyze` misses things. An empty list does not mean the unit is safe.
 - The shop and the small cases were written for this repository. The rest is public code, which the
   model may remember.
@@ -104,7 +146,7 @@ Always finish in Delphi, with your own data.
 | [Registration system](evals/registration/README.md) | A program written by somebody else, tested through its windows |
 | [Demo shop](demo/README.md) | The program in the pictures, before and after |
 | [Abbrevia](evals/abbrevia/README.md), [TurboPack](evals/turbopack/README.md) | What is broken in the libraries, and our patches |
-| [Report by system](docs/relatorio-sistemas.md), [full report](docs/relatorio.md) | In Portuguese |
+| [Report by system](docs/report-by-system.md), [full report](docs/report.md) | Time, cost and failures of each system, and the study of semantic search |
 
 To check this repository: `python evals/check_all.py`. It takes two or three minutes.
 
