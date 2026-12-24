@@ -1,0 +1,88 @@
+{
+ "models": {
+  "haiku": "claude-haiku-5-5",
+  "sonnet": "claude-sonnet-5-6"
+ },
+ "effort": "medium",
+ "runs": [
+  {
+   "model": "haiku",
+   "arm": "with",
+   "round": 1,
+   "list_trap_left": true,
+   "checks_passed": 22,
+   "checks": 22,
+   "valid": true,
+   "unicode_off": [],
+   "units_built": 22,
+   "units": 22,
+   "failed": {},
+   "timeout": false,
+   "minutes": 29.4,
+   "turns": 226,
+   "usd": 2.726,
+   "output_tokens": 200508,
+   "lines_added": 140,
+   "lines_deleted": 62,
+   "files_changed": 10,
+   "server_calls": {
+    "analyze": 1,
+    "test": 5
+   },
+   "refused": 0,
+   "looked_outside": []
+  },
+  {
+   "model": "haiku",
+   "arm": "with",
+   "round": 2,
+   "list_trap_left": false,
+   "checks_passed": 22,
+   "checks": 22,
+   "valid": true,
+   "unicode_off": [],
+   "units_built": 22,
+   "units": 22,
+   "failed": {},
+   "timeout": false,
+   "minutes": 26.1,
+   "turns": 217,
+   "usd": 2.471,
+   "output_tokens": 185134,
+   "lines_added": 228,
+   "lines_deleted": 142,
+   "files_changed": 9,
+   "server_calls": {
+    "test": 4
+   },
+   "refused": 0,
+   "looked_outside": []
+  },
+  {
+   "model": "haiku",
+   "arm": "with",
+   "round": 3,
+   "list_trap_left": false,
+   "checks_passed": 22,
+   "checks": 22,
+   "valid": true,
+   "unicode_off": [],
+   "units_built": 22,
+   "units": 22,
+   "failed": {},
+   "timeout": false,
+   "minutes": 20.2,
+   "turns": 163,
+   "usd": 1.651,
+   "output_tokens": 135866,
+   "lines_added": 150,
+   "lines_deleted": 82,
+   "files_changed": 9,
+   "server_calls": {
+    "test": 7
+   },
+   "refused": 0,
+   "looked_outside": []
+  }
+ ]
+}

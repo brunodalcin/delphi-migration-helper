@@ -94,6 +94,22 @@ These rules were written after the change and before any run with it. Haiku only
 4. **This is not a held-out test.** The change was designed after looking at h04 and Abbrevia. A gain shows that
    the warning works for these traps, not that Haiku migrates better in general.
 
+### Result, 24 December 2026
+
+| Haiku on h04, 20 runs per arm | Solved |
+|---|---|
+| Without the server | 14/20 |
+| Old server | 10/20 |
+| **New server, with `risks_left`** | **20/20** |
+
+1. **h04: the rule is met.** p = 0.010 against no server and p = 0.0002 against the old server.
+2. **Abbrevia: the rule is not met.** All 3 runs pass 22 of 22, and 2 of 3 removed `PPointerList`. It was 0 of 6
+   before, but the rule asked for 3 of 3.
+3. **All 10 cases: a tie.** 29/30 with the new server and 28/30 without. Nothing got worse.
+
+Data: `h04-old-server.json`, `h04-new-server.json` (which also holds the arm without the server),
+`results-new-server.json` and `abbrevia-new-server.json`.
+
 ## Known limits
 
 - Free Pascal only. Nothing here was run in Delphi.
