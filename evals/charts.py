@@ -5,6 +5,7 @@ python evals/charts.py --check    fail when a chart is out of date
 """
 import json
 import sys
+from base64 import b64encode
 from html import escape
 from pathlib import Path
 
@@ -270,7 +271,70 @@ def risks():
                 "The warning was designed after seeing this failure. It is not a general score.")
 
 
-CHARTS = {"sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+PLAIN = (("Mercadinho", "mercadinho", "Shop: login, products and sales"),
+         ("Abbrevia", "abbrevia", "Creates and opens zip files"),
+         ("PowerPDF", "powerpdf", "Writes PDF documents"),
+         ("SysTools", "systools", "E-mail attachments and text search"),
+         ("LockBox3", "lockbox3", "Encrypts data. Worked already"))
+
+
+def overview():
+    """Sonnet in Delphi 13 in plain words: what each project does and how its four runs ended."""
+    rows = lambda name: json.loads((ROOT / f"evals/results/{name}.json").read_text("utf-8"))["runs"]
+    good = lambda row: all(isinstance(c, dict) and all(s == "pass" for s in c.values())
+                           for c in row["checks"].values())
+    key = lambda row: (row["task"], row["arm"], row["round"])
+    first, small = {}, []
+    for row in rows("delphi13"):
+        if row["group"] in ("pilot", "hard"):
+            small.append(good(row))
+        else:
+            first[key(row)] = good(row)
+    fixed = {key(row) for row in rows("delphi13-second-chance") if good(row)}
+    looks = {"once": ("#0b8a20", "#ffffff", "\u2713", "Works at the first build"),
+             "later": ("#cdebd2", INK, "\u2713", "Works after reading Delphi's error"),
+             "no": ("#dc3c3d", "#ffffff", "\u2717", "Wrong results")}
+    body, y, x0 = [], 96, 540
+    for name, task, what in PLAIN:
+        body += [text(28, y + 25, name, 17, weight=600), text(160, y + 25, what, 16, SOFT)]
+        for i, run in enumerate(sorted(k for k in first if k[0] == task)):
+            state = "once" if first[run] else "later" if run in fixed else "no"
+            fill, ink, mark, _ = looks[state]
+            body += [f'<rect x="{x0 + i * 74}" y="{y}" width="66" height="38" rx="6" fill="{fill}"/>',
+                     text(x0 + i * 74 + 33, y + 26, mark, 20, ink, 700, "middle")]
+        y += 50
+    x, y = 28, y + 12
+    for fill, ink, mark, label in looks.values():
+        body += [f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="{fill}"/>',
+                 text(x + 10, y + 15, mark, 13, ink, 700, "middle"), text(x + 28, y + 15, label, 14)]
+        x += 60 + len(label) * 7.2
+    once, total = sum(first.values()), len(first)
+    later = sum(ok or run in fixed for run, ok in first.items())
+    return page(f"{once} of {total} migrations worked at the first build, {later} of {total} after one retry",
+                "Each project was migrated four times by Claude Sonnet 5.6 and tested in Delphi 13, Win32 and Win64",
+                body, y + 64, f"Not shown: 20 small cases, where {sum(small)} of {len(small)} runs worked at the first build.")
+
+
+def story():
+    """The demo shop before and after, from the screenshots of the real screens."""
+    def picture(name, x, y, width):
+        data = (ROOT / f"docs/images/{name}.png").read_bytes()
+        height = width * int.from_bytes(data[20:24], "big") / int.from_bytes(data[16:20], "big")
+        return (f'<image x="{x}" y="{y}" width="{width}" height="{height:g}" '
+                f'href="data:image/png;base64,{b64encode(data).decode()}"/>'
+                f'<rect x="{x}" y="{y}" width="{width}" height="{height:g}" fill="none" stroke="#c9c8c4"/>')
+    body = [text(28, 104, "\u2717 Before", 17, "#b3261e", 600),
+            text(28, 128, "It builds. The right password is refused.", 14, SOFT),
+            picture("mercadinho-before", 28, 146, 280),
+            text(350, 262, "\u2192", 40, SOFT, 600, "middle"),
+            text(392, 104, "\u2713 After", 17, "#0b8a20", 600),
+            text(392, 128, "Login, product list and sales work.", 14, SOFT),
+            picture("mercadinho-list", 392, 146, 440)]
+    return page("Same program, before and after the migration", "Real screens of the demo shop, built in Delphi 13",
+                body, 500)
+
+
+CHARTS = {"overview": overview, "story": story, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():

@@ -49,6 +49,9 @@ Two rounds, two arms, 25 tasks: 100 runs. `freepascal.json` and `delphi13.json` 
 | Time, all runs added | 174 min | 224 min |
 | Cost at list price | $31.27 | $31.00 |
 
+**The 100 runs are not all alike.** 80 of them are small cases, and 79 of those pass at the first build. Of the 20
+runs on the five larger projects, 14 pass at the first build and 18 after the second chance.
+
 Time by project: [chart](../../docs/charts/time.svg) and [report in Portuguese](../../docs/relatorio-sistemas.md).
 
 By rule 2, Sonnet can migrate all six projects. SysTools only gets there with the second chance: **0 of 4 runs
@@ -118,3 +121,20 @@ Details in `haiku-abbrevia-delphi13.json`.
 - We gave the second chance only the `E2251` and `W1000` lines. We left out the last line, which names our test program.
 - No run reached the hidden checks, our patches, other runs or the internet. One command was refused in 100 runs.
 - `apply`, the tool that commits each step, was used in 38 of the 50 runs with the server.
+
+## Repeat the migrations
+
+This uses your Claude plan. Abbrevia has to be [prepared first](../abbrevia/README.md).
+
+```
+python evals/turbopack/sources.py .cache/turbopack
+python evals/harness.py run C:/some/folder
+python evals/harness.py grade C:/some/folder
+python evals/harness.py delphi C:/some/folder C:/delphi/projects
+python evals/delphi_build.py C:/delphi/projects/code
+python evals/delphi_build.py C:/delphi/projects/screens
+python evals/harness.py judge C:/some/folder C:/delphi/projects
+```
+
+`delphi_build.py` opens Delphi, builds everything, and closes it, with no clicks. It works in the Community Edition,
+which only builds inside the IDE. While it runs, a Delphi window is on the screen.
