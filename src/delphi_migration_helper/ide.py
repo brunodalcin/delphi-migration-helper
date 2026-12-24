@@ -300,14 +300,22 @@ def write_project(project, folder, name, program, units, target):
 
 
 def read_messages(project, log, sources):
-    """Return the errors and warnings of a log, each with its file in the project and the line it is about."""
+    """Return the errors and warnings of a log, each with its file in the project and the line it is about.
+
+    Some errors, such as a missing resource or one of the linker, have no line. They keep only their message.
+    """
     by_name = {}
     for full in project.files({".pas", ".dpr", ".inc"}):
         by_name.setdefault(full.name.lower(), []).append(full)
     by_name |= {name: [full] for name, full in sources.items()}
     texts, errors, warnings = {}, [], []
-    for found in dict.fromkeys(MESSAGE.findall(log)):
-        kind, file, line, code, words = found
+    for text in dict.fromkeys(log.splitlines()):
+        found = MESSAGE.search(text)
+        if not found:
+            if FAILURE.search(text):
+                errors.append({"message": text.strip()})
+            continue
+        kind, file, line, code, words = found.groups()
         name = re.split(r"[\\/]", file)[-1]
         places, row = by_name.get(name.lower(), []), {"file": name, "line": int(line), "message": f"{code} {words}"}
         if len(places) == 1:

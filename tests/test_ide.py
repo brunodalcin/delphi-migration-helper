@@ -67,6 +67,14 @@ class IdeTest(unittest.TestCase):
         # Lost letters first, and nothing about the units of Delphi itself.
         self.assertEqual(["W1058", "W1000"], [w["message"][:5] for w in answer["warnings"]])
 
+    def test_errors_without_a_line_are_kept_in_order(self):
+        missing = "[dcc32 Error] E1026 File not found: 'extra.res'"
+        linker = "[ilink32 Error] Fatal: Unable to open file 'OLD.OBJ'"
+        fake = FakeIde({"Shop": f"{missing}\n{REFUSAL}{linker}\n"})
+        errors = ide.build(self.project, ["app/Shop.dpr"], ide=fake)["results"][0]["errors"]
+        self.assertEqual([missing, "E2034", "F2063", linker],
+                         [e["message"] if "line" not in e else e["message"][:5] for e in errors])
+
     def test_project_is_left_alone_and_paths_still_work(self):
         fake = FakeIde()
         answer = ide.build(self.project, ["app/Shop.dpr"], "win64", fake)
