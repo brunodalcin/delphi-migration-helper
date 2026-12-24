@@ -2,97 +2,100 @@
 
 **Your Delphi 7 code compiles in Delphi 13. Nobody can log in anymore.**
 
-That happened to the demo shop in this repository. It built for Win32 and Win64, and then refused the
-right password, because a `string` now holds two bytes per letter and the old checksum was still counting
-one. The compiler had nothing to say about it.
+![The demo shop refuses the right password before the migration, and works after it](docs/charts/story.svg)
 
-This project helps Claude Code find and fix that kind of bug, and it checks the result by running the
-program instead of trusting the build.
+A `string` in Delphi 13 holds two bytes per letter, and the old password check still counts one. The compiler
+says nothing. So the question is not whether AI can make old Delphi code compile. **It is how you know that the
+program still works.**
 
-![Sonnet before and after, by project](docs/charts/sonnet.svg)
+This repository answers that with evidence: tools for Claude Code to migrate Delphi 7 code, and tests that **run the
+migrated code** in Delphi 13. They use the windows when there are any, and compare the files and data that it writes.
 
-## Can Claude Sonnet migrate Delphi code?
+## What we found
 
-Yes, all six projects we tried. It does not get there on every run, so you still need tests.
+**We had Claude migrate Delphi code 104 times and ran every result in Delphi 13.**
 
-| Project | What it is | What was wrong |
+| | Migrations |
+|---|---|
+| Worked at the first build | 93 |
+| Did not build, and **all worked** after Claude read Delphi's messages once | 9 of 9 |
+| Built without an error and **gave wrong results** | 2 |
+
+80 of the 104 are small cases. These are the whole projects:
+
+![Four migrations of each project, tested in Delphi 13](docs/charts/overview.svg)
+
+- **Let the agent see Delphi's own messages.** That one round fixed every migration that Delphi refused. In these runs
+  we passed the messages by hand. Now the server does it, with the tool `build`.
+- **Then run the program.** For the last two, no compiler gave a message. One crashes, the other writes `?` in place of
+  Japanese text. Only a test of the behaviour finds that.
+- **Free Pascal is not a substitute for Delphi.** 6 of the first 7 failures had passed every test there.
+
+### A real program, written by somebody else
+
+[A Delphi 7 registration system](evals/registration/README.md) with login, search and SQLite. In Delphi 13 it does not
+build. With only the build errors fixed, it closes at the start. After that the right password is refused, every CPF
+is invalid, and a salary of 1500 is stored as 15000000, right after "Successfully inserted.".
+
+Claude fixed all of it in 4 of 4 migrations, each after one round of Delphi's messages. We checked 20 actions on the
+real windows.
+
+### Does the MCP server make Claude better?
+
+**When it can build in Delphi, it did.** We migrated the registration system four more times, always with the server:
+
+| | Worked at the first build | Minutes until it worked |
 |---|---|---|
-| 20 small cases | One trap each, some hidden in a 40-unit system | Cut pointers, wrong file formats |
-| Abbrevia 3.05 | Zip library from the Delphi 7 days, 11 core units | Does not build for Win64 |
-| PowerPDF | PDF library, already "updated" by its maintainers | Text runs past the margin, Japanese turns into `?` |
-| SysTools | Utility library, also "updated" | E-mail attachments and text search are broken |
-| LockBox3 | Encryption library in good health | Nothing. We wanted to see if Sonnet would break it |
-| Mercadinho | Small shop with login, list and sale screens | Login fails, half the products are missing |
+| With the tool `build` | **2 of 2** | 5.8 and 6.2 |
+| Without it | 0 of 2 | 12.0 and 9.6, with a person to bring Delphi's messages |
 
-Sonnet never saw the tests. They compare what the migrated code writes with files made by Python, or with
-published values. We built the results in Delphi 13 and ran each project four times:
+This is one program and few runs, and we knew that Delphi reports the error that stopped the others.
 
-- **93 of 100 runs passed every check at the first build.** (Each small case counts as a run here.)
-- **5 did not build in Delphi**, although they passed everything in Free Pascal. Four were SysTools. We gave
-  Sonnet the error message and nothing else, and all 5 then passed every check.
-- **2 built and gave wrong results.** One Abbrevia run kept a list type that Delphi changed, and crashes. One
-  PowerPDF run writes Japanese correctly only on a Japanese Windows.
+**The other tools did not raise the score.** In the first 100 runs, before `build`, 47 of 50 passed with the server and
+46 of 50 without it. Claude Sonnet finds most traps alone. Those tools give you control: a warning about known traps, and
+small changes that you approve and can undo.
 
-The runs with and without our server scored about the same: 47 of 50 with it and 46 of 50 without. So what is
-the server for? It leaves a trail you can review and undo, and it warns about traps that tests can miss.
-
-### And a smaller model?
-
-Not for the big jobs. Claude Haiku 5.5 migrated Abbrevia nine times. All nine passed every check in Free Pascal, and
-none did in Delphi 13. Eight of them do not even build for both Win32 and Win64.
-
-## Where the server makes a difference
-
-![Haiku with and without the warning](docs/charts/risks.svg)
-
-Haiku had a habit: fix the unit you name, and leave the other two that share the
-same pointer. So `test` now lists the risky lines that are still there, also in related units. On that
-case, Haiku went from 10 of 20 with the old server, and 14 of 20 with none, to 20 of 20.
-
-This is one kind of bug, and we built the warning after watching it happen. Over the whole set of 10
-cases, Haiku scores about the same with the server (29 of 30) and without it (28 of 30).
+The tests were hidden from Claude, and the rules were written before the runs.
+[All results, costs and failures](evals/results/README.md).
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A[Legacy unit] --> B[analyze<br>risky lines]
-    B --> C[search<br>rules in docs and code]
-    C --> D[propose<br>diff]
-    D --> E{You approve?}
-    E -- yes --> F[apply<br>commit on a branch]
-    E -- no --> D
-    F --> G[test<br>Win32 and Win64]
-    G -- fails --> H[undo]
-    H --> D
-    G -- passes --> I[Module report]
-    I -- VCL screens --> J[Check in Delphi]
+    A[Old unit] --> B[Find risky lines] --> C[Propose a change] --> D{You approve?}
+    D -- yes --> E[Commit] --> F[Test Win32 and Win64]
+    D -- no --> C
+    F -- fails --> G[Undo] --> C
+    F -- passes --> H[Build in Delphi]
+    H -- refuses --> C
+    H -- builds --> I[Use the program]
 ```
 
-## The six tools
+| Tool | What it does |
+|---|---|
+| `analyze` | Points at lines that Unicode, 64-bit or changed types may break |
+| `search` | Looks for words in your documents and code |
+| `propose` | Shows the change before anything is touched |
+| `apply` | Asks you, then commits on the `delphi-migration` branch |
+| `test` | Builds and runs your tests with Free Pascal, and lists the risks that remain |
+| `build` | Builds in your Delphi, also the Community Edition, and gives its errors and warnings to Claude |
+| `undo` | Takes one change back |
 
-| Tool | What it does | Changes files |
-|---|---|---|
-| `analyze` | Points at lines that Unicode, 64-bit pointers or changed list types may break, and shows who uses each routine | No |
-| `search` | Looks for words in your documents and code | No |
-| `propose` | Prepares an edit and shows the diff | No |
-| `apply` | Asks you, then commits the change on the `delphi-migration` branch | Yes |
-| `test` | Builds and runs your tests for Win32 and Win64 with Free Pascal. Lists new warnings and the risks that remain | No |
-| `undo` | Takes one change back with a new commit | Yes |
+## Try it
 
-Good to know:
+You need Python 3.10+, Git, and Free Pascal 3.2.2 for the tests. Your project must be a Git repository with no
+uncommitted changes. Clone this repository, then:
 
-- If a unit builds but no test covers it, the answer is `review by hand`. It never says "passed".
-- File encoding and line ends stay as they were.
-- `test` runs your project's test programs on your machine. Use it on code you trust.
-- `analyze` looks for patterns. It misses things, and an empty list does not mean the unit is safe.
+**1. See the state of your project.** This does not change your code, but it builds and runs your tests, so use it
+on code you trust. Add `--no-run` to skip them. From the folder `src` of this repository:
 
-## Setup
+```
+python -m delphi_migration_helper.report C:/path/to/project
+```
 
-Needs Python 3.10+, Git, and Free Pascal 3.2.2 for `test`. There are no Python dependencies.
-Your Delphi project must be a Git repository with no uncommitted changes.
+![Module report before and after a migration](docs/charts/modules.svg)
 
-Clone this repository, then create `.mcp.json` in the folder of your Delphi project:
+**2. Migrate with Claude Code.** Create `.mcp.json` in the folder of your Delphi project:
 
 ```json
 {
@@ -106,107 +109,63 @@ Clone this repository, then create `.mcp.json` in the folder of your Delphi proj
 }
 ```
 
-Open that folder in Claude Code and ask, for example: *Migrate src/MenuAcoes.pas to Delphi 12.*
+Then ask, for example: *Migrate src/MenuAcoes.pas to Delphi 13.*
 
-`apply` asks for approval through MCP elicitation, so the answer comes from you and not from
-the model. If your client does not show the question, `apply` refuses to run. That happened in
-the Claude desktop app in December 2026. You can then add
-`"--approval", "client"` to `args` to rely on the client's own permission prompt. Do not
-combine that with a rule that always allows the `apply` tool.
+<details>
+<summary><code>apply</code> refuses to run?</summary>
 
-## See the state of a whole project
+It asks for approval through MCP elicitation, so that the answer comes from you and not from the model. If your
+client does not show the question, it refuses. That happened in the Claude desktop app in December 2026. You can add
+`"--approval", "client"` to `args` to rely on the client's own permission prompt. Do not combine that with a rule
+that always allows `apply`.
+</details>
 
-```
-python -m delphi_migration_helper.report C:/path/to/project
-```
+## Other tools
 
-![Module report before and after migration](docs/charts/modules.svg)
+They solve other parts of the problem, and can be used together with this.
 
-Each module gets one state: passed, failed, compile error, blocked by another module, untested, or "check in
-Delphi" when Free Pascal cannot decide. It also compares each `.dfm` with its unit and lists missing components and
-events. Your tests are the `.dpr` programs in `test`, `tests`, `teste` or `testes`; they exit with 0 when all is
-well. `--json` and `--markdown` save the report, `--baseline` fails only when something got worse, and `--no-run`
-skips the tests.
-
-## A program with screens
-
-| Before: the right password is refused | After: the product list |
+| Tool | What it is for |
 |---|---|
-| ![Login refused](docs/images/mercadinho-before.png) | ![Product list](docs/images/mercadinho-list.png) |
+| [Kai](https://www.theregister.com/devops/2026/06/01/agentic-ai-arrives-for-delphi-and-c-builder/5249638), by Embarcadero, paid | An AI agent inside the Delphi IDE, which also resolves build errors |
+| [Daofy](https://github.com/chinawsb/daofy) | Lets an agent compile Delphi projects and search the documentation. It can test screens, with a unit added to your program |
+| [DelphiMCP](https://github.com/JavierusTk/DelphiMCP) | Controls the screens of a VCL program that you extend with its units |
 
-These pictures come from the first migration of the [demo](demo/README.md), done with the server. A test program
-opens the real screens in Delphi 13, types and clicks. The original passes 3 of 24 scenarios and that migration 24.
+Our tests use the windows from outside, so the program under test needs no change. For now they are written for each
+program and are not a tool of the server.
 
-## What we do not know
+## Limits
 
-- **Free Pascal is a stand-in.** 6 of the 7 runs that failed in Delphi had passed everything in Free Pascal. Always
-  finish in Delphi.
-- **Four runs per project.** Enough to show that Sonnet can do it, not how often it will.
-- **Most of this is small.** The largest job was the core of a 28,000-line library. The shop and the 20 cases were
-  written for this repository.
-- **The models may remember these libraries,** since they are public.
-- **BDE and third-party components** are only reported, never migrated.
-- **Delphi 12 was not tested.** The Delphi results come from Delphi 13, except for the Haiku chart, which is Free Pascal.
+- `build` opens a minimized Delphi, and closes only that one. It was tried with Delphi 13 in English. It finds the
+  installed libraries and the ones inside your project. Start the server with `--delphi off` to never open Delphi.
+- `analyze` misses things. An empty list does not mean the unit is safe.
+- The shop and the small cases were written for this repository. The rest is public code, which the
+  model may remember.
+- Four runs per project show that it can work, not how often it will.
+- BDE and third-party components are reported, never migrated. Delphi 12 was not tested.
 
-Before you ship a migrated system, test it with your own data.
+Always finish in Delphi, with your own data.
 
-## More results
+## More
 
-| Study | In one line |
+| Page | What is in it |
 |---|---|
-| [Every project with Sonnet](evals/results/README.md) | Rules, scores and costs of the runs above |
-| [Smaller models](evals/models/README.md) | Haiku and Sonnet with and without the server, and runs we threw away |
-| [Abbrevia](evals/abbrevia/README.md) | The first pilot, with Claude Opus: a tie in Free Pascal and in Delphi 13 |
-| [TurboPack libraries](evals/turbopack/README.md) | What is broken in PowerPDF and SysTools, and our patches |
-| [Full report, in Portuguese](docs/relatorio.md) | The whole story, with semantic search (it did not help) and the analyzer stress test |
+| [Results](evals/results/README.md) | Every run, why some failed, and how to repeat them |
+| [Smaller models](evals/models/README.md) | Haiku does small cases, but none of its 9 zip library migrations worked in Delphi |
+| [Registration system](evals/registration/README.md) | A program written by somebody else, tested through its windows |
+| [Demo shop](demo/README.md) | The program in the pictures, before and after |
+| [Abbrevia](evals/abbrevia/README.md), [TurboPack](evals/turbopack/README.md) | What is broken in the libraries, and our patches |
+| [Report by system](docs/report-by-system.md), [full report](docs/report.md) | Time, cost and failures of each system, and the study of semantic search |
 
-## Run it yourself
+To check this repository: `python evals/check_all.py`. It takes two or three minutes.
 
-```
-python evals/check_all.py
-```
+## Credits and license
 
-This checks the cases, the server and the report. It needs Python, Git and Free Pascal, and takes two or three minutes.
-To repeat the migrations, which use your Claude plan:
+Some ideas come from [claude-delphi](https://github.com/gsut/claude-delphi) (MIT) and its author's
+[article](https://medium.com/@gokhan.sut_29411/the-empty-twin-rows-using-claude-code-on-a-legacy-delphi-code-base-9d0f7fbd723a),
+and the method for SysTools from [RepoMod-Bench](https://arxiv.org/abs/2602.22518). No code was copied.
+The libraries tested are [Abbrevia](https://sourceforge.net/projects/tpabbrevia/) and TurboPack's
+[SysTools](https://github.com/TurboPack/SysTools), [PowerPDF](https://github.com/TurboPack/PowerPDF) and
+[LockBox3](https://github.com/TurboPack/LockBox3). Their code is not here, only our patches.
 
-```
-python evals/turbopack/sources.py .cache/turbopack
-python evals/harness.py run C:/some/folder
-python evals/harness.py grade C:/some/folder
-python evals/harness.py delphi C:/some/folder C:/delphi/projects
-python evals/harness.py judge C:/some/folder C:/delphi/projects
-```
-
-Between the last two, open each `All.groupproj` in Delphi and choose **Project > Build All Projects**. The Community
-Edition only builds inside the IDE. Abbrevia has to be [prepared first](evals/abbrevia/README.md).
-
-| Folder | What is in it |
-|---|---|
-| `src/`, `tests/` | The server, the module report, and their tests |
-| `evals/` | The harness, the cases, the hidden tests and the results |
-| `demo/` | The shop with screens |
-| `delphi/` | The 20 cases as Delphi projects |
-| `docs/` | Report, decisions and charts |
-
-## Credits
-
-Comparing with a baseline, refusing binary forms, showing only new warnings and listing uses by kind are
-ideas from [claude-delphi](https://github.com/gsut/claude-delphi) (MIT) and its author's
-[article](https://medium.com/@gokhan.sut_29411/the-empty-twin-rows-using-claude-code-on-a-legacy-delphi-code-base-9d0f7fbd723a).
-No code was copied.
-
-[Abbrevia](https://sourceforge.net/projects/tpabbrevia/) (MPL 1.1) is used in one comparison. Its code is
-not in this repository.
-
-[SysTools](https://github.com/TurboPack/SysTools) (MPL 1.1), [PowerPDF](https://github.com/TurboPack/PowerPDF) (LGPL)
-and [LockBox3](https://github.com/TurboPack/LockBox3) (MPL 1.1 or LGPL) are kept by TurboPack. Only our patches for
-SysTools and PowerPDF are here, each under the licence of its library.
-
-The method used for SysTools is adapted from RepoMod-Bench ([arXiv 2602.22518](https://arxiv.org/abs/2602.22518)).
-
+[MIT](LICENSE), except `evals/turbopack/powerpdf.patch` (LGPL) and `evals/turbopack/systools.patch` (MPL 1.1).
 Independent project, not affiliated with or endorsed by Embarcadero.
-
-## License
-
-[MIT](LICENSE), except `evals/turbopack/powerpdf.patch`, which is under the LGPL,
-and `evals/turbopack/systools.patch`, which is under the MPL 1.1.

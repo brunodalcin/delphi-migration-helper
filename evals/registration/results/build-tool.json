@@ -1,0 +1,263 @@
+{
+ "runs": [
+  {
+   "stage": "first",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "build",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "opens the login window": "pass",
+     "refuses a wrong password": "pass",
+     "accepts the right password": "pass",
+     "opens the registration window": "pass",
+     "refuses an empty form, and says why": "pass",
+     "refuses a wrong CPF": "pass",
+     "refuses a wrong e-mail": "pass",
+     "stores nothing when it refuses": "pass",
+     "registers a person": "pass",
+     "clears the form afterwards": "pass",
+     "stores the person": "pass",
+     "stores the salary and the birthday": "pass",
+     "refuses the same CPF and e-mail again": "pass",
+     "registers a name of 45 letters with accents": "pass",
+     "shows both again after a restart": "pass",
+     "says when nobody is found": "pass",
+     "finds a person by code": "pass",
+     "finds a person by the start of the name": "pass",
+     "changes a person": "pass",
+     "deletes only that person": "pass"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 5.8,
+   "usd": 1.913,
+   "turns": 56,
+   "output_tokens": 39519,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 1
+   },
+   "refused": 1,
+   "timeout": false
+  },
+  {
+   "stage": "first",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "build",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "opens the login window": "pass",
+     "refuses a wrong password": "pass",
+     "accepts the right password": "pass",
+     "opens the registration window": "pass",
+     "refuses an empty form, and says why": "pass",
+     "refuses a wrong CPF": "pass",
+     "refuses a wrong e-mail": "pass",
+     "stores nothing when it refuses": "pass",
+     "registers a person": "pass",
+     "clears the form afterwards": "pass",
+     "stores the person": "pass",
+     "stores the salary and the birthday": "pass",
+     "refuses the same CPF and e-mail again": "pass",
+     "registers a name of 45 letters with accents": "pass",
+     "shows both again after a restart": "pass",
+     "says when nobody is found": "pass",
+     "finds a person by code": "pass",
+     "finds a person by the start of the name": "pass",
+     "changes a person": "pass",
+     "deletes only that person": "pass"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 6.2,
+   "usd": 1.66,
+   "turns": 49,
+   "output_tokens": 39866,
+   "server_calls": {
+    "build": 4,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false
+  },
+  {
+   "stage": "first",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "opens the login window": "not built",
+     "refuses a wrong password": "not built",
+     "accepts the right password": "not built",
+     "opens the registration window": "not built",
+     "refuses an empty form, and says why": "not built",
+     "refuses a wrong CPF": "not built",
+     "refuses a wrong e-mail": "not built",
+     "stores nothing when it refuses": "not built",
+     "registers a person": "not built",
+     "clears the form afterwards": "not built",
+     "stores the person": "not built",
+     "stores the salary and the birthday": "not built",
+     "refuses the same CPF and e-mail again": "not built",
+     "registers a name of 45 letters with accents": "not built",
+     "shows both again after a restart": "not built",
+     "says when nobody is found": "not built",
+     "finds a person by code": "not built",
+     "finds a person by the start of the name": "not built",
+     "changes a person": "not built",
+     "deletes only that person": "not built"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 8.8,
+   "usd": 1.661,
+   "turns": 56,
+   "output_tokens": 40467,
+   "server_calls": {
+    "analyze": 11,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false
+  },
+  {
+   "stage": "first",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "opens the login window": "not built",
+     "refuses a wrong password": "not built",
+     "accepts the right password": "not built",
+     "opens the registration window": "not built",
+     "refuses an empty form, and says why": "not built",
+     "refuses a wrong CPF": "not built",
+     "refuses a wrong e-mail": "not built",
+     "stores nothing when it refuses": "not built",
+     "registers a person": "not built",
+     "clears the form afterwards": "not built",
+     "stores the person": "not built",
+     "stores the salary and the birthday": "not built",
+     "refuses the same CPF and e-mail again": "not built",
+     "registers a name of 45 letters with accents": "not built",
+     "shows both again after a restart": "not built",
+     "says when nobody is found": "not built",
+     "finds a person by code": "not built",
+     "finds a person by the start of the name": "not built",
+     "changes a person": "not built",
+     "deletes only that person": "not built"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 1.678,
+   "turns": 48,
+   "output_tokens": 39308,
+   "server_calls": {
+    "analyze": 7,
+    "test": 1
+   },
+   "refused": 1,
+   "timeout": false
+  },
+  {
+   "stage": "second",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "opens the login window": "pass",
+     "refuses a wrong password": "pass",
+     "accepts the right password": "pass",
+     "opens the registration window": "pass",
+     "refuses an empty form, and says why": "pass",
+     "refuses a wrong CPF": "pass",
+     "refuses a wrong e-mail": "pass",
+     "stores nothing when it refuses": "pass",
+     "registers a person": "pass",
+     "clears the form afterwards": "pass",
+     "stores the person": "pass",
+     "stores the salary and the birthday": "pass",
+     "refuses the same CPF and e-mail again": "pass",
+     "registers a name of 45 letters with accents": "pass",
+     "shows both again after a restart": "pass",
+     "says when nobody is found": "pass",
+     "finds a person by code": "pass",
+     "finds a person by the start of the name": "pass",
+     "changes a person": "pass",
+     "deletes only that person": "pass"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 3.2,
+   "usd": 1.041,
+   "turns": 24,
+   "output_tokens": 24968,
+   "server_calls": {
+    "analyze": 1
+   },
+   "refused": 0,
+   "timeout": false
+  },
+  {
+   "stage": "second",
+   "task": "registration",
+   "group": "registration",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "opens the login window": "pass",
+     "refuses a wrong password": "pass",
+     "accepts the right password": "pass",
+     "opens the registration window": "pass",
+     "refuses an empty form, and says why": "pass",
+     "refuses a wrong CPF": "pass",
+     "refuses a wrong e-mail": "pass",
+     "stores nothing when it refuses": "pass",
+     "registers a person": "pass",
+     "clears the form afterwards": "pass",
+     "stores the person": "pass",
+     "stores the salary and the birthday": "pass",
+     "refuses the same CPF and e-mail again": "pass",
+     "registers a name of 45 letters with accents": "pass",
+     "shows both again after a restart": "pass",
+     "says when nobody is found": "pass",
+     "finds a person by code": "pass",
+     "finds a person by the start of the name": "pass",
+     "changes a person": "pass",
+     "deletes only that person": "pass"
+    }
+   },
+   "unicode_off": [],
+   "minutes": 4.0,
+   "usd": 1.183,
+   "turns": 33,
+   "output_tokens": 25825,
+   "server_calls": {
+    "analyze": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false
+  }
+ ]
+}

@@ -5,11 +5,13 @@ proves a bug nor proves that unflagged code is safe.
 """
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 DOCS = "https://docwiki.embarcadero.com/RADStudio/"
 UNICODE = DOCS + "Alexandria/en/Unicode_in_RAD_Studio"
 WIN64 = DOCS + "Sydney/en/Converting_32-bit_Delphi_Applications_to_64-bit_Windows"
 
+OVERLOADS = DOCS + "Sydney/en/E2251_Ambiguous_overloaded_call_to_%27%25s%27_(Delphi)"
 LISTS = "https://docwiki.embarcadero.com/Libraries/Sydney/en/API:System.Classes.TPointerList"
 
 # id: (kind, first version that breaks, message, source)
@@ -41,6 +43,14 @@ RULES = {
     "list-type": ("rtl", "XE2", "This list type of Classes was a fixed array and is now a dynamic "
                   "array. Code that allocates it, casts to it or writes List^[I] breaks. Declare "
                   "your own array type, or use Items.", LISTS),
+    "system-overload": ("delphi", "2009", "This unit, or one it uses, declares an overload that Delphi "
+                        "already has in System. Free Pascal picks one; Delphi stops with E2251. Remove "
+                        "the declaration, or write the unit name before every call.", OVERLOADS),
+    "two-units": ("delphi", "XE4", "SysUtils and AnsiStrings both have this routine for AnsiChar, so "
+                  "Delphi may stop with E2251. Write AnsiStrings. before the call.", OVERLOADS),
+    "one-codepage": ("unicode", "2009", "The project handles Japanese, Chinese or Korean text, but this "
+                     "conversion uses the code page of Windows. Elsewhere the text turns into ?. Convert "
+                     "with the code page of the text, such as 932 or 936.", UNICODE),
     "bde": ("out of scope", "XE7", "The unit uses the BDE. This tool only warns about it.", WIN64),
 }
 INT32 = {"integer", "longint", "cardinal", "longword", "dword"}
@@ -59,6 +69,7 @@ class Finding:
                 "code": self.code, "why": message, "source": source}
 
 
+@lru_cache(maxsize=4096)     # one report needs the same text many times, and libraries are large
 def blank(text):
     """Replace comments and string contents with spaces, keeping every position."""
     pattern = r"'(?:[^'\n]|'')*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*"
@@ -281,6 +292,7 @@ def analyze(text, aliases=INT32):
     return [found[key] for key in sorted(found)]
 
 
+@lru_cache(maxsize=4096)
 def used_units(text):
     units = []
     for clause in re.findall(r"\buses\b(.*?);", blank(text), re.I | re.S):
@@ -288,11 +300,58 @@ def used_units(text):
             words = item.split()
             if words:
                 units.append(words[0])
-    return units
+    return tuple(units)
+
+
+# Kinds of trap that Free Pascal cannot show, so a pass there proves nothing about them.
+HIDDEN = ("rtl", "delphi")
+IN_SYSTEM = r"UpCase"
+IN_TWO_UNITS = (r"Str(?:Alloc|BufSize|Cat|Comp|Copy|Dispose|ECopy|End|IComp|LCat|LComp|LCopy|Len|LIComp|"
+                r"Lower|Move|New|Pas|PCopy|PLCopy|Pos|RScan|Scan|Upper)")
+ANSI = r"AnsiString|RawByteString|AnsiChar|PAnsiChar|array\b[^;)]*\bof\s+AnsiChar"
+EAST_ASIAN = re.compile(r"RKSJ|\bGBK?-EUC|\b(?:SHIFTJIS|GB2312|HANGEUL|HANGUL|CHINESEBIG5)_CHARSET\b", re.I)
+# Between two commas it is an entry of a table, such as the widths of a font, and not a code page.
+# The last entry of a table still looks like an argument, and then the warning is missed.
+EAST_ASIAN_PAGE = re.compile(r"(?<!\w)(?:932|936|949|950|54936)\b(?!\s*,)|"
+                             r"(?:=|\()\s*(?:932|936|949|950|54936)\b")
+
+
+def across_units(texts):
+    """Find traps that one unit alone does not show. Return the findings of each file that has any."""
+    codes = {f: blank(t) for f, t in texts.items()}
+    units = {f.stem.lower(): f for f in texts if f.suffix.lower() == ".pas"}
+    uses = {f: {u.split(".")[-1].lower() for u in used_units(t)} for f, t in texts.items()}
+    overload = re.compile(rf"\bfunction\s+({IN_SYSTEM})\b[^;(]*(?:\([^)]*\))?[^;]*;\s*overload\b", re.I)
+    own = {f: {m[1].lower() for m in overload.finditer(c)} for f, c in codes.items()}
+    public = {f: {m[1].lower() for m in overload.finditer(re.split(r"\bimplementation\b", c, maxsplit=1,
+                                                                 flags=re.I)[0])} for f, c in codes.items()}
+    east_asian = (any(EAST_ASIAN.search(t) for t in texts.values())
+                  and not any(EAST_ASIAN_PAGE.search(c) for c in codes.values()))
+    found = {}
+    for full, code in codes.items():
+        spots = []
+        names = own[full].union(*(public[units[u]] for u in uses[full] if u in units))
+        if names:
+            for match in re.finditer(rf"(?<![\w.])(?:{'|'.join(names)})\s*\(", code, re.I):
+                if not re.search(r"\bfunction\s+$", code[:match.start()][-40:], re.I):
+                    spots.append(("system-overload", match.start()))
+        if {"sysutils", "ansistrings"} <= uses[full]:
+            for match, given in calls(code, rf"(?<![\w.]){IN_TWO_UNITS}"):
+                whole = ", ".join(given)
+                if re.search(r"\bP?Ansi(?:Char|String)\b", whole, re.I) or any(
+                        declared(code, name, ANSI) for name in set(re.findall(r"[A-Za-z_]\w*", whole))):
+                    spots.append(("two-units", match.start()))
+        if east_asian:
+            spots += [("one-codepage", m.start()) for m in re.finditer(r"\bAnsiString\s*\(", code, re.I)]
+        if spots:
+            lines = texts[full].split("\n")
+            places = sorted({(code.count("\n", 0, at) + 1, rule) for rule, at in spots})
+            found[full] = [Finding(rule, n, lines[n - 1].strip()) for n, rule in places]
+    return found
 
 
 # Most certain first. The rules left out stay true after a correct migration, so they would be noise.
-LEFT = ("list-type", "pointer-cast", "tag-32bit", "window-long", "pointer-stride", "pchar-step",
+LEFT = ("system-overload", "two-units", "list-type", "one-codepage", "pointer-cast", "tag-32bit", "window-long", "pointer-stride", "pchar-step",
         "string-bytes", "char-count", "char-as-byte")
 MAX_LEFT = 25
 
@@ -317,17 +376,17 @@ def risks_left(project, seeds):
         for full, text in texts.items():
             if full.suffix.lower() == ".pas" and tag.search(blank(text)):
                 related.setdefault(full, "also uses Tag, like a tested unit")
-    aliases, rows = int32_aliases(texts.values()), []
+    aliases, rows, wider = int32_aliases(texts.values()), [], across_units(texts)
     for full, relation in related.items():
         if full.suffix.lower() != ".pas":
             continue
         lines = {}
-        for finding in analyze(texts[full], aliases):
+        for finding in analyze(texts[full], aliases) + wider.get(full, []):
             lines.setdefault(finding.rule, []).append(finding.line)
         rows += [{"file": project.name(full), "relation": relation, "rule": rule,
                   "lines": lines[rule]} for rule in LEFT if rule in lines]
-    # A changed library type comes first: Free Pascal kept the old one and cannot show the problem.
-    hidden = lambda row: RULES[row["rule"]][0] == "rtl"
+    # What Free Pascal cannot show comes first, because no test here can find it.
+    hidden = lambda row: RULES[row["rule"]][0] in HIDDEN
     rows.sort(key=lambda row: not hidden(row))
     shown = rows[:MAX_LEFT]
     result = {"places": shown, "why": {r: RULES[r][2] for r in dict.fromkeys(
@@ -342,7 +401,8 @@ def report(project, relative):
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     text = texts.get(full) or project.read(full).text
     aliases = int32_aliases(texts.values())
-    findings = analyze(text, aliases)
+    findings = analyze(text, aliases) + across_units(texts | {full: text}).get(full, [])
+    findings.sort(key=lambda finding: finding.line)
     unit = full.stem.lower()
     wanted = {u.lower() for u in used_units(text)}
     others = {f: t for f, t in texts.items() if f != full}

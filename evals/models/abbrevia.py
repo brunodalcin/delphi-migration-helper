@@ -4,7 +4,7 @@ python evals/models/abbrevia.py run START DIR --models haiku --rounds 1 2 3
 python evals/models/abbrevia.py grade DIR [--json FILE]
 
 START is a workspace made by evals/abbrevia/prepare.py. Its first commit is where every run begins, so
-the start is the same as in the pilot with Opus. DIR must be outside this repository.
+the start is always the same. DIR must be outside this repository.
 """
 import argparse
 import json

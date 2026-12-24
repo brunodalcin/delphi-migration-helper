@@ -1,7 +1,6 @@
 # Every project, migrated by Claude Sonnet 5.6
 
-The first studies here used Claude Opus. This one repeats every migration with a smaller model, Claude Sonnet
-5.6 at medium effort, with one harness: [`evals/harness.py`](../harness.py).
+Every project is migrated by Claude Sonnet 5.6 at medium effort, with one harness: [`evals/harness.py`](../harness.py).
 
 These rules were written before the first run that counts.
 
@@ -47,7 +46,13 @@ Two rounds, two arms, 25 tasks: 100 runs. `freepascal.json` and `delphi13.json` 
 |---|---|---|
 | Pass everything in Free Pascal | 49 of 50 | 50 of 50 |
 | Pass everything in Delphi 13, first build | 47 of 50 | 46 of 50 |
+| Time, all runs added | 174 min | 224 min |
 | Cost at list price | $31.27 | $31.00 |
+
+**The 100 runs are not all alike.** 80 of them are small cases, and 79 of those pass at the first build. Of the 20
+runs on the five larger projects, 14 pass at the first build and 18 after the second chance.
+
+Time by project: [chart](../../docs/charts/time.svg) and [report by system](../../docs/report-by-system.md).
 
 By rule 2, Sonnet can migrate all six projects. SysTools only gets there with the second chance: **0 of 4 runs
 built at first**, so by the original rule alone the count is five of six.
@@ -81,6 +86,27 @@ had no error message to work with and got no second chance.
 The two long sessions compared the whole library with the Delphi 7 version again. Both sessions with the server
 stopped much sooner. With two runs each, we cannot say the server is the reason.
 
+### Can Free Pascal warn about these failures?
+
+Six of the 7 failed runs pass everything in Free Pascal, so it cannot replace Delphi. After these runs we gave
+`analyze` and `test` three new warnings:
+
+| Rule | What it finds | Runs it would have caught |
+|---|---|---|
+| `system-overload` | A unit declares its own `UpCase` overload, which Delphi also has | SysTools, 4 |
+| `two-units` | An AnsiChar routine that `SysUtils` and `AnsiStrings` both have | Case 05, 1 |
+| `one-codepage` | Japanese or Chinese text converted with the code page of Windows | PowerPDF, 1 |
+
+Abbrevia was already covered by `list-type`. With `system-overload`, `two-units` or `list-type` left in the code,
+`test` answers `review by hand` even when every test passes.
+
+[`delphi_traps.py`](../delphi_traps.py) scans the 100 saved runs (`delphi-traps.json`): **7 of the 7 that failed get a
+warning, and 0 of the 93 that passed.** In the 5 that did not build, every line in Delphi's error message is among them.
+
+- **This is not a held-out test.** The rules were written after seeing these failures. New code can fail in other ways.
+- **No migration was repeated,** so we do not know yet whether Sonnet passes more often with these warnings.
+- Of the 9 Haiku copies of Abbrevia below, 7 get a warning. The other 2 fail for a reason we have not found.
+
 ### Why not an even smaller model?
 
 We also built the nine Abbrevia migrations that Claude Haiku 5.5 did [earlier](../models/README.md). In Free Pascal
@@ -95,3 +121,20 @@ Details in `haiku-abbrevia-delphi13.json`.
 - We gave the second chance only the `E2251` and `W1000` lines. We left out the last line, which names our test program.
 - No run reached the hidden checks, our patches, other runs or the internet. One command was refused in 100 runs.
 - `apply`, the tool that commits each step, was used in 38 of the 50 runs with the server.
+
+## Repeat the migrations
+
+This uses your Claude plan. Abbrevia has to be [prepared first](../abbrevia/README.md).
+
+```
+python evals/turbopack/sources.py .cache/turbopack
+python evals/harness.py run C:/some/folder
+python evals/harness.py grade C:/some/folder
+python evals/harness.py delphi C:/some/folder C:/delphi/projects
+python evals/delphi_build.py C:/delphi/projects/code
+python evals/delphi_build.py C:/delphi/projects/screens
+python evals/harness.py judge C:/some/folder C:/delphi/projects
+```
+
+`delphi_build.py` opens Delphi, builds everything, and closes it, with no clicks. It works in the Community Edition,
+which only builds inside the IDE. While it runs, a Delphi window is on the screen.

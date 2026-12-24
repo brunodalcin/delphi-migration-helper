@@ -99,10 +99,15 @@ class ServerTest(unittest.TestCase):
         client = self.client()
         self.assertEqual(client.info["result"]["protocolVersion"], "2025-06-18")
         names = [t["name"] for t in client.request("tools/list")["result"]["tools"]]
-        self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "undo"])
+        self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "build", "undo"])
+        self.assertIn("build on the main program", client.info["result"]["instructions"])
         self.assertIn("error", client.request("nope"))
         self.assertTrue(client.tool("search")[0])
         self.assertEqual(client.request("ping")["result"], {})
+        client = self.client(extra=("--delphi", "off"))
+        self.assertNotIn("build", [t["name"] for t in client.request("tools/list")["result"]["tools"]])
+        self.assertNotIn("build on the main program", client.info["result"]["instructions"])
+        self.assertIn("turned off", client.tool("build", files=["src/Despachante.pas"])[1])
 
     @unittest.skipUnless(HAS_FPC, "needs Free Pascal")
     def test_whole_flow(self):
