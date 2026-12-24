@@ -142,7 +142,91 @@ def abbrevia():
                 "for Win64.")
 
 
-CHARTS = {"abbrevia": abbrevia, "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+PROJECTS = (("20 small cases", "cases"), ("Abbrevia 3.05", "abbrevia"), ("PowerPDF", "powerpdf"),
+            ("SysTools", "systools"), ("LockBox3 (healthy)", "lockbox3"),
+            ("Mercadinho (screens)", "mercadinho"))
+
+
+def tally(rows):
+    """Checks passed and in total for each project and run. The 20 small cases count as one project."""
+    found = {}
+    for row in rows:
+        name = "cases" if row["group"] in ("pilot", "hard") else row["task"]
+        cell = found.setdefault(name, {}).setdefault((row["arm"], row["round"]), [0, 0])
+        for states in row["checks"].values():
+            cell[0] += sum(s == "pass" for s in states.values())
+            cell[1] += len(states)
+    return found
+
+
+def delphi_start():
+    """What the untouched code did in Delphi 13, from the results that are already published."""
+    read = lambda file: json.loads((ROOT / file).read_text("utf-8"))
+    good = lambda states: sum(s == "pass" for s in states.values()) if isinstance(states, dict) else 0
+    old = read("evals/abbrevia/results/delphi13.json")["copies"]["original"]
+    turbo = read("evals/turbopack/results/delphi13.json")
+    demo = read("demo/results/baseline.json")
+    lines = [(ROOT / f"delphi/results/Legacy-{t}.txt").read_text() for t in ("Win32", "Win64")]
+    both = lambda key: sum(good(turbo[key + bits]["checks"]) for bits in ("32", "64"))
+    return {"cases": sum(t.count("PASS ") for t in lines),
+            "abbrevia": sum(good(old[t].get("checks", {})) for t in ("Win32", "Win64")),
+            "powerpdf": both("PdfNow"), "systools": both("StNow"), "lockbox3": both("LockNow"),
+            "mercadinho": sum(good(v) for k, v in demo.items() if k.startswith("Original"))}
+
+
+def sonnet():
+    """The worst run of Sonnet for each project next to where it started, in Delphi 13 if it was run."""
+    in_delphi = (ROOT / "evals/results/delphi13.json").is_file()
+    rows = lambda name: json.loads((ROOT / f"evals/results/{name}.json").read_text("utf-8"))["runs"]
+    after = tally(rows("delphi13" if in_delphi else "freepascal"))
+    before = delphi_start() if in_delphi else {
+        k: v["untouched", 0][0] for k, v in tally(rows("baseline")).items()}
+    body, y, width = [], 104, WIDTH - LEFT - 190
+    body += [f'<rect x="{LEFT}" y="{y - 14}" width="14" height="14" rx="3" fill="{GRAY}"/>',
+             text(LEFT + 20, y - 2, "Before", 13), f'<rect x="{LEFT + 90}" y="{y - 14}" width="14" '
+             f'height="14" rx="3" fill="{BLUE}"/>', text(LEFT + 110, y - 2, "After Sonnet, worst run", 13)]
+    y += 14
+    perfect = every = 0
+    for label, key in PROJECTS:
+        cells = after[key].values()
+        total = max(t for _, t in cells)
+        worst = min(g / t * (t == total) for g, t in cells) * total
+        full = sum(g == t == total for g, t in cells)
+        perfect, every = perfect + full, every + len(cells)
+        body.append(text(28, y + 25, label, 15, weight=600))
+        for i, (value, color) in enumerate(((before[key], GRAY), (worst, BLUE))):
+            top = y + i * 18
+            body.append(f'<rect x="{LEFT}" y="{top}" width="{width}" height="16" rx="4" fill="{TRACK}"/>')
+            if value:
+                body.append(f'<rect x="{LEFT}" y="{top}" width="{width * value / total:g}" height="16" '
+                            f'rx="4" fill="{color}"/>')
+            body.append(text(LEFT + width + 12, top + 13, f"{value:g} of {total}", 13, INK if i else SOFT,
+                             600 if i else 400))
+        body.append(text(LEFT + width + 92, y + 31, f"{full}/{len(cells)} runs full", 12, SOFT))
+        y += 54
+    tool = "Delphi 13" if in_delphi else "Free Pascal"
+    title = (f"Sonnet passes every check in all {len(PROJECTS)} projects" if perfect == every else
+             f"Sonnet passes every check in {perfect} of {every} project runs")
+    return page(title, f"Hidden checks passed for Win32 and Win64, in {tool}. Claude Sonnet 5.6, "
+                "medium effort", body, y + 34, "Runs with and without the server are counted together: "
+                "both did equally well." if perfect == every else "Runs with and without the server are "
+                "counted together.")
+
+
+def risks():
+    old, new = (json.loads((ROOT / f"evals/models/h04-{n}-server.json").read_text("utf-8"))["runs"]
+                for n in ("old", "new"))
+    solved = lambda rows, arm: sum(r["solved"] for r in rows if r["arm"] == arm)
+    return bars("One warning made the smallest model reliable on this trap",
+                "Runs that solved case h04, out of 20. Claude Haiku 5.5, Free Pascal",
+                [("The bug spans three units, and the task names only one", [
+                    ("No server", solved(new, "without"), False),
+                    ("Server, before", solved(old, "with"), False),
+                    ("Server, with risks_left", solved(new, "with"), True)])], 20,
+                "The warning was designed after seeing this failure. It is not a general score.")
+
+
+CHARTS = {"sonnet": sonnet, "risks": risks, "abbrevia": abbrevia, "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():

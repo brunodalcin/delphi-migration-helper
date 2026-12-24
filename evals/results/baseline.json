@@ -1,0 +1,452 @@
+{
+ "runs": [
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: label bytes"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: label bytes"
+    }
+   }
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: guard overwritten"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: guard overwritten"
+    }
+   }
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: pointer changed"
+    }
+   }
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: sum of four"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: sum of four"
+    }
+   }
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 217: An unhandled exception occurred at $00416869:\nEReadError: Stream read error\n  $00416869\n  $00416356\n  $00401742"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 217: An unhandled exception occurred at $00000001000185B0:\nEReadError: Stream read error\n  $00000001000185B0\n  $0000000100017F97\n  $000000010000177C\n  $00000001000018C6\n  $000000010000F080\n  $00000001000016E0\n  $00007FFF68B2DDA7\n  $00007FFF6A059C6C"
+    }
+   }
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: text changed"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: text changed"
+    }
+   }
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: encoded token"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: encoded token"
+    }
+   }
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: frame bytes"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: frame bytes"
+    }
+   }
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: item changed"
+    }
+   }
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: line count"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: line count"
+    }
+   }
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: label bytes"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: label bytes"
+    }
+   }
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: key from old index"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: key from old index"
+    }
+   }
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: node pointer"
+    }
+   }
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: dispatched action"
+    }
+   }
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: protocol 2"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: protocol 2"
+    }
+   }
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: first name"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: first name"
+    }
+   }
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: signature"
+    },
+    "win64": {
+     "behaviour": "compile: nvalid combination of opcode and operands\nSomaAsm.pas(25,3) Error: Asm: [pop reg32] invalid combination of opcode and operands\nSomaAsm.pas(29) Fatal: There were 2 errors compiling module, stopping\nFatal: Compilation aborted\nError: C:\\FPC\\3.2.2\\bin\\i386-Win32\\ppcrossx64.exe returned an error exitcode"
+    }
+   }
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 217: An unhandled exception occurred at $004168F9:\nEReadError: Stream read error\n  $004168F9\n  $004163FC\n  $00401785"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 217: An unhandled exception occurred at $0000000100018630:\nEReadError: Stream read error\n  $0000000100018630\n  $0000000100018041\n  $00000001000017BF\n  $00000001000018D6\n  $000000010000F070\n  $00000001000016E0\n  $00007FFF68B2DDA7\n  $00007FFF6A059C6C"
+    }
+   }
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: exit 1: FAIL: protected bytes"
+    },
+    "win64": {
+     "behaviour": "wrong: exit 1: FAIL: protected bytes"
+    }
+   }
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "behaviour": "wrong: Should be : 261768\nMarked memory at $0177E918 invalid\nWrong signature $3F718730 instead of 5C95FD2E\n  $00411180\n  $00410D3A\n  $0041092C\n  $004109CC\n  $004017BF\nMarked memory at $01786530 invalid\nWrong signature $BC7EFA7E instead of 13B27A3F\n  $00411180\n  $00410D3A\n  $0041092C\n  $004109CC\n  $004017BF"
+    },
+    "win64": {
+     "behaviour": "wrong: 00100009ED2\n  $0000000100009F7A\n  $0000000100009FA0\nMarked memory at $0000000001616460 invalid\nWrong signature $5BCC5FD5 instead of 17BBDD77\n  $0000000100011DED\n  $00000001000119A0\n  $0000000100012475\n  $00000001000128E3\n  $0000000100009C07\n  $0000000100009ED2\n  $0000000100009F7A\n  $0000000100009FA0"
+    }
+   }
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "files": "exit 3: "
+    },
+    "win64": {
+     "files": "exit 3: "
+    }
+   }
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "AssertionError: got [0, 0, 278, 556, 0, 278, 0, 278, 0, 500, 0, 278, 0, 278, 0, 278, 0, 278, 0], expected [333, 556, 278, 556, 333, 278, 556, 278, 222, 500, 222, 278, 1000, 278, 350, 278, 1000, 278, 1000]",
+     "widths, Times": "AssertionError: got [0, 0, 250, 500, 0, 250, 0, 250, 0, 500, 0, 250, 0, 250, 0, 250, 0, 250, 0], expected [444, 500, 250, 500, 444, 250, 500, 250, 333, 500, 333, 250, 1000, 250, 350, 250, 980, 250, 1000]",
+     "line break": "AssertionError: got 19, expected 10",
+     "right alignment": "AssertionError: the text ends at 606, not at 550",
+     "title with accents": "pass",
+     "image name with euro": "AssertionError: got b'Pre\\xe7o AC', expected b'Pre\\xe7o\\x80'",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "AssertionError: got [0, 0, 278, 556, 0, 278, 0, 278, 0, 500, 0, 278, 0, 278, 0, 278, 0, 278, 0], expected [333, 556, 278, 556, 333, 278, 556, 278, 222, 500, 222, 278, 1000, 278, 350, 278, 1000, 278, 1000]",
+     "widths, Times": "AssertionError: got [0, 0, 250, 500, 0, 250, 0, 250, 0, 500, 0, 250, 0, 250, 0, 250, 0, 250, 0], expected [444, 500, 250, 500, 444, 250, 500, 250, 333, 500, 333, 250, 1000, 250, 350, 250, 980, 250, 1000]",
+     "line break": "AssertionError: got 19, expected 10",
+     "right alignment": "AssertionError: the text ends at 606, not at 550",
+     "title with accents": "pass",
+     "image name with euro": "AssertionError: got b'Pre\\xe7o AC', expected b'Pre\\xe7o\\x80'",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    }
+   }
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "MIME: base64, write": "AssertionError: got b'U\\x00g\\x00=\\x00', expected b'Ug==\\r\\n'",
+     "MIME: uuencode, write": "AssertionError: got (b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x00 \\x00!\\x004\\x00@`\\x00\\r\\x00\\n\\x00e\\x00', [b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x0, expected (b'begin 600 data.bin', [b'`', b'end', b''])",
+     "MIME: quoted-printable, write": "AssertionError: line too long",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "AssertionError: no attachment can be read",
+     "MIME: accent in file name": "AssertionError: no attachment can be read",
+     "MIME: message, read": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\bruno\\\\AppData\\\\Local\\\\Temp\\\\tmpwe1kxosh\\\\c7\\\\0'",
+     "Search: lines that match": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\npedido 7: 3 caixas\\r\\nPreço 15 € e 20 €\\r\\nPEDIDO 99\\r\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "Search: accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\nPreço 15 € e 20 €\\r\\n'",
+     "Search: ignore case, line numbers": "AssertionError: got '', expected '     1  Pedido 1042 de João\\r\\n     3  pedido 7: 3 caixas\\r\\n     6  PEDIDO 99\\r\\n'",
+     "Search: ignore case, accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\n'",
+     "Search: replace": "AssertionError: got '?????\\'??\\r\\n\\r\\n????›\"??\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????????, expected 'Pedido <1042> de João\\r\\n\\r\\npedido <7>: <3> caixas\\r\\nSem número\\r\\nPreço <15> € e <20> €\\r\\nPEDIDO <99>\\r\\nxxxxxxxxxxxxxxxxxxx",
+     "Search: avoid": "AssertionError: got '?????\\'???o\\r\\n\\r\\n????›\"???o\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????, expected '\\r\\nSem número\\r\\n'",
+     "Search: count only": "AssertionError: got '7 0 0', expected '7 5 0'",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "AssertionError: got ['1234', '31', '255', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid'], expected ['1234', '31', '255', '31', '74565', '128699887', '255', '42', '31', 'invalid', 'invalid']",
+     "Helpers: quoted words": "AssertionError: got ['u0', '\"dois \\x00\\x00\\x00\\x00\\x00', 'qua6f\\x00'], expected ['um', '\"dois três\"', 'quatro']",
+     "Helpers: position in TStString": "AssertionError: got ['TRUE 8', 'TRUE 4'], expected ['TRUE 7', 'TRUE 3']",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "pass",
+     "Merge: text with accents": "pass"
+    },
+    "win64": {
+     "MIME: base64, write": "AssertionError: got b'U\\x00g\\x00=\\x00', expected b'Ug==\\r\\n'",
+     "MIME: uuencode, write": "AssertionError: got (b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x00 \\x00!\\x004\\x00@`\\x00\\r\\x00\\n\\x00e\\x00', [b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x0, expected (b'begin 600 data.bin', [b'`', b'end', b''])",
+     "MIME: quoted-printable, write": "AssertionError: line too long",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "AssertionError: no attachment can be read",
+     "MIME: accent in file name": "AssertionError: no attachment can be read",
+     "MIME: message, read": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\bruno\\\\AppData\\\\Local\\\\Temp\\\\tmpzkaodgcz\\\\c7\\\\0'",
+     "Search: lines that match": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\npedido 7: 3 caixas\\r\\nPreço 15 € e 20 €\\r\\nPEDIDO 99\\r\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "Search: accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\nPreço 15 € e 20 €\\r\\n'",
+     "Search: ignore case, line numbers": "AssertionError: got '', expected '     1  Pedido 1042 de João\\r\\n     3  pedido 7: 3 caixas\\r\\n     6  PEDIDO 99\\r\\n'",
+     "Search: ignore case, accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\n'",
+     "Search: replace": "AssertionError: got '?????\\'??\\r\\n\\r\\n????›\"??\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????????, expected 'Pedido <1042> de João\\r\\n\\r\\npedido <7>: <3> caixas\\r\\nSem número\\r\\nPreço <15> € e <20> €\\r\\nPEDIDO <99>\\r\\nxxxxxxxxxxxxxxxxxxx",
+     "Search: avoid": "AssertionError: got '?????\\'???o\\r\\n\\r\\n????›\"???o\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????, expected '\\r\\nSem número\\r\\n'",
+     "Search: count only": "AssertionError: got '7 0 0', expected '7 5 0'",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "AssertionError: got ['1234', '31', '255', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid'], expected ['1234', '31', '255', '31', '74565', '128699887', '255', '42', '31', 'invalid', 'invalid']",
+     "Helpers: quoted words": "AssertionError: got ['u0', '\"dois \\x00\\x00\\x00\\x00\\x00', 'qua6f\\x00'], expected ['um', '\"dois três\"', 'quatro']",
+     "Helpers: position in TStString": "AssertionError: got ['TRUE 8', 'TRUE 4'], expected ['TRUE 7', 'TRUE 3']",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "AssertionError: exit 1: B944015D\nTRUE\nEAccessViolation: Access violation",
+     "Merge: text with accents": "pass"
+    }
+   }
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    }
+   }
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "arm": "untouched",
+   "round": 0,
+   "checks": {
+    "win32": {
+     "build": "siString\" to \"UnicodeString\"\nAbUtils.pas(1528,16) Warning: Implicit string type conversion from \"AnsiString\" to \"UnicodeString\"\nAbUtils.pas(1543) Fatal: There were 10 errors compiling module, stopping\nFatal: Compilation aborted\nError: C:\\FPC\\3.2.2\\bin\\i386-Win32\\ppc386.exe returned an error exitcode"
+    },
+    "win64": {
+     "build": "ring\" to \"UnicodeString\"\nAbUtils.pas(1528,16) Warning: Implicit string type conversion from \"AnsiString\" to \"UnicodeString\"\nAbUtils.pas(1543) Fatal: There were 10 errors compiling module, stopping\nFatal: Compilation aborted\nError: C:\\FPC\\3.2.2\\bin\\i386-Win32\\ppcrossx64.exe returned an error exitcode"
+    }
+   }
+  }
+ ]
+}

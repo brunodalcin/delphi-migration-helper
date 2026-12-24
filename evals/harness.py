@@ -1,6 +1,7 @@
 """One harness for every migration in this repository: prepare, run, grade and build in Delphi.
 
 python evals/harness.py run DIR [--model sonnet] [--arms with without] [--rounds 1] [--tasks NAME...]
+python evals/harness.py baseline [--json evals/results/baseline.json]
 python evals/harness.py grade DIR [--json evals/results/freepascal.json]
 python evals/harness.py delphi DIR PROJECTS_DIR       write the projects for the Delphi IDE
 python evals/harness.py judge DIR PROJECTS_DIR [--json evals/results/delphi13.json]
@@ -319,6 +320,20 @@ def run_all(args):
         list(pool.map(one, jobs))
 
 
+def baseline(args):
+    """Grade the untouched starting points, so that every score has something to be compared with."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
+        def one(task):
+            folder = Path(temp).resolve() / task.name
+            prepare(task, folder, args)
+            return {"task": task.name, "group": task.group, "arm": "untouched", "round": 0,
+                    "checks": task.grade(folder)}
+        with ThreadPoolExecutor(8) as pool:
+            rows = list(pool.map(one, TASKS))
+    show(rows)
+    save(args.json, rows)
+
+
 def runs(base):
     for log in sorted(base.glob("*-*-*/*.jsonl")):
         if log.stem in BY_NAME and cases.finished(log):
@@ -451,6 +466,9 @@ if __name__ == "__main__":
     one.add_argument("--abbrevia", type=Path, default=REPO.parent / "abbrevia-piloto/without-1")
     one.add_argument("--jobs", type=int, default=8)
     one.add_argument("--minutes", type=int, default=90)
+    zero = commands.add_parser("baseline")
+    zero.add_argument("--abbrevia", type=Path, default=REPO.parent / "abbrevia-piloto/without-1")
+    zero.add_argument("--json", type=Path)
     for name in ("grade", "delphi", "judge"):
         two = commands.add_parser(name)
         two.add_argument("dir", type=Path)
@@ -459,4 +477,4 @@ if __name__ == "__main__":
         two.add_argument("--json", type=Path)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    {"run": run_all, "grade": grade_all, "delphi": make_projects, "judge": judge_all}[args.action](args)
+    {"run": run_all, "baseline": baseline, "grade": grade_all, "delphi": make_projects, "judge": judge_all}[args.action](args)
