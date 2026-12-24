@@ -61,7 +61,30 @@ person, search, change and delete. It also reads the database with Python.
 After a failure the session stops, so the number of failed checks does not measure how bad a problem is.
 The data is in `results/checks.json`.
 
-## Rules, written before the first migration
+## Second study: does it help to build in Delphi?
+
+After the first study the server got a tool that builds in Delphi, `build`. **These rules were committed before the first
+run with it.**
+
+Four new migrations with Claude Sonnet 5.6, medium effort and 90 minutes at most. All four have the server. Two of them
+have `build` and two do not. The text of the task differs in one sentence: whether Delphi 13 is there through `build`, or
+not there. All other text, tools and permissions are the same. The rounds run one after the other, so that two sessions
+never open Delphi together.
+
+1. **Main measure:** the program passes all 20 checks at our first build in Delphi 13, with no second chance.
+2. A run that Delphi refuses gets one second chance with Delphi's messages, shown apart.
+3. Minutes, price and calls of `build` are shown for every run.
+4. The rules on Unicode, wrong checks and what a session may see are those of the first study.
+5. The result is published whatever it is.
+
+What it cannot show, known before the runs:
+
+- **The task favours the tool.** We chose it knowing that all four earlier runs failed on an error that Delphi reports.
+- With two runs each, the result is an indication for this program and not a success rate.
+- These runs also have the empty QuickReport classes in the folder, because without them Delphi would refuse every
+  copy. The runs of the first study did not have them, so the two studies are not compared run by run.
+
+## Rules of the first study, written before the first migration
 
 They have not changed since.
 

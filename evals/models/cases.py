@@ -52,11 +52,11 @@ def prepare(folder, source, hidden, fpc):
 
 def start(claude, base, model, arm, folder, log, minutes):
     config = {"mcpServers": {}}
-    if arm == "with":
+    if arm != "without":
         config["mcpServers"][SERVER] = {
             "command": sys.executable,
             "args": ["-m", "delphi_migration_helper", "--approval", "client",
-                     "--delphi", "off", str(folder)],
+                     *([] if arm == "build" else ["--delphi", "off"]), str(folder)],
             "env": {"PYTHONPATH": str(base / "server")}}
     settings = base / f"{arm}-{folder.parent.name}-{folder.name}.json"
     settings.write_text(json.dumps(config))
@@ -64,7 +64,7 @@ def start(claude, base, model, arm, folder, log, minutes):
                "--output-format", "stream-json", "--verbose", "--no-session-persistence",
                "--setting-sources", "project", "--strict-mcp-config", "--mcp-config", str(settings),
                "--permission-mode", "auto", "--tools", ",".join(TOOLS)]
-    if arm == "with":
+    if arm != "without":
         command += ["--allowedTools", f"mcp__{SERVER}"]
     with log.open("wb") as out:
         try:

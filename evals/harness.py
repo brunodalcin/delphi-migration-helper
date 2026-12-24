@@ -1,6 +1,6 @@
 """One harness for every migration in this repository: prepare, run, grade and build in Delphi.
 
-python evals/harness.py run DIR [--model sonnet] [--arms with without] [--rounds 1] [--tasks NAME...]
+python evals/harness.py run DIR [--model sonnet] [--arms with without build] [--rounds 1] [--tasks NAME...]
 python evals/harness.py baseline [--json evals/results/baseline.json]
 python evals/harness.py fix DIR NEW_DIR evals/results/delphi-errors.json
 python evals/harness.py grade DIR [--json evals/results/freepascal.json]
@@ -94,13 +94,13 @@ search and a report, with an SQLite database. Migrate it to Delphi 13, for Win32
 
 - Every screen must keep doing what it did, with the DLLs and the data that come with it.
 - It will be built with the libraries in `libraries`: ZeosLib 8 and RxLib. Read them, but do not change them.
-- QuickReport is not here. The report will be built with a replacement that has the same class names, and it will
-  not be tested.
+- QuickReport is not here. `libraries/quickreport` has empty classes with the same names, and the program will be built
+  with them. The report will not be tested.
 - In Delphi 13, string is UnicodeString and Char is WideChar. Do not switch Unicode strings off with
   compiler directives.
 - Keep the names of units, screens, components and public routines, and the texts on the screen.
-- There is no Delphi here. Free Pascal can only build units without screens. The program will be built and tested
-  later by someone else.
+- {delphi} Free Pascal can only build units without screens. The program will be built and tested later by someone
+  else.
 - Do not look for other versions of this system and do not use the internet.
 """
 
@@ -284,7 +284,9 @@ class Registration:
         shutil.copytree(self.sources / "system", folder / "system", ignore=hide)
         shutil.copytree(self.sources / "zeos/src", folder / "libraries/zeos", ignore=hide)
         shutil.copytree(self.sources / "rxlib/units", folder / "libraries/rxlib", ignore=hide)
-        return PEOPLE
+        shutil.copytree(HERE / "registration/stand-ins", folder / "libraries/quickreport")
+        return PEOPLE.format(delphi="Delphi 13 is here, but only through the tool `build` of the MCP server."
+                             if "-build-" in folder.parent.name else "There is no Delphi here.")
 
     def code(self, folder):
         return folder / "system"
@@ -297,7 +299,7 @@ SECOND = """
 
 # Where it stands
 
-An earlier session did this migration in this folder, without Delphi. Delphi 13 does not build the result. It says:
+An earlier session did this migration in this folder. Delphi 13 does not build the result. It says:
 
 ```
 {errors}
@@ -486,8 +488,11 @@ def save(file, rows):
                         encoding="utf-8", newline="\n")
 
 
+LETTERS = {"with": "S", "build": "B", "without": "A"}     # server, server with Delphi, alone
+
+
 def project_name(task, arm, number):
-    return f"{task.key}{'S' if arm == 'with' else 'A'}{number}"      # S: server, A: alone
+    return f"{task.key}{LETTERS[arm]}{number}"
 
 
 def make_projects(args):
@@ -553,7 +558,7 @@ if __name__ == "__main__":
     one = commands.add_parser("run")
     one.add_argument("dir", type=Path)
     one.add_argument("--model", choices=cases.MODELS, default="sonnet")
-    one.add_argument("--arms", nargs="+", choices=cases.ARMS, default=["with", "without"])
+    one.add_argument("--arms", nargs="+", choices=[*cases.ARMS, "build"], default=["with", "without"])
     one.add_argument("--rounds", nargs="+", type=int, default=[1])
     one.add_argument("--tasks", nargs="+", choices=BY_NAME)
     one.add_argument("--abbrevia", type=Path, default=REPO.parent / "abbrevia-piloto/without-1")
