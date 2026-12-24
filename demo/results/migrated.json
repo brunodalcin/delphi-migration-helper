@@ -1,0 +1,30 @@
+{
+ "Migrated32": {
+  "login": "pass",
+  "login-wrong": "pass",
+  "list": "pass",
+  "sort-name": "pass",
+  "sort-price": "pass",
+  "search": "pass",
+  "search-long": "pass",
+  "menu": "pass",
+  "edit": "pass",
+  "new": "pass",
+  "numbers": "pass",
+  "sale": "pass"
+ },
+ "Migrated64": {
+  "login": "pass",
+  "login-wrong": "pass",
+  "list": "pass",
+  "sort-name": "pass",
+  "sort-price": "pass",
+  "search": "pass",
+  "search-long": "pass",
+  "menu": "pass",
+  "edit": "pass",
+  "new": "pass",
+  "numbers": "pass",
+  "sale": "pass"
+ }
+}

@@ -14,6 +14,8 @@ Abbrevia 3.05 is a real library from the Delphi 7 era. In Delphi 13 it builds fo
 - **A module report** for the command line: which modules pass, which fail, and which can only be
   checked in Delphi.
 - **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
+- **A demo with screens** in [demo](demo/README.md): a small shop system, migrated with the server and
+  tested by opening its screens in Delphi 13. The original passes 3 of 24 checks, the migrated one 24.
 
 **Status: early version.** With Opus, Sonnet and Haiku, the scores with and without the server are equal or
 nearly so. It has not been shown that Claude migrates better with the server. See [Limits](#limits).
