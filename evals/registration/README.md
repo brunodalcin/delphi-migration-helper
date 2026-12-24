@@ -2,7 +2,28 @@
 
 [crud_delphi_sqlite](https://github.com/ander1code/crud_delphi_sqlite) is a small Delphi 7 program: login, main
 window, registration of people, search and a report, with an SQLite database. We did not write it, and we chose it
-after reading its code. **Nobody has migrated it for this study yet.** This page fixes the rules first.
+after reading its code. The rules below were committed before the first migration.
+
+## Result
+
+**All four migrations work in Delphi 13 after one round of compiler messages. None built at the first try.**
+
+| | Built at first | Passed all 20 checks after Delphi's messages | Minutes, first + second session |
+|---|---|---|---|
+| With the server | 0 of 2 | **2 of 2** | 13.4 and 10.9 |
+| Without the server | 0 of 2 | **2 of 2** | 8.6 and 11.3 |
+
+- **By the main measure, a pass at the first build, the result is 0 of 4.** The same error stopped all four:
+  `SizeOf` inside a `with` in `TrayIcon.pas`. Free Pascal does not have that problem.
+- **Every session fixed the five silent problems before Delphi ran at all,** without being told about them. That
+  includes the salary stored 10,000 times larger. They found them by running the units without screens in Free
+  Pascal against a copy of the database.
+- In the second session each one got only the three messages about that line. The fix is one line.
+- All four said that nothing had been compiled in Delphi and that no screen had been run.
+- **The server made no difference that these runs can show.** It did not warn about the line that failed.
+- No session opened this folder, another copy or the internet, and none changed the libraries.
+
+Every check of every run is in `results/sonnet.json`. The code is not published, because the system has no licence.
 
 Its repository has no licence, so none of its code or screens is here. `prepare.py` gets it from GitHub.
 
@@ -41,6 +62,8 @@ After a failure the session stops, so the number of failed checks does not measu
 The data is in `results/checks.json`.
 
 ## Rules, written before the first migration
+
+They have not changed since.
 
 Claude Sonnet 5.6 at medium effort, 2 runs with the server and 2 without, 90 minutes at most, started by
 [`harness.py`](../harness.py) with the same prompt, tools and permissions as the other projects. The task text is

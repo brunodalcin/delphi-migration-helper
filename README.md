@@ -18,6 +18,11 @@ program**, not just building it.
 - **Our server did not raise the score.** With it 47 of 50 runs passed, without it 46 of 50. What it gives you is
   a warning about known traps, and a trail of changes that you can review and undo.
 
+**A real program, written by somebody else:** login, registration, search and an SQLite database. As it was, it does
+not build in Delphi 13, and with only the build errors fixed it closes at the start. Claude migrated it four times.
+None built at first, all for the same line. After one round of compiler messages, **all 4 passed the 20 checks on
+the real screens**, with and without our server. [What broke, and how we tested it](evals/registration/README.md).
+
 The tests were hidden from Claude, and the rules were written before the runs.
 [All results, costs and failures](evals/results/README.md).
 
@@ -83,7 +88,7 @@ that always allows `apply`.
 ## Limits
 
 - `analyze` misses things. An empty list does not mean the unit is safe.
-- The shop and the small cases were written for this repository. The other four are public libraries, which the
+- The shop and the small cases were written for this repository. The rest is public code, which the
   model may remember.
 - Four runs per project show that it can work, not how often it will.
 - BDE and third-party components are reported, never migrated. Delphi 12 was not tested.
@@ -96,6 +101,7 @@ Always finish in Delphi, with your own data.
 |---|---|
 | [Results](evals/results/README.md) | Every run, why some failed, and how to repeat them |
 | [Smaller models](evals/models/README.md) | Haiku does small cases, but none of its 9 zip library migrations worked in Delphi |
+| [Registration system](evals/registration/README.md) | A program written by somebody else, tested through its windows |
 | [Demo shop](demo/README.md) | The program in the pictures, before and after |
 | [Abbrevia](evals/abbrevia/README.md), [TurboPack](evals/turbopack/README.md) | What is broken in the libraries, and our patches |
 | [Report by system](docs/relatorio-sistemas.md), [full report](docs/relatorio.md) | In Portuguese |
