@@ -175,42 +175,45 @@ def delphi_start():
 
 
 def sonnet():
-    """The worst run of Sonnet for each project next to where it started, in Delphi 13 if it was run."""
-    in_delphi = (ROOT / "evals/results/delphi13.json").is_file()
+    """Every run of Sonnet in Delphi 13: at the first build, and after it read the errors of Delphi."""
     rows = lambda name: json.loads((ROOT / f"evals/results/{name}.json").read_text("utf-8"))["runs"]
-    after = tally(rows("delphi13" if in_delphi else "freepascal"))
-    before = delphi_start() if in_delphi else {
-        k: v["untouched", 0][0] for k, v in tally(rows("baseline")).items()}
-    body, y, width = [], 104, WIDTH - LEFT - 190
-    body += [f'<rect x="{LEFT}" y="{y - 14}" width="14" height="14" rx="3" fill="{GRAY}"/>',
-             text(LEFT + 20, y - 2, "Before", 13), f'<rect x="{LEFT + 90}" y="{y - 14}" width="14" '
-             f'height="14" rx="3" fill="{BLUE}"/>', text(LEFT + 110, y - 2, "After Sonnet, worst run", 13)]
-    y += 14
-    perfect = every = 0
+    first, before = rows("delphi13"), delphi_start()
+    fixed = {(r["task"], r["arm"], r["round"]): r for r in rows("delphi13-second-chance")}
+    final = [fixed.get((r["task"], r["arm"], r["round"]), r) for r in first]
+    start, end = tally(first), tally(final)
+    runs, x0, step = [("with", 1), ("with", 2), ("without", 1), ("without", 2)], 330, 124
+    body = [text(LEFT, 128, "Before", 13, SOFT)]
+    for i, (arm, number) in enumerate(runs):
+        x = x0 + i * step + (14 if arm == "without" else 0)
+        if number == 1:
+            body.append(text(x, 108, "With our server" if arm == "with" else "Without it", 13, weight=600))
+        body.append(text(x, 128, f"run {number}", 13, SOFT))
+    y, once, later = 140, 0, 0
     for label, key in PROJECTS:
-        cells = after[key].values()
-        total = max(t for _, t in cells)
-        worst = min(g / t * (t == total) for g, t in cells) * total
-        full = sum(g == t == total for g, t in cells)
-        perfect, every = perfect + full, every + len(cells)
-        body.append(text(28, y + 25, label, 15, weight=600))
-        for i, (value, color) in enumerate(((before[key], GRAY), (worst, BLUE))):
-            top = y + i * 18
-            body.append(f'<rect x="{LEFT}" y="{top}" width="{width}" height="16" rx="4" fill="{TRACK}"/>')
-            if value:
-                body.append(f'<rect x="{LEFT}" y="{top}" width="{width * value / total:g}" height="16" '
-                            f'rx="4" fill="{color}"/>')
-            body.append(text(LEFT + width + 12, top + 13, f"{value:g} of {total}", 13, INK if i else SOFT,
-                             600 if i else 400))
-        body.append(text(LEFT + width + 92, y + 31, f"{full}/{len(cells)} runs full", 12, SOFT))
-        y += 54
-    tool = "Delphi 13" if in_delphi else "Free Pascal"
-    title = (f"Sonnet passes every check in all {len(PROJECTS)} projects" if perfect == every else
-             f"Sonnet passes every check in {perfect} of {every} project runs")
-    return page(title, f"Hidden checks passed for Win32 and Win64, in {tool}. Claude Sonnet 5.6, "
-                "medium effort", body, y + 34, "Runs with and without the server are counted together: "
-                "both did equally well." if perfect == every else "Runs with and without the server are "
-                "counted together.")
+        full = max(t for _, t in end[key].values())
+        body += [text(28, y + 24, label, 15, weight=600), text(LEFT, y + 24, f"{before[key]}/{full}", 14, SOFT)]
+        for i, run in enumerate(runs):
+            x = x0 + i * step + (14 if run[0] == "without" else 0)
+            good, total = end[key][run]
+            passed, at_once = good == total == full, start[key][run] == [full, full]
+            once, later = once + at_once, later + passed
+            fill, ink = (BLUE, "#ffffff") if at_once else ("#cfe1f8", INK) if passed else (TRACK, INK)
+            body += [f'<rect x="{x}" y="{y}" width="{step - 6}" height="36" rx="4" fill="{fill}"/>',
+                     text(x + 12, y + 23, f"{good}/{full}", 14, ink, 600)]
+        y += 42
+    y += 16
+    x = 28
+    for fill, label, wide in ((BLUE, "Passes at the first build", 200),
+                              ("#cfe1f8", "Passes after reading Delphi's error message", 312),
+                              (TRACK, "Still fails some checks", 0)):
+        body += [f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" fill="{fill}"/>',
+                 text(x + 20, y + 12, label, 13)]
+        x += wide
+    everything = all(any(end[k][r][0] == max(t for _, t in end[k].values()) for r in runs) for _, k in PROJECTS)
+    title = (f"Sonnet migrated all {len(PROJECTS)} projects" if everything else "Sonnet's migrations, run by run")
+    return page(title, f"Hidden checks passed in Delphi 13, Win32 and Win64. {once} of 24 passed at once, "
+                f"{later} of 24 in the end", body, y + 66, "Claude Sonnet 5.6, medium effort. Each box is one "
+                "independent run.")
 
 
 def risks():

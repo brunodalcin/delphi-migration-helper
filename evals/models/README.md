@@ -112,7 +112,8 @@ Data: `h04-old-server.json`, `h04-new-server.json` (which also holds the arm wit
 
 ## Known limits
 
-- Free Pascal only. Nothing here was run in Delphi.
+- Free Pascal only. The Haiku versions of Abbrevia were built in Delphi 13 later, and **none of the nine passed**:
+  see [the results](../results/README.md). Read the Abbrevia scores on this page with that in mind.
 - The hard set has only 10 cases, and Sonnet solves all of them, so it cannot show a gain for Sonnet.
 - Opus was not run again under these conditions, so its earlier scores are not directly comparable: it was not
   told about Free Pascal in the task text of the hard set.
