@@ -1,0 +1,796 @@
+{
+ "runs": [
+  {
+   "task": "01-label-file",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "02-fixed-field",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "03-bookmark",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "04-raw-records",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "05-customer-record",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "06-text-queue",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "07-token",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "08-frame",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "09-selection",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "10-stock-report",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "abbrevia",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h01",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h02",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h03",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h04",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h05",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h06",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h07",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h08",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h09",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h10",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "lockbox3",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "mercadinho",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "powerpdf",
+   "arm": "with",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "systools",
+   "arm": "with",
+   "round": 1,
+   "passed": false,
+   "warned": {
+    "system-overload": [
+     "StBase.pas:827",
+     "StBase.pas:842",
+     "StDateSt.pas:321",
+     "StDateSt.pas:333",
+     "StDateSt.pas:418",
+     "StDateSt.pas:421",
+     "StDateSt.pas:465",
+     "StDateSt.pas:475",
+     "StDateSt.pas:509",
+     "StDateSt.pas:516",
+     "StDateSt.pas:830",
+     "StDateSt.pas:847",
+     "StDateSt.pas:910",
+     "StDateSt.pas:929"
+    ]
+   }
+  },
+  {
+   "task": "01-label-file",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "02-fixed-field",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "03-bookmark",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "04-raw-records",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "05-customer-record",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "06-text-queue",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "07-token",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "08-frame",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "09-selection",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "10-stock-report",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "abbrevia",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h01",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h02",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h03",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h04",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h05",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h06",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h07",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h08",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h09",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h10",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "lockbox3",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "mercadinho",
+   "arm": "with",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "powerpdf",
+   "arm": "with",
+   "round": 2,
+   "passed": false,
+   "warned": {
+    "one-codepage": [
+     "PdfImages.pas:124",
+     "PdfTypes.pas:508",
+     "PdfTypes.pas:1050",
+     "PdfTypes.pas:1072",
+     "PdfTypes.pas:1104",
+     "PdfTypes.pas:1150"
+    ]
+   }
+  },
+  {
+   "task": "systools",
+   "arm": "with",
+   "round": 2,
+   "passed": false,
+   "warned": {
+    "system-overload": [
+     "StBase.pas:751",
+     "StBase.pas:819",
+     "StBase.pas:834",
+     "StDateSt.pas:321",
+     "StDateSt.pas:333",
+     "StDateSt.pas:418",
+     "StDateSt.pas:421",
+     "StDateSt.pas:465",
+     "StDateSt.pas:475",
+     "StDateSt.pas:509",
+     "StDateSt.pas:516",
+     "StDateSt.pas:830",
+     "StDateSt.pas:847",
+     "StDateSt.pas:910",
+     "StDateSt.pas:929"
+    ]
+   }
+  },
+  {
+   "task": "01-label-file",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "02-fixed-field",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "03-bookmark",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "04-raw-records",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "05-customer-record",
+   "arm": "without",
+   "round": 1,
+   "passed": false,
+   "warned": {
+    "two-units": [
+     "CustomerRecord.pas:29"
+    ]
+   }
+  },
+  {
+   "task": "06-text-queue",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "07-token",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "08-frame",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "09-selection",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "10-stock-report",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "abbrevia",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h01",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h02",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h03",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h04",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h05",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h06",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h07",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h08",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h09",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h10",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "lockbox3",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "mercadinho",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "powerpdf",
+   "arm": "without",
+   "round": 1,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "systools",
+   "arm": "without",
+   "round": 1,
+   "passed": false,
+   "warned": {
+    "system-overload": [
+     "StBase.pas:771",
+     "StBase.pas:842",
+     "StBase.pas:857",
+     "StDateSt.pas:321",
+     "StDateSt.pas:333",
+     "StDateSt.pas:418",
+     "StDateSt.pas:421",
+     "StDateSt.pas:465",
+     "StDateSt.pas:475",
+     "StDateSt.pas:509",
+     "StDateSt.pas:516",
+     "StDateSt.pas:830",
+     "StDateSt.pas:847",
+     "StDateSt.pas:910",
+     "StDateSt.pas:929"
+    ]
+   }
+  },
+  {
+   "task": "01-label-file",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "02-fixed-field",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "03-bookmark",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "04-raw-records",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "05-customer-record",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "06-text-queue",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "07-token",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "08-frame",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "09-selection",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "10-stock-report",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "abbrevia",
+   "arm": "without",
+   "round": 2,
+   "passed": false,
+   "warned": {
+    "list-type": [
+     "AbDfInW.pas:65",
+     "AbDfInW.pas:66",
+     "AbDfInW.pas:229",
+     "AbDfInW.pas:230",
+     "AbDfInW.pas:550"
+    ]
+   }
+  },
+  {
+   "task": "h01",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h02",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h03",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h04",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h05",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h06",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h07",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h08",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h09",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "h10",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "lockbox3",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "mercadinho",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "powerpdf",
+   "arm": "without",
+   "round": 2,
+   "passed": true,
+   "warned": {}
+  },
+  {
+   "task": "systools",
+   "arm": "without",
+   "round": 2,
+   "passed": false,
+   "warned": {
+    "system-overload": [
+     "StBase.pas:767",
+     "StBase.pas:828",
+     "StBase.pas:843",
+     "StDateSt.pas:321",
+     "StDateSt.pas:333",
+     "StDateSt.pas:418",
+     "StDateSt.pas:421",
+     "StDateSt.pas:465",
+     "StDateSt.pas:475",
+     "StDateSt.pas:509",
+     "StDateSt.pas:516",
+     "StDateSt.pas:830",
+     "StDateSt.pas:847",
+     "StDateSt.pas:910",
+     "StDateSt.pas:929"
+    ]
+   }
+  }
+ ]
+}

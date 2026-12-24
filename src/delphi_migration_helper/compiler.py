@@ -171,7 +171,8 @@ def test(project, fpc, units=(), tests=(), changes=None):
         note += (" risks_left lists code that still matches a known trap, in the tested units and in "
                  "units related to them. Read each place, then fix it or tell the user why it is safe.")
     if hidden:
-        note += (" Free Pascal cannot show the list-type trap, because it kept the old type, so this "
-                 f"run does not show what Delphi 12 does: {', '.join(hidden[:10])}")
+        note += (" Some of these traps never show in Free Pascal: Delphi changed the type, or refuses the "
+                 "call as ambiguous (E2251). This run does not show what Delphi 12 does with: "
+                 f"{', '.join(hidden[:10])}")
     return {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings,
             "note": note}

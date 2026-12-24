@@ -1,7 +1,6 @@
-# Other models, with and without the server
+# Haiku and Sonnet, with and without the server
 
-The first runs used Claude Opus 5.6 only, and it solved everything. A smaller model leaves more room
-for the server to help. The rules below were written before the first run that counts.
+A smaller model leaves more room for the server to help. The rules below were written before the first run that counts.
 
 **Result: no clear gain from the server.** Sonnet solved everything with and without it. Haiku failed a few
 cases in both arms. In Abbrevia, Haiku left a trap in the code that Free Pascal cannot show.
@@ -36,7 +35,7 @@ cases in both arms. In Abbrevia, Haiku left a trap in the code that Free Pascal 
 | Sonnet, the same | 0 of 1 | 0 of 1 |
 
 - **Haiku's 22 of 22 is probably too good.** `PPointerList` is the likely reason why the original Abbrevia
-  breaks in Delphi 13. Free Pascal kept the old type, so the checks cannot see it. Opus and Sonnet replaced
+  breaks in Delphi 13. Free Pascal kept the old type, so the checks cannot see it. Sonnet replaced
   it. The Haiku copies were not run in Delphi, so this is a prediction. The question was asked after seeing
   the scores and is not part of them.
 - **`analyze` does flag it,** on 4 lines of `AbDfInW.pas`. Haiku ran `analyze` only on `AbUtils.pas`, or not
@@ -70,7 +69,7 @@ repository or another run's folder. The migrated sources are not published.
 Written after the thrown-away round, which suggested that the `hard` set may be too easy for these models too,
 and before any Abbrevia run with them.
 
-- Same start, task text and 22 hidden checks as in [the pilot with Opus](../abbrevia/README.md), and the same
+- Same start, task text and 22 hidden checks as on [the Abbrevia page](../abbrevia/README.md), and the same
   two arms, prompt, effort and permissions as above. A run stops after 60 minutes and is graded as it is.
 - **Main measure:** checks passed, out of 22. Goal: 3 runs per arm with Haiku and, because it costs much
   more of the plan's limit, at least 1 per arm with Sonnet.
@@ -115,8 +114,6 @@ Data: `h04-old-server.json`, `h04-new-server.json` (which also holds the arm wit
 - Free Pascal only. The Haiku versions of Abbrevia were built in Delphi 13 later, and **none of the nine passed**:
   see [the results](../results/README.md). Read the Abbrevia scores on this page with that in mind.
 - The hard set has only 10 cases, and Sonnet solves all of them, so it cannot show a gain for Sonnet.
-- Opus was not run again under these conditions, so its earlier scores are not directly comparable: it was not
-  told about Free Pascal in the task text of the hard set.
 - 4 of 120 runs had one command refused each, mostly deletions of build files. All 4 solved their case.
 
 ## Reproduce

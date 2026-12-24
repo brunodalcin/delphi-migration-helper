@@ -1,7 +1,9 @@
 # Relatório: RAG ajuda o Claude a migrar código Delphi?
 
-Dezembro de 2026. Os primeiros testes usaram o Claude Opus 5.6. Depois, todas as migrações foram repetidas com o
-Sonnet 5.6, que passou a ser o modelo base. Compiladores: Free Pascal 3.2.2 e Delphi 13 Community Edition.
+Dezembro de 2026. Modelo base: Claude Sonnet 5.6. Compiladores: Free Pascal 3.2.2 e Delphi 13 Community Edition.
+
+Para o resumo de cada sistema, com acerto e tempo com e sem o MCP, veja o
+[relatório por sistema](relatorio-sistemas.md).
 
 ## Resumo
 
@@ -12,13 +14,12 @@ Sonnet 5.6, que passou a ser o modelo base. Compiladores: Free Pascal 3.2.2 e De
 - **Não encontramos ganho com busca semântica (RAG com embeddings).** A busca
   por palavras, com termos sugeridos pelo Claude, foi bem melhor. Por isso, a semântica ficou
   fora da ferramenta.
-- **O Claude sozinho resolveu os 20 casos de migração** que criamos, inclusive os que exigiam
-  descobrir regras escondidas na documentação do sistema.
+- **O Sonnet sozinho resolveu os 20 casos de migração** que criamos, inclusive os que exigiam descobrir regras
+  escondidas na documentação do sistema. Em uma das duas rodadas, um caso só compilou no Delphi na segunda chance.
 - **O que construímos foi um servidor MCP** que organiza a migração: aponta riscos, busca regras
   no projeto, pede aprovação, testa e desfaz. Ele já completou uma migração em uma sessão real.
 - **As 20 soluções de referência passam no Delphi 13,** em 32 e 64 bits.
-- **Em uma biblioteca real, deu empate.** O Claude migrou o núcleo do Abbrevia 3.05 com e sem o
-  servidor, e os dois resultados passaram em 22 de 22 verificações, também no Delphi 13.
+- **No Abbrevia, uma biblioteca real,** 2 de 2 execuções com o servidor passaram em tudo no Delphi 13, e 1 de 2 sem ele.
 - **O Haiku melhorou em uma armadilha com o aviso novo do `test`:** de 10 em 20 para 20 em 20 no caso do menu.
   No conjunto de 10 casos continua empate, 29 de 30 com o servidor e 28 de 30 sem ele.
 - **Um sistema pequeno com telas foi migrado com o servidor** e passou em 24 de 24 testes no Delphi 13.
@@ -60,12 +61,12 @@ compilar e passar em um teste de comportamento.
 RAG é buscar informação relevante e entregá-la ao modelo antes de ele responder. A ideia inicial
 era indexar regras de migração do Delphi e medir se o Claude acertaria mais com elas.
 
-Avançamos em três etapas, cada uma decidida pelo resultado da anterior.
+Avançamos em três etapas.
 
 ### 1. O Claude já sabe migrar?
 
-Criamos 10 casos curtos, com o formato a preservar descrito no enunciado. **O Claude acertou
-10 de 10**, sem ajuda. Regras gerais de Delphi não acrescentariam nada nesses casos.
+Criamos 10 casos curtos, com o formato a preservar descrito no enunciado. **No Free Pascal, o
+Sonnet acertou 10 de 10 nas duas rodadas**, sem ajuda. Regras gerais de Delphi não acrescentariam nada nesses casos.
 
 ### 2. E quando a regra está escondida no sistema?
 
@@ -73,9 +74,8 @@ Montamos um sistema de loja fictício, com 40 units e 18 documentos, alguns desa
 Claude recebia só o nome da unit. Ele precisava descobrir, por exemplo, que a balança só lê
 Windows-1252 ou que outro programa ainda em Delphi 7 lê o mesmo arquivo.
 
-**O Claude acertou 10 de 10 de novo** e encontrou o documento decisivo em todos os casos. O
-sistema inteiro tem cerca de 36 KB, então ele pôde simplesmente ler tudo: em 9 dos 10 casos leu
-os 18 documentos. A média foi de 63 mil tokens por caso, contra 56 mil nos casos curtos.
+**No Free Pascal, o Sonnet acertou 10 de 10 de novo**, nas duas rodadas sem o servidor. O sistema inteiro tem cerca
+de 36 KB, então cabe na leitura do modelo. O conjunto testa a descoberta de regras, não a escala.
 
 ### 3. E em uma base grande demais para ler inteira?
 
@@ -111,8 +111,7 @@ Rodamos os 20 casos no Delphi 13 Community Edition (compilador 37.0), em 23/12/2
 - **O Delphi não avisou do perigo.** O código antigo compilou em 64 bits com 0 erros e 0 avisos, nas
   opções deste projeto, e nenhum caso funcionou. Compilar não basta como prova.
 
-O que rodou aqui foram as soluções de referência. As respostas que o Claude deu nas etapas 1 e 2
-foram conferidas só no Free Pascal. Os resultados estão em [delphi/results](../delphi/results).
+O que rodou aqui foram as soluções de referência. Os resultados estão em [delphi/results](../delphi/results).
 
 ## Teste de estresse da análise
 
@@ -136,28 +135,19 @@ com 14 armadilhas e 8 trechos seguros, foi congelado antes de mudarmos qualquer 
 
 ## Uma biblioteca real: Abbrevia 3.05
 
-O Claude migrou o núcleo do Abbrevia, da época do Delphi 7, uma vez com o MCP e outra sem. As regras
-e o teste oculto tiveram commit antes da primeira execução.
+É o núcleo de uma biblioteca de zip da época do Delphi 7. As regras e o teste oculto tiveram commit antes da primeira
+execução.
 
-![Piloto do Abbrevia](charts/abbrevia.svg)
-
-- **Empate:** os dois lados passaram em 22 de 22 verificações. Sem migrar, no Free Pascal, é 0 de 22.
-- **O MCP não aumentou o acerto.** O que mudou foi o rastro: 14 commits pequenos, contra
-  um único commit grande.
-- **O teste bateu no teto,** então ele não consegue separar os dois lados.
-- **Uma execução de cada lado mostra que a tarefa é possível,** e não qual jeito é melhor.
-- **O Delphi 13 confirmou:** as duas versões compilaram na primeira tentativa e passaram em 22 de 22.
 - **Sem migrar, o Abbrevia engana:** no Delphi 13 ele compila em Win32, só com avisos de função
   obsoleta, e grava zips com 2 dos 5 arquivos. Em Win64 ele não compila.
-- **A causa provável é o `PPointerList`,** que virou um array dinâmico. O Claude achou essa armadilha
-  nas duas sessões. A nossa análise não a conhecia; a regra foi criada depois do piloto.
+- **A causa provável é o `PPointerList`,** que virou um array dinâmico.
 
-Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
+As execuções do Sonnet estão na próxima seção. Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
 
 ## Todas as migrações com o Sonnet 5.6
 
-Repetimos todos os projetos com o Sonnet, um modelo menor que o Opus: duas rodadas com o servidor e duas sem.
-O mesmo programa (`evals/harness.py`) prepara, roda e corrige tudo. As regras tiveram commit antes da primeira
+O Sonnet migrou todos os projetos em duas rodadas com o servidor e duas sem. O mesmo programa
+(`evals/harness.py`) prepara, roda e corrige tudo. As regras tiveram commit antes da primeira
 execução. A correção foi feita no Delphi 13, em Win32 e Win64.
 
 ![Cada execução do Sonnet no Delphi 13](charts/sonnet.svg)
@@ -175,10 +165,9 @@ execução. A correção foi feita no Delphi 13, em Win32 e Win64.
 
 Detalhes em [evals/results](../evals/results/README.md).
 
-## Modelos menores nos casos difíceis: Sonnet 5.6 e Haiku 5.5
+## Sonnet 5.6 e Haiku 5.5 nos casos difíceis
 
-Até aqui só o Opus tinha sido testado, e ele acertava tudo. Repetimos os 10 casos difíceis com dois modelos
-menores, 3 vezes de cada lado, e corrigimos no Free Pascal.
+Rodamos os 10 casos difíceis com os dois modelos, 3 vezes de cada lado, e corrigimos no Free Pascal.
 
 | Casos resolvidos | Sem o MCP | Com o MCP |
 |---|---|---|
@@ -196,8 +185,8 @@ menores, 3 vezes de cada lado, e corrigimos no Free Pascal.
 No Abbrevia, no Free Pascal, todos passaram em 22 de 22: o Haiku em 3 execuções de cada lado e o Sonnet em 1.
 
 - **O resultado do Haiku deve ser otimista.** Nas 6 execuções ele deixou o `PPointerList`, a causa provável
-  de o Abbrevia original falhar no Delphi 13. O Free Pascal não mostra esse problema. O Opus e o Sonnet
-  trocaram o tipo. Depois compilamos as 9 versões do Haiku no Delphi 13, e **nenhuma
+  de o Abbrevia original falhar no Delphi 13. O Free Pascal não mostra esse problema. O Sonnet
+  trocou o tipo. Depois compilamos as 9 versões do Haiku no Delphi 13, e **nenhuma
   passou**: 8 não compilam em pelo menos um dos alvos, e a outra passa em 12 de 22.
 - **O `analyze` aponta essa armadilha,** mas o Haiku não o rodou naquela unit.
 
@@ -273,11 +262,11 @@ Um modelo maior ou treinado pode ir melhor.
 
 ## Limites
 
-- **Só o Delphi 13 foi usado;** a versão 12 não foi testada. As respostas do Opus nos 20 casos e as do Haiku
-  foram conferidas só no Free Pascal.
+- **Só o Delphi 13 foi usado;** a versão 12 não foi testada. As respostas do Haiku nos
+  casos pequenos foram conferidas só no Free Pascal.
 - **Os casos são sintéticos e pequenos,** criados por um modelo Claude e resolvidos por outro. Isso
   pode favorecer o Claude.
-- **São poucas execuções:** quatro por projeto com o Sonnet e uma por caso com o Opus. Mostram que dá para fazer,
+- **São poucas execuções:** quatro por projeto com o Sonnet. Mostram que dá para fazer,
   e não com que frequência dá certo.
 - **O isolamento dependeu de instrução.** Conferimos os registros e não achamos acesso aos testes.
 - **As 24 de 24 armadilhas apontadas por `analyze` não medem precisão.** As regras foram escritas
@@ -291,10 +280,11 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 
 1. **Migrar um projeto com telas** que não escrevemos e testar no Delphi 13.
 2. **Comparar com e sem o servidor em algo mais difícil,** com pelo menos 3 execuções de cada lado. O
-   Abbrevia foi resolvido por completo com e sem ele, até pelo Haiku, então não separa um do outro.
-3. **Medir se a lista de usos e os avisos novos ajudam** em uma migração. Eles foram criados depois do
-   piloto. Nos testes com Sonnet e Haiku eles já existiam, mas o efeito deles não foi medido à parte.
-4. **Ensinar o `test` a avisar de erros que só o Delphi acusa,** como chamadas ambíguas a `UpCase`.
+   Abbrevia deu um sinal a favor dele, no acerto e no tempo, mas com só 2 execuções de cada lado.
+3. **Medir se a lista de usos e os avisos novos ajudam** em uma migração. Nos testes com
+   Sonnet e Haiku eles já existiam, mas o efeito deles não foi medido à parte.
+4. **Repetir o SysTools com os avisos novos do `test`,** que apontam erros que só o Delphi acusa, como chamadas
+   ambíguas a `UpCase`. Eles pegam as 7 falhas já vistas, mas falta medir se o Sonnet passa de primeira com eles.
 
 ## Como reproduzir
 

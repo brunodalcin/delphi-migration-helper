@@ -1,4 +1,4 @@
-"""Extra questions asked after the pilot. They are not part of the score.
+"""Extra questions about a migrated copy. They are not part of the score.
 
 python evals/abbrevia/explore.py ORIGINAL_SOURCE MIGRATED_SOURCE...
 

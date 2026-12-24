@@ -129,17 +129,58 @@ def stress():
                 f"{after['false_alarms']} false alarms on {after['safe']} safe snippets.")
 
 
-def abbrevia():
-    data = json.loads((ROOT / "evals/abbrevia/results/delphi13.json").read_text("utf-8"))["copies"]
-    passed = lambda key, target: sum(s == "pass" for s in data[key][target]["checks"].values())
-    rows = (("Not migrated", "original", False), ("Claude alone", "without", False),
-            ("Claude with the server", "with", True))
-    return bars("A real library: both migrations work in Delphi 13",
-                "Hidden checks passed on Abbrevia 3.05, out of 11. One run per arm",
-                [(target, [(label, passed(key, target), strong) for label, key, strong in rows])
-                 for target in ("Win32", "Win64")], 11,
-                "Not migrated: builds for Win32 and loses files from archives; does not build "
-                "for Win64.")
+WORDS = {
+    "en": {"title": "Average time of each migration, with and without the server",
+           "sub": "Claude Sonnet 5.6. Mean minutes per run, before the first Delphi build",
+           "cols": ("Average time", "Runs", "Each run, min", "Passed*"), "with": "With server", "without": "Without",
+           "range": "{} to {}", "pair": "{} and {}", "of": "{} of {}",
+           "total": "All 50 runs added: {} min with the server, {} min without it.",
+           "note": "* Passed every check in Delphi 13 at the first build. Several runs shared the machine."},
+    "pt": {"title": "Tempo médio de cada migração, com e sem o MCP",
+           "sub": "Claude Sonnet 5.6. Média de minutos por execução, antes da primeira compilação no Delphi",
+           "cols": ("Tempo médio", "Execuções", "Cada uma, min", "Passaram*"), "with": "Com MCP", "without": "Sem MCP",
+           "cases": "20 casos pequenos", "lockbox3": "LockBox3 (já funcionava)", "mercadinho": "Mercadinho (telas)",
+           "range": "{} a {}", "pair": "{} e {}", "of": "{} de {}",
+           "total": "Soma das 50 execuções de cada lado: {} min com o MCP, {} min sem ele.",
+           "note": "* Passaram em tudo no Delphi 13 na primeira compilação. Várias rodaram ao mesmo tempo na mesma máquina."}}
+
+
+def time(lang="en"):
+    """Mean minutes of Sonnet for each project, with the number of runs, each run and how many passed."""
+    word = WORDS[lang]
+    rows = lambda name: json.loads((ROOT / f"evals/results/{name}.json").read_text("utf-8"))["runs"]
+    group = lambda row: "cases" if row["group"] in ("pilot", "hard") else row["task"]
+    minutes, passed = {}, {}
+    for row in rows("freepascal"):
+        minutes.setdefault((group(row), row["arm"]), []).append(row["minutes"])
+    for row in rows("delphi13"):
+        good = all(isinstance(c, dict) and all(s == "pass" for s in c.values()) for c in row["checks"].values())
+        passed[group(row), row["arm"]] = passed.get((group(row), row["arm"]), 0) + good
+    exact = lambda m: f"{m:.1f}".replace(".", "," if lang == "pt" else ".")
+    mean = lambda runs: int(sum(runs) / len(runs) * 10 + 0.5 + 1e-9) / 10
+    x0, long, cols = 290, 190, (290, 620, 735, 832)
+    longest = max(mean(runs) for runs in minutes.values())
+    body, y = [], 128
+    for x, name, anchor in zip(cols, word["cols"], ("start", "end", "end", "end")):
+        body.append(text(x, y - 22, name, 13, SOFT, anchor=anchor))
+    for label, key in PROJECTS:
+        body += [f'<line x1="28" y1="{y - 10}" x2="{WIDTH - 28}" y2="{y - 10}" stroke="{TRACK}"/>',
+                 text(28, y + 28, word.get(key, label), 15, weight=600)]
+        for arm, color, top in (("with", BLUE, y), ("without", GRAY, y + 26)):
+            runs = minutes[key, arm]
+            wide, line, good = mean(runs) / longest * long, top + 15, passed[key, arm]
+            each = (word["range"].format(exact(min(runs)), exact(max(runs))) if len(runs) > 2
+                    else word["pair"].format(*map(exact, runs)))
+            body += [text(x0 - 10, line, word[arm], 12, SOFT, anchor="end"),
+                     f'<rect x="{x0}" y="{top}" width="{wide:g}" height="20" rx="3" fill="{color}"/>',
+                     text(x0 + wide + 8, line, f"{exact(mean(runs))} min", 14, weight=600),
+                     text(cols[1], line, len(runs), 14, anchor="end"), text(cols[2], line, each, 14, anchor="end"),
+                     text(cols[3], line, word["of"].format(good, len(runs)), 14,
+                          INK if good == len(runs) else "#b3261e", 400 if good == len(runs) else 600, "end")]
+        y += 66
+    total = [f"{sum(sum(v) for (_, a), v in minutes.items() if a == arm):.0f}" for arm in ("with", "without")]
+    body.append(text(28, y + 14, word["total"].format(*total), 14, weight=600))
+    return page(word["title"], word["sub"], body, y + 58, word["note"])
 
 
 PROJECTS = (("20 small cases", "cases"), ("Abbrevia 3.05", "abbrevia"), ("PowerPDF", "powerpdf"),
@@ -229,7 +270,7 @@ def risks():
                 "The warning was designed after seeing this failure. It is not a general score.")
 
 
-CHARTS = {"sonnet": sonnet, "risks": risks, "abbrevia": abbrevia, "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+CHARTS = {"sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():

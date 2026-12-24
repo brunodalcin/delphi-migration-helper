@@ -41,6 +41,13 @@ the server for? It leaves a trail you can review and undo, and it warns about tr
 Not for the big jobs. Claude Haiku 5.5 migrated Abbrevia nine times. All nine passed every check in Free Pascal, and
 none did in Delphi 13. Eight of them do not even build for both Win32 and Win64.
 
+### How long did it take?
+
+![Time with and without the server](docs/charts/time.svg)
+
+The 50 runs with the server took 174 minutes, and the 50 without it 224. Abbrevia and LockBox3 account for the
+difference, with two runs each side, and the cost was the same: about $31.
+
 ## Where the server makes a difference
 
 ![Haiku with and without the warning](docs/charts/risks.svg)
@@ -139,7 +146,8 @@ opens the real screens in Delphi 13, types and clicks. The original passes 3 of 
 
 ## What we do not know
 
-- **Free Pascal is a stand-in.** 6 of the 7 runs that failed in Delphi had passed everything in Free Pascal. Always
+- **Free Pascal is a stand-in.** 6 of the 7 runs that failed in Delphi had passed everything in Free Pascal. `test` now
+  [warns about the causes we found](evals/results/README.md#can-free-pascal-warn-about-these-failures), but always
   finish in Delphi.
 - **Four runs per project.** Enough to show that Sonnet can do it, not how often it will.
 - **Most of this is small.** The largest job was the core of a 28,000-line library. The shop and the 20 cases were
@@ -156,7 +164,8 @@ Before you ship a migrated system, test it with your own data.
 |---|---|
 | [Every project with Sonnet](evals/results/README.md) | Rules, scores and costs of the runs above |
 | [Smaller models](evals/models/README.md) | Haiku and Sonnet with and without the server, and runs we threw away |
-| [Abbrevia](evals/abbrevia/README.md) | The first pilot, with Claude Opus: a tie in Free Pascal and in Delphi 13 |
+| [Report by system, in Portuguese](docs/relatorio-sistemas.md) | What worked and how long it took, with and without the server |
+| [Abbrevia](evals/abbrevia/README.md) | How it is judged, and what is broken in the original |
 | [TurboPack libraries](evals/turbopack/README.md) | What is broken in PowerPDF and SysTools, and our patches |
 | [Full report, in Portuguese](docs/relatorio.md) | The whole story, with semantic search (it did not help) and the analyzer stress test |
 
@@ -174,11 +183,13 @@ python evals/turbopack/sources.py .cache/turbopack
 python evals/harness.py run C:/some/folder
 python evals/harness.py grade C:/some/folder
 python evals/harness.py delphi C:/some/folder C:/delphi/projects
+python evals/delphi_build.py C:/delphi/projects/code
+python evals/delphi_build.py C:/delphi/projects/screens
 python evals/harness.py judge C:/some/folder C:/delphi/projects
 ```
 
-Between the last two, open each `All.groupproj` in Delphi and choose **Project > Build All Projects**. The Community
-Edition only builds inside the IDE. Abbrevia has to be [prepared first](evals/abbrevia/README.md).
+`delphi_build.py` opens Delphi, builds everything, and closes it, with no clicks. It works in the Community Edition,
+which only builds inside the IDE. While it runs, a Delphi window is on the screen. Abbrevia has to be [prepared first](evals/abbrevia/README.md).
 
 | Folder | What is in it |
 |---|---|

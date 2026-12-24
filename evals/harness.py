@@ -5,6 +5,7 @@ python evals/harness.py baseline [--json evals/results/baseline.json]
 python evals/harness.py fix DIR NEW_DIR evals/results/delphi-errors.json
 python evals/harness.py grade DIR [--json evals/results/freepascal.json]
 python evals/harness.py delphi DIR PROJECTS_DIR       write the projects for the Delphi IDE
+python evals/delphi_build.py PROJECTS_DIR/code        build them, and the same for PROJECTS_DIR/screens
 python evals/harness.py judge DIR PROJECTS_DIR [--json evals/results/delphi13.json]
 
 DIR must be outside this repository, so that the model cannot meet the hidden checks. The libraries come

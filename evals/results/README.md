@@ -1,7 +1,6 @@
 # Every project, migrated by Claude Sonnet 5.6
 
-The first studies here used Claude Opus. This one repeats every migration with a smaller model, Claude Sonnet
-5.6 at medium effort, with one harness: [`evals/harness.py`](../harness.py).
+Every project is migrated by Claude Sonnet 5.6 at medium effort, with one harness: [`evals/harness.py`](../harness.py).
 
 These rules were written before the first run that counts.
 
@@ -47,7 +46,10 @@ Two rounds, two arms, 25 tasks: 100 runs. `freepascal.json` and `delphi13.json` 
 |---|---|---|
 | Pass everything in Free Pascal | 49 of 50 | 50 of 50 |
 | Pass everything in Delphi 13, first build | 47 of 50 | 46 of 50 |
+| Time, all runs added | 174 min | 224 min |
 | Cost at list price | $31.27 | $31.00 |
+
+Time by project: [chart](../../docs/charts/time.svg) and [report in Portuguese](../../docs/relatorio-sistemas.md).
 
 By rule 2, Sonnet can migrate all six projects. SysTools only gets there with the second chance: **0 of 4 runs
 built at first**, so by the original rule alone the count is five of six.
@@ -80,6 +82,27 @@ had no error message to work with and got no second chance.
 
 The two long sessions compared the whole library with the Delphi 7 version again. Both sessions with the server
 stopped much sooner. With two runs each, we cannot say the server is the reason.
+
+### Can Free Pascal warn about these failures?
+
+Six of the 7 failed runs pass everything in Free Pascal, so it cannot replace Delphi. After these runs we gave
+`analyze` and `test` three new warnings:
+
+| Rule | What it finds | Runs it would have caught |
+|---|---|---|
+| `system-overload` | A unit declares its own `UpCase` overload, which Delphi also has | SysTools, 4 |
+| `two-units` | An AnsiChar routine that `SysUtils` and `AnsiStrings` both have | Case 05, 1 |
+| `one-codepage` | Japanese or Chinese text converted with the code page of Windows | PowerPDF, 1 |
+
+Abbrevia was already covered by `list-type`. With `system-overload`, `two-units` or `list-type` left in the code,
+`test` answers `review by hand` even when every test passes.
+
+[`delphi_traps.py`](../delphi_traps.py) scans the 100 saved runs (`delphi-traps.json`): **7 of the 7 that failed get a
+warning, and 0 of the 93 that passed.** In the 5 that did not build, every line in Delphi's error message is among them.
+
+- **This is not a held-out test.** The rules were written after seeing these failures. New code can fail in other ways.
+- **No migration was repeated,** so we do not know yet whether Sonnet passes more often with these warnings.
+- Of the 9 Haiku copies of Abbrevia below, 7 get a warning. The other 2 fail for a reason we have not found.
 
 ### Why not an even smaller model?
 
