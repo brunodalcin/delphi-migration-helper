@@ -5,6 +5,7 @@ proves a bug nor proves that unflagged code is safe.
 """
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 DOCS = "https://docwiki.embarcadero.com/RADStudio/"
 UNICODE = DOCS + "Alexandria/en/Unicode_in_RAD_Studio"
@@ -68,6 +69,7 @@ class Finding:
                 "code": self.code, "why": message, "source": source}
 
 
+@lru_cache(maxsize=4096)     # one report needs the same text many times, and libraries are large
 def blank(text):
     """Replace comments and string contents with spaces, keeping every position."""
     pattern = r"'(?:[^'\n]|'')*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*"
@@ -290,6 +292,7 @@ def analyze(text, aliases=INT32):
     return [found[key] for key in sorted(found)]
 
 
+@lru_cache(maxsize=4096)
 def used_units(text):
     units = []
     for clause in re.findall(r"\buses\b(.*?);", blank(text), re.I | re.S):
@@ -297,7 +300,7 @@ def used_units(text):
             words = item.split()
             if words:
                 units.append(words[0])
-    return units
+    return tuple(units)
 
 
 # Kinds of trap that Free Pascal cannot show, so a pass there proves nothing about them.

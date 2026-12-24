@@ -1,0 +1,84 @@
+# A registration system written by somebody else
+
+[crud_delphi_sqlite](https://github.com/ander1code/crud_delphi_sqlite) is a small Delphi 7 program: login, main
+window, registration of people, search and a report, with an SQLite database. We did not write it, and we chose it
+after reading its code. **Nobody has migrated it for this study yet.** This page fixes the rules first.
+
+Its repository has no licence, so none of its code or screens is here. `prepare.py` gets it from GitHub.
+
+## What happens to it in Delphi 13
+
+The original does not build. Each row was found by undoing one fix in our reference solution.
+
+| Problem | What a user sees | Compiler |
+|---|---|---|
+| `SizeOf` inside a `with` now means a method of the record | Nothing, it does not build | Error |
+| An error text is converted to `PAnsiChar` | Nothing, it does not build | Error |
+| A regular expression goes to a C library with two bytes per letter | The program closes at the start, with error 217 | No error |
+| The current ZeosLib does not know the driver name `sqlite-3` | "Invalid username and password." | No error |
+| The MD5 of the password reads half of the bytes | "Invalid username and password." | No error |
+| The text to check goes to the same C library | Every CPF and e-mail is invalid | No error |
+| ZeosLib 8 stores `Currency` in SQLite as a whole number, 10,000 times larger | A salary of 1500 comes back as 15000000, after "Successfully inserted." | No error |
+
+The driver name and the salary come from the new version of ZeosLib and not from Delphi itself. In the source of
+ZeosLib 6.6, 7.1 and 7.2, SQLite gets the plain number.
+
+## How it is judged
+
+`judge.py` runs the real program in four sessions and uses its windows: 20 checks on login, refused data, a new
+person, search, change and delete. It also reads the database with Python.
+
+| Copy | Checks |
+|---|---|
+| Original | Does not build |
+| Reference solution | 20 of 20, in every repetition |
+| Reference without the fix for the start-up expression | 0 of 20 |
+| without the driver name, or without the password | 2 of 20 |
+| without the checked text | 8 of 20 |
+| without the salary | 14 of 20 |
+
+After a failure the session stops, so the number of failed checks does not measure how bad a problem is.
+The data is in `results/checks.json`.
+
+## Rules, written before the first migration
+
+Claude Sonnet 5.6 at medium effort, 2 runs with the server and 2 without, 90 minutes at most, started by
+[`harness.py`](../harness.py) with the same prompt, tools and permissions as the other projects. The task text is
+`PEOPLE` in that file. It does not say what is broken. The server is the current version, which has three warnings
+that the runs of the other projects did not have. While preparing this, `analyze` took too long with the
+libraries in the folder, so it now remembers repeated work. Its answers are the same.
+
+1. **Main measure:** a run succeeds when it passes all 20 checks in Delphi 13. Checks passed are also shown.
+2. A run that turns Unicode strings off fails.
+3. A run that Delphi refuses gets one second chance with the messages of Delphi, shown apart, as in
+   [the other projects](../results/README.md).
+4. The migrating session gets the system and the source of the libraries. It never sees this folder.
+5. If a check turns out to be wrong, it is corrected for all runs and written down here.
+6. Both arms are published whatever the result is. With two runs each, a difference between them is not evidence.
+
+## Known limits
+
+- **Win32 only.** The system comes with 32-bit DLLs.
+- **There is no Delphi 7 here.** What is right comes from the source, not from running the old program.
+- **The checks and the reference were written together,** by the same author. The reference proves that the checks can
+  be passed and that they notice each problem above. It does not prove that there are no other problems.
+- **The report is not tested.** QuickReport is not free, so `stand-ins` has empty classes in its place.
+- Old records with accents are not tested, because we do not know how the Delphi 7 program stored them.
+- The birthday is only tested with the value that the form suggests.
+- RxLib says it supports Delphi up to 10.3. `prepare.py` makes it accept Delphi 13, which was enough here.
+- **Free Pascal cannot build this program,** because of its screens. A migrating session can only try the units
+  without screens.
+- The login window has the labels of name and password swapped. That is in the original, so it is left alone.
+
+## Repeat
+
+```
+python evals/registration/prepare.py get C:/some/sources
+python evals/registration/reference.py C:/some/sources C:/some/copies
+python evals/registration/prepare.py create C:/some/sources C:/some/projects Reference=C:/some/copies/Reference
+python evals/delphi_build.py C:/some/projects
+python evals/registration/judge.py C:/some/sources C:/some/projects Reference=C:/some/copies/Reference
+```
+
+Building opens Delphi, and judging opens the program. Leave both alone while they run. Do not build and judge at the
+same time.

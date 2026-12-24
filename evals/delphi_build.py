@@ -36,7 +36,10 @@ def find_ide():
 
 
 def press_ok(pid):
-    """Press OK in the Build window of one process."""
+    """Press OK in the Build window of one process, and turn down the questions that may follow a failed build.
+
+    They are whether to save the generated project, and what to do with a form whose components are not installed.
+    """
     user = ctypes.WinDLL("user32")
     visit = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
     user.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
@@ -46,8 +49,9 @@ def press_ok(pid):
         function(handle, buffer, 256)
         return buffer.value
 
-    def child(handle, _):
-        if (read(user.GetClassNameW, handle), read(user.GetWindowTextW, handle)) == ("TButton", "OK") \
+    def child(handle, caption):
+        wanted = ("TButton", ("OK", "&No", "Cancel")[caption])
+        if (read(user.GetClassNameW, handle), read(user.GetWindowTextW, handle)) == wanted \
                 and user.IsWindowEnabled(handle):
             user.PostMessageW(handle, BM_CLICK, 0, 0)
         return True
@@ -55,8 +59,14 @@ def press_ok(pid):
     def window(handle, _):
         owner = wintypes.DWORD()
         user.GetWindowThreadProcessId(handle, ctypes.byref(owner))
-        if owner.value == pid and read(user.GetClassNameW, handle) == "TProgressForm":
+        kind = read(user.GetClassNameW, handle) if owner.value == pid else ""
+        title = read(user.GetWindowTextW, handle)
+        if kind == "TProgressForm" or (kind, title) == ("TMessageForm", "Error"):
             user.EnumChildWindows(handle, visit(child), 0)
+        elif (kind, title) == ("TMessageForm", "Confirm"):
+            user.EnumChildWindows(handle, visit(child), 1)
+        elif kind == "TReadErrorDlg":
+            user.EnumChildWindows(handle, visit(child), 2)
         return True
     user.EnumWindows(visit(window), 0)
 

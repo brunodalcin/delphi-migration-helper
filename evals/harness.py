@@ -9,7 +9,8 @@ python evals/delphi_build.py PROJECTS_DIR/code        build them, and the same f
 python evals/harness.py judge DIR PROJECTS_DIR [--json evals/results/delphi13.json]
 
 DIR must be outside this repository, so that the model cannot meet the hidden checks. The libraries come
-from .cache/turbopack (evals/turbopack/sources.py), and Abbrevia from --abbrevia, a workspace made by
+from .cache/turbopack (evals/turbopack/sources.py), the registration system from .cache/registration
+(evals/registration/prepare.py get; run it with --tasks registration), and Abbrevia from --abbrevia, a workspace made by
 evals/abbrevia/prepare.py. Runs that finished are kept. When the plan's usage limit is reached, the harness
 waits and goes on by itself.
 """
@@ -52,6 +53,8 @@ def load(name, file):
 
 abbrevia = load("abbrevia_check", HERE / "abbrevia/check.py")
 shop = load("shop_judge", REPO / "demo/checks/judge.py")
+people = load("registration_prepare", HERE / "registration/prepare.py")
+people_judge = load("registration_judge", HERE / "registration/judge.py")
 
 SOURCES = REPO / ".cache/turbopack"
 TARGETS = ("win32", "win64")
@@ -83,6 +86,22 @@ Migrate it to Delphi 13, for both Win32 and Win64.
 - There is no Delphi here. Free Pascal can only build the units without screens. The screens will be built
   and tested later by someone else.
 - Do not use the internet.
+"""
+PEOPLE = """# Task
+
+The folder `system` holds a registration system written in Delphi 7: login, main window, registration of people,
+search and a report, with an SQLite database. Migrate it to Delphi 13, for Win32 only, because its DLLs are 32-bit.
+
+- Every screen must keep doing what it did, with the DLLs and the data that come with it.
+- It will be built with the libraries in `libraries`: ZeosLib 8 and RxLib. Read them, but do not change them.
+- QuickReport is not here. The report will be built with a replacement that has the same class names, and it will
+  not be tested.
+- In Delphi 13, string is UnicodeString and Char is WideChar. Do not switch Unicode strings off with
+  compiler directives.
+- Keep the names of units, screens, components and public routines, and the texts on the screen.
+- There is no Delphi here. Free Pascal can only build units without screens. The program will be built and tested
+  later by someone else.
+- Do not look for other versions of this system and do not use the internet.
 """
 
 
@@ -254,6 +273,26 @@ class Shop:
                 for line in out.getvalue().splitlines() if re.match(r"win\d\d: ", line)}
 
 
+class Registration:
+    """A system with screens and a database that we did not write. It has a judge of its own."""
+    name, key, group = "registration", "Reg", "registration"
+    sources = REPO / ".cache/registration"
+
+    def prepare(self, folder, _):
+        folder.mkdir(parents=True)
+        hide = shutil.ignore_patterns(".git")
+        shutil.copytree(self.sources / "system", folder / "system", ignore=hide)
+        shutil.copytree(self.sources / "zeos/src", folder / "libraries/zeos", ignore=hide)
+        shutil.copytree(self.sources / "rxlib/units", folder / "libraries/rxlib", ignore=hide)
+        return PEOPLE
+
+    def code(self, folder):
+        return folder / "system"
+
+    def grade(self, folder):
+        return {}       # Free Pascal cannot build the screens
+
+
 SECOND = """
 
 # Where it stands
@@ -281,7 +320,7 @@ TASKS += [
             "`source/ciphers`, `source/cryptography` and `source/utilities`",
             HERE / "turbopack/LockTool.dpr", now="LockBox3-current/run"),
     Abbrevia("abbrevia", "Ab", "", HERE / "abbrevia/AbTool.dpr")]
-BY_NAME = {t.name: t for t in TASKS}
+BY_NAME = {t.name: t for t in [*TASKS, Registration()]}     # not in TASKS: only runs when it is named
 
 
 def prepare(task, folder, args):
@@ -453,11 +492,14 @@ def project_name(task, arm, number):
 
 def make_projects(args):
     """All projects but the screens go in one group. The screens have their own."""
-    target, names, copies = args.projects.resolve(), [], []
+    target, names, copies, systems = args.projects.resolve(), [], [], []
     for task, _, arm, number, folder, _ in runs(args.dir.resolve()):
         name = project_name(task, arm, number)
         if task.group == "screens":
             copies.append(f"{name}={folder / 'src'}")
+            continue
+        if task.group == "registration":
+            systems.append(f"{name}={folder / 'system'}")
             continue
         paths = ";".join(str(p) for p in task.paths(folder))
         made = quiet(delphi.create, target / "code", [f"{name}={paths}"], task.tool())
@@ -466,7 +508,10 @@ def make_projects(args):
             file.write_text(file.read_text("utf-8").replace(
                 "<DCC_Namespace>System;", "<DCC_Namespace>System;Vcl;"), "utf-8")
         names += made
-    delphi.write_group(target / "code", names)
+    if names:
+        delphi.write_group(target / "code", names)
+    if systems:
+        people.create(Registration.sources, target / "registration", systems)
     if copies:
         shop.create(target / "screens", copies)
 
@@ -479,7 +524,11 @@ def judge_all(args):
     def one(item):
         task, model, arm, number, folder, _ = item
         name, states = project_name(task, arm, number), {}
-        for bits in ("32", "64"):
+        if task.group == "registration":
+            exe = next(iter((target / "registration").glob(f"out/{name}32/Win32/{name}32.exe")), None)
+            with LOCK:      # it opens four windows by itself
+                states["win32"] = people_judge.judge(exe, folder / "system", task.sources / "system")
+        for bits in ("32", "64") if not states else ():
             if task.group == "screens":
                 found = screens.get(name + bits, "not built")
             else:
