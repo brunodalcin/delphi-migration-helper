@@ -15,8 +15,8 @@ Abbrevia 3.05 is a real library from the Delphi 7 era. In Delphi 13 it builds fo
   checked in Delphi.
 - **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
 
-**Status: early version.** On one real library, Claude did equally well with and without it. It has not
-been shown that Claude migrates better with the server, and there is only one run of each so far. See [Limits](#limits).
+**Status: early version.** With Opus, Sonnet and Haiku, the scores with and without the server are equal or
+nearly so. It has not been shown that Claude migrates better with the server. See [Limits](#limits).
 
 ## How it works
 
@@ -124,6 +124,18 @@ decisive document in every case, usually by reading all 18. The whole sample sys
 
 The server itself completed one migration in a real Claude Code session, on the sample system.
 
+### Smaller models: no clear gain either
+
+| Hard set, 3 rounds of 10 cases | Without the server | With the server |
+|---|---|---|
+| Claude Haiku 5.5 | 27/30 | 28/30 |
+| Claude Sonnet 5.6 | 30/30 | 30/30 |
+
+One case out of 30 is not evidence of a gain. Haiku fails by fixing the unit it was given and leaving another
+one that uses the same data, even when the server names it. In Abbrevia both models pass 22 of 22 checks with
+Free Pascal in both arms, but all six Haiku runs leave a list type that probably breaks in Delphi 13. The
+analyzer knows that trap; Haiku did not run it on that unit. Details: [evals/models](evals/models/README.md).
+
 ### The analyzer misses traps it has not seen
 
 ![Stress test of the analyzer](docs/charts/stress.svg)
@@ -169,6 +181,23 @@ Claude migrated the core of Abbrevia 3.05, a library from the Delphi 7 era, once
 once without it. Both runs passed all 22 hidden checks, which exchange zip, tar and gzip files with
 Python, in Free Pascal and in Delphi 13 (chart at the top). The server run left 14 small commits instead of one large one, but did not score
 higher. Rules, details and limits: [evals/abbrevia](evals/abbrevia/README.md).
+
+### A library that is already "updated" can still be broken
+
+TurboPack keeps old libraries building in new Delphi versions. We checked three of them in Free Pascal
+and in Delphi 13, two against their first versions and LockBox3 against published values. All of them build. Checks passed in Delphi 13, Win32 and Win64 together:
+
+| Library | Current version | With our patch |
+|---|---|---|
+| SysTools (e-mail attachments, text search, helpers) | 10/44 | 44/44 |
+| PowerPDF | 10/28 | 28/28 |
+| LockBox3, the control | 40/40 | not needed |
+
+In SysTools, attachments are written in UTF-16 and searching a file finds nothing. In PowerPDF, the euro sign and curly quotes
+get the wrong width, so text runs past the margin, and Japanese and Chinese text becomes `?`. The same Claude session
+wrote the checks and the patch, and there was no run without the server to compare with.
+Details: [evals/turbopack](evals/turbopack/README.md). The method is written down as a skill for Claude Code:
+[delphi-migration](.claude/skills/delphi-migration/SKILL.md).
 
 ## Limits
 
@@ -237,7 +266,8 @@ Delphi, but on these 20 cases Delphi 13 gave the same pass or fail result in eve
 |---|---|
 | `src/` | The MCP server and the module report |
 | `tests/` | Tests of both |
-| `evals/` | Cases, hidden tests, the Abbrevia comparison, stress tests and chart scripts |
+| `evals/` | Cases, hidden tests, the Abbrevia comparison, the TurboPack libraries, the runs with other models, stress tests and chart scripts |
+| `.claude/skills/` | The migration method, as a skill for Claude Code |
 | `delphi/` | Projects that run the 20 cases in the Delphi IDE, and their results |
 | `docs/` | Study report, decisions, charts and Delphi guide, in Portuguese |
 
@@ -251,8 +281,15 @@ No code was copied.
 [Abbrevia](https://sourceforge.net/projects/tpabbrevia/) (MPL 1.1) is used in one comparison. Its code is
 not in this repository.
 
+[SysTools](https://github.com/TurboPack/SysTools) (MPL 1.1), [PowerPDF](https://github.com/TurboPack/PowerPDF) (LGPL)
+and [LockBox3](https://github.com/TurboPack/LockBox3) (MPL 1.1 or LGPL) are kept by TurboPack. Only our patches for
+SysTools and PowerPDF are here, each under the licence of its library.
+
+The method used for SysTools is adapted from RepoMod-Bench ([arXiv 2602.22518](https://arxiv.org/abs/2602.22518)).
+
 Independent project, not affiliated with or endorsed by Embarcadero.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE), except `evals/turbopack/powerpdf.patch`, which is under the LGPL,
+and `evals/turbopack/systools.patch`, which is under the MPL 1.1.

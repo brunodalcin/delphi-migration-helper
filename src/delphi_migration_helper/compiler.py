@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from . import analyzer
 from .project import Project, ToolError
 
 TARGETS = {"win32": "i386", "win64": "x86_64"}
@@ -159,10 +160,18 @@ def test(project, fpc, units=(), tests=(), changes=None):
         verdict = "passed" if tests else "review by hand"
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     old_strings = sorted(project.name(f) for f in without_unicode(texts))
-    if old_strings and verdict == "passed":
+    left, hidden = analyzer.risks_left(project, [full for full, _ in jobs])
+    if (old_strings or hidden) and verdict == "passed":
         verdict = "review by hand"
     note = WARNING if tests else WARNING + " It compiles, but no behaviour was tested."
     if old_strings:
         note += (" These files turn Unicode strings off for Free Pascal, so this run does not show "
                  f"what Delphi 12 does: {', '.join(old_strings[:10])}")
-    return {"verdict": verdict, "results": results, "warnings": warnings, "note": note}
+    if left["places"]:
+        note += (" risks_left lists code that still matches a known trap, in the tested units and in "
+                 "units related to them. Read each place, then fix it or tell the user why it is safe.")
+    if hidden:
+        note += (" Free Pascal cannot show the list-type trap, because it kept the old type, so this "
+                 f"run does not show what Delphi 12 does: {', '.join(hidden[:10])}")
+    return {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings,
+            "note": note}

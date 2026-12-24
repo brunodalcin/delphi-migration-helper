@@ -21,36 +21,43 @@ from generate import PROJECT     # noqa: E402
 NS = "http://schemas.microsoft.com/developer/msbuild/2003"
 
 
-def create(folder, copies):
+def create(folder, copies, tool=HERE / "AbTool.dpr"):
+    """Return the names of the projects. A copy may give several folders, separated by ;"""
     folder.mkdir(parents=True, exist_ok=True)
-    text = (HERE / "AbTool.dpr").read_text()
+    text = tool.read_text()
     projects = []
     for copy in copies:
         name, source = copy.split("=", 1)
+        source = ";".join(str(Path(s).resolve()) for s in source.split(";"))
         for platform in ("Win32", "Win64"):
             project = f"{name}{platform[3:]}"
             guid = "{" + str(uuid.uuid5(uuid.NAMESPACE_URL, f"abbrevia/{project}")).upper() + "}"
-            projects.append((project, guid))
-            (folder / f"{project}.dpr").write_text(text.replace("program AbTool;",
+            projects.append(project)
+            (folder / f"{project}.dpr").write_text(text.replace(f"program {tool.stem};",
                                                                 f"program {project};"))
             xml = (PROJECT.replace("{@GUID@}", guid).replace("@NAME@", project)
                    .replace("'$(Platform)'==''\">Win32<", f"'$(Platform)'==''\">{platform}<")
                    .replace("<DCC_ConsoleTarget>",
-                            f"<DCC_UnitSearchPath>{Path(source).resolve()};$(DCC_UnitSearchPath)"
+                            f"<DCC_UnitSearchPath>{source};$(DCC_UnitSearchPath)"
                             "</DCC_UnitSearchPath>\n        <DCC_ConsoleTarget>"))
             (folder / f"{project}.dproj").write_text(xml, encoding="utf-8")
+    write_group(folder, projects)
+    return projects
+
+
+def write_group(folder, projects):
     # The IDE opens the group empty unless it is laid out like its own files.
     items = "".join(f"""        <Projects Include="{p}.dproj">
             <Dependencies/>
         </Projects>
-""" for p, _ in projects)
+""" for p in projects)
     targets = "".join(f"""    <Target Name="{p}{suffix}">
         <MSBuild Projects="{p}.dproj"{action}/>
     </Target>
-""" for p, _ in projects for suffix, action in (
+""" for p in projects for suffix, action in (
         ("", ""), (":Clean", ' Targets="Clean"'), (":Make", ' Targets="Make"')))
     calls = "".join(f"""    <Target Name="{name}">
-        <CallTarget Targets="{';'.join(p + suffix for p, _ in projects)}"/>
+        <CallTarget Targets="{';'.join(p + suffix for p in projects)}"/>
     </Target>
 """ for name, suffix in (("Build", ""), ("Clean", ":Clean"), ("Make", ":Make")))
     (folder / "All.groupproj").write_text(f"""<Project xmlns="{NS}">

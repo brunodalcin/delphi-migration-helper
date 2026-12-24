@@ -1,0 +1,655 @@
+diff --git a/source/StBase.pas b/source/StBase.pas
+index cb0a735..f452173 100644
+--- a/source/StBase.pas
++++ b/source/StBase.pas
+@@ -536,25 +536,12 @@ begin
+ end;
+ 
+ function ProductOverflow(A, B : Integer) : Boolean;
+-{$IFNDEF CPUARM}
+-register;
+-asm
+-  mov ecx,False
+-  {A is in eax already, B is in edx already}
+-  imul eax,edx
+-  jno @1
+-  mov ecx,True
+-@1:
+-  mov eax,ecx
+-end;
+-{$ELSE}
+ var
+   lProd: Int64;
+ begin
+   lProd := Int64(A) * Int64(B);
+   Result := (lProd < Low(Integer)) or (lProd > High(Integer));
+ end;
+-{$ENDIF}
+ 
+ {---primitives for converting strings to integers---}
+ procedure ValLongInt(S : string; var LI : Integer; var ErrorCode : integer);
+@@ -575,6 +562,8 @@ begin
+   end;
+   {from now on S must have at least one non-blank char}
+ 
++  SetLength(S, LenS);    {Val does not accept spaces at the end}
++
+   {find the first non-blank char}
+   NBCInx := 1;
+   while (S[NBCInx] = ' ') do
+@@ -590,7 +579,7 @@ begin
+       ErrorCode := LenS;
+       Exit;
+     end;
+-    Move(S[NBCInx], S[NBCInx+1], LenS-NBCInx);
++    Move(S[NBCInx], S[NBCInx+1], (LenS-NBCInx) * SizeOf(Char));
+     S[NBCInx] := '$';
+     Offset := -1;
+   end
+diff --git a/source/StMime.pas b/source/StMime.pas
+index 46756f2..890e82d 100644
+--- a/source/StMime.pas
++++ b/source/StMime.pas
+@@ -55,7 +55,7 @@ uses
+ 
+ const
+   AttachmentFileMode = (fmOpenRead or fmShareDenyWrite);
+-  CRLFStr : array[0..1] of Char = #13#10;
++  CRLFStr : array[0..1] of AnsiChar = #13#10;
+   DefStContentDisposition = 'attachment';
+   DefStContentType = 'application/octet-stream';
+   DefStMimeEncoding = 'base64';
+@@ -277,7 +277,7 @@ type
+ implementation
+ 
+ const
+-  StUUTable : array[0..63] of Char = (#96, #33, #34, #35, #36, #37,
++  StUUTable : array[0..63] of AnsiChar = (#96, #33, #34, #35, #36, #37,
+         #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49,
+         #50, #51, #52, #53, #54, #55, #56, #57, #58, #59, #60, #61,
+         #62, #63, #64, #65, #66, #67, #68, #69, #70, #71, #72, #73,
+@@ -285,7 +285,7 @@ const
+         #86, #87, #88, #89, #90, #91, #92, #93, #94, #95);
+ 
+ const
+-  St64Table : array[0..63] of Char = ( #65,  #66,  #67,  #68,  #69,
++  St64Table : array[0..63] of AnsiChar = ( #65,  #66,  #67,  #68,  #69,
+          #70,  #71,  #72,  #73,  #74,  #75,  #76,  #77,  #78,  #79,
+          #80,  #81,  #82,  #83,  #84,  #85,  #86,  #87,  #88,  #89,
+          #90,  #97,  #98,  #99, #100, #101, #102, #103, #104, #105,
+@@ -618,8 +618,8 @@ end;
+ procedure TStQuotedStream.EncodeToStream(InStream, OutStream : TStream);
+ var
+   O, W : Integer;
+-  WordBuf, OutBuf : array[0..80] of Char;
+-  CurChar : Char;
++  WordBuf, OutBuf : array[0..80] of AnsiChar;
++  CurChar : AnsiChar;
+ 
+   procedure SendLine;
+   begin
+@@ -650,8 +650,8 @@ var
+   begin
+     if W > 73 then AddWordToOutBuf;
+     WordBuf[W] := '=';
+-    WordBuf[W+1] := StHexDigits[B shr 4];
+-    WordBuf[W+2] := StHexDigits[B and $F];
++    WordBuf[W+1] := StHexDigitsA[B shr 4];
++    WordBuf[W+2] := StHexDigitsA[B and $F];
+     Inc(W, 3)
+   end;
+ 
+@@ -762,10 +762,10 @@ procedure TStUUStream.EncodeToStream(InStream, OutStream : TStream);
+ var
+   I, O, Count, Temp : Byte;
+   InBuf  : array[1..45] of Byte;
+-  OutBuf : array[0..63] of Char;
+-  S : string;
++  OutBuf : array[0..63] of AnsiChar;
++  S : AnsiString;
+ begin
+-  S := string(Format('begin 600 %s'#13#10, [FCurrentFile]));
++  S := AnsiString(Format('begin 600 %s'#13#10, [FCurrentFile]));
+   OutStream.Write(S[1], Length(S));
+ 
+   { Encode and stream the attachment }
+@@ -774,24 +774,24 @@ begin
+     if Count <= 0 then Break;
+     I := 1;
+     O := 0;
+-    OutBuf[O] := Char(StUUTable[Count and $3F]);
++    OutBuf[O] := AnsiChar(StUUTable[Count and $3F]);
+     Inc(O);
+     while I+2 <= Count do begin
+       { Encode 1st byte }
+       Temp := (InBuf[I] shr 2);
+-      OutBuf[O] := Char(StUUTable[Temp and $3F]);
++      OutBuf[O] := AnsiChar(StUUTable[Temp and $3F]);
+ 
+       { Encode 1st/2nd byte }
+       Temp := (InBuf[I] shl 4) or (InBuf[I+1] shr 4);
+-      OutBuf[O+1] := Char(StUUTable[Temp and $3F]);
++      OutBuf[O+1] := AnsiChar(StUUTable[Temp and $3F]);
+ 
+       { Encode 2nd/3rd byte }
+       Temp := (InBuf[I+1] shl 2) or (InBuf[I+2] shr 6);
+-      OutBuf[O+2] := Char(StUUTable[Temp and $3F]);
++      OutBuf[O+2] := AnsiChar(StUUTable[Temp and $3F]);
+ 
+       { Encode 3rd byte }
+       Temp := (InBuf[I+2] and $3F);
+-      OutBuf[O+3] := Char(StUUTable[Temp]);
++      OutBuf[O+3] := AnsiChar(StUUTable[Temp]);
+ 
+       Inc(I, 3);
+       Inc(O, 4);
+@@ -800,19 +800,19 @@ begin
+     { Are there odd bytes to add? }
+     if (I <= Count) then begin
+       Temp := (InBuf[I] shr 2);
+-      OutBuf[O] := Char(StUUTable[Temp and $3F]);
++      OutBuf[O] := AnsiChar(StUUTable[Temp and $3F]);
+ 
+       { One odd byte }
+       if (I = Count) then begin
+         Temp := (InBuf[I] shl 4) and $30;
+-        OutBuf[O+1] := Char(StUUTable[Temp and $3F]);
++        OutBuf[O+1] := AnsiChar(StUUTable[Temp and $3F]);
+         Inc(O, 2);
+       { Two odd bytes }
+       end else begin
+         Temp := ((InBuf[I] shl 4) and $30) or ((InBuf[I+1] shr 4) and $0F);
+-        OutBuf[O+1] := Char(StUUTable[Temp and $3F]);
++        OutBuf[O+1] := AnsiChar(StUUTable[Temp and $3F]);
+         Temp := (InBuf[I+1] shl 2) and $3C;
+-        OutBuf[O+2] := Char(StUUTable[Temp and $3F]);
++        OutBuf[O+2] := AnsiChar(StUUTable[Temp and $3F]);
+         Inc(O, 3);
+       end;
+     end;
+@@ -826,8 +826,8 @@ begin
+   until Count < SizeOf(InBuf);
+ 
+   { Add terminating end }
+-  StrCopy(StrECopy(OutBuf, '`'#13#10), 'end'#13#10);
+-  OutStream.Write(OutBuf, StrLen(OutBuf));
++  S := '`'#13#10'end'#13#10;
++  OutStream.Write(S[1], Length(S));
+ end;
+ 
+ { TStBase64Stream }
+@@ -922,14 +922,14 @@ procedure TStBase64Stream.EncodeToStream(InStream, OutStream : TStream);
+ var
+   I, O, Count : Integer;
+   InBuf  : array[1..45] of Byte;
+-  OutBuf : array[0..62] of Char;
++  OutBuf : array[0..62] of AnsiChar;
+   Temp : Byte;
+-  S : string;
++  S : AnsiString;
+ begin
+   FillChar(OutBuf, Sizeof(OutBuf), #0);
+ 
+   if not FOwner.MimeHeaders then begin
+-    S := string(Format('begin-base64 600 %s'#13#10, [FCurrentFile]));
++    S := AnsiString(Format('begin-base64 600 %s'#13#10, [FCurrentFile]));
+     OutStream.Write(S[1], Length(S));
+   end;
+ 
+@@ -942,19 +942,19 @@ begin
+     while I <= (Count-2) do begin
+       { Encode 1st byte }
+       Temp := (InBuf[I] shr 2);
+-      OutBuf[O] := Char(St64Table[Temp and $3F]);
++      OutBuf[O] := AnsiChar(St64Table[Temp and $3F]);
+ 
+       { Encode 1st/2nd byte }
+       Temp := (InBuf[I] shl 4) or (InBuf[I+1] shr 4);
+-      OutBuf[O+1] := Char(St64Table[Temp and $3F]);
++      OutBuf[O+1] := AnsiChar(St64Table[Temp and $3F]);
+ 
+       { Encode 2nd/3rd byte }
+       Temp := (InBuf[I+1] shl 2) or (InBuf[I+2] shr 6);
+-      OutBuf[O+2] := Char(St64Table[Temp and $3F]);
++      OutBuf[O+2] := AnsiChar(St64Table[Temp and $3F]);
+ 
+       { Encode 3rd byte }
+       Temp := (InBuf[I+2] and $3F);
+-      OutBuf[O+3] := Char(St64Table[Temp]);
++      OutBuf[O+3] := AnsiChar(St64Table[Temp]);
+ 
+       Inc(I, 3);
+       Inc(O, 4);
+@@ -963,19 +963,19 @@ begin
+     { Are there odd bytes to add? }
+     if (I <= Count) then begin
+       Temp := (InBuf[I] shr 2);
+-      OutBuf[O] := Char(St64Table[Temp and $3F]);
++      OutBuf[O] := AnsiChar(St64Table[Temp and $3F]);
+ 
+       { One odd byte }
+       if I = Count then begin
+         Temp := (InBuf[I] shl 4) and $30;
+-        OutBuf[O+1] := Char(St64Table[Temp and $3F]);
++        OutBuf[O+1] := AnsiChar(St64Table[Temp and $3F]);
+         OutBuf[O+2] := '=';
+       { Two odd bytes }
+       end else begin
+         Temp := ((InBuf[I] shl 4) and $30) or ((InBuf[I+1] shr 4) and $0F);
+-        OutBuf[O+1] := Char(St64Table[Temp and $3F]);
++        OutBuf[O+1] := AnsiChar(St64Table[Temp and $3F]);
+         Temp := (InBuf[I+1] shl 2) and $3C;
+-        OutBuf[O+2] := Char(St64Table[Temp and $3F]);
++        OutBuf[O+2] := AnsiChar(St64Table[Temp and $3F]);
+       end;
+       { Add padding }
+       OutBuf[O+3] := '=';
+@@ -992,8 +992,8 @@ begin
+ 
+   { Add terminating end if necessary }
+   if not FOwner.MimeHeaders then begin
+-    StrCopy(OutBuf, 'end'#13#10);
+-    OutStream.Write(OutBuf, StrLen(OutBuf));
++    S := 'end'#13#10;
++    OutStream.Write(S[1], Length(S));
+   end;
+ end;
+ 
+@@ -1142,11 +1142,11 @@ end;
+ procedure TStMimeConverter.AddMimeFooters;
+ var
+   SavePos : Integer;
+-  Temp : string;
++  Temp : AnsiString;
+ begin
+   SavePos := Stream.Position;
+   Stream.Write(CRLFStr, SizeOf(CRLFStr));
+-  Temp := string('--' + Boundary + '--');
++  Temp := AnsiString('--' + Boundary + '--');
+   Stream.Write(Temp[1], Length(Temp));
+   Stream.Write(CRLFStr, SizeOf(CRLFStr));
+   Stream.Position := SavePos;
+@@ -1154,29 +1154,29 @@ end;
+ 
+ procedure TStMimeConverter.AddMimeHeaders(const AFileName : string);
+ var
+-  Temp: string;
++  Temp: AnsiString;
+   Descr : string;
+ begin
+   Stream.Write(CRLFStr, SizeOf(CRLFStr));
+-  Temp := string('--' + Boundary);
++  Temp := AnsiString('--' + Boundary);
+   Stream.Write(Temp[1], Length(Temp));
+   Stream.Write(CRLFStr, SizeOf(CRLFStr));
+ 
+-  Temp := string(Format('Content-Type: %s; name="%s"'#13#10,
++  Temp := AnsiString(Format('Content-Type: %s; name="%s"'#13#10,
+     [ContentType, ExtractFileName(AFileName)]));
+   Stream.Write(Temp[1], Length(Temp));
+ 
+-  Temp := string(Format('Content-Transfer-Encoding: %s'#13#10, [Encoding]));
++  Temp := AnsiString(Format('Content-Transfer-Encoding: %s'#13#10, [Encoding]));
+   Stream.Write(Temp[1], Length(Temp));
+ 
+   if ContentDescription = '' then
+     Descr := ExtractFileName(AFileName)
+   else
+     Descr := ContentDescription;
+-  Temp := string(Format('Content-Description: %s'#13#10, [Descr]));
++  Temp := AnsiString(Format('Content-Description: %s'#13#10, [Descr]));
+   Stream.Write(Temp[1], Length(Temp));
+ 
+-  Temp := string(Format('Content-Disposition: %s; filename="%s"'#13#10#13#10,
++  Temp := AnsiString(Format('Content-Disposition: %s; filename="%s"'#13#10#13#10,
+     [ContentDisposition, ExtractFileName(AFileName)]));
+   Stream.Write(Temp[1], Length(Temp));
+ end;
+@@ -1303,21 +1303,38 @@ begin
+     List.Add(TCvtFormat(Converters.Objects[I]).Description);
+ end;
+ 
++{ Position of Match in a buffer of bytes, counted from 0. BMSearchL looks for Chars of 2 bytes. }
++function FindBytes(const Buffer; BufLength : Integer; const Match : AnsiString;
++  out Pos : Cardinal) : Boolean;
++var
++  P : PAnsiChar;
++  I : Integer;
++begin
++  P := @Buffer;
++  for I := 0 to BufLength - Length(Match) do
++    if (P[I] = Match[1]) and CompareMem(P + I, PAnsiChar(Match), Length(Match)) then begin
++      Pos := I;
++      Result := True;
++      Exit;
++    end;
++  Pos := 0;
++  Result := False;
++end;
++
+ procedure TStMimeConverter.FindOldAttachment;
+ const
+   StmSize = 32*1024;
+ type
+-  MemArray = array[0..(StmSize-1)] of Char;
++  MemArray = array[0..(StmSize-1)] of AnsiChar;
+ var
+   I, Pos, ScanSize, StmOffset : Integer;
+   NewAtt : TStAttachment;
+-  ScanStream : TStringStream;
++  ScanStream : TMemoryStream;
+   FoundPos : Cardinal;
+-  SearchString : string;//array[0..80] of Char;
+-  TempBuf : string; //array[0..80] of Char;
+-  TokenBuf : string; //array[0..80] of Char;
++  SearchString : AnsiString;
++  TempBuf : AnsiString;
++  TokenBuf : string;
+   TempWord : Word;
+-  BMT : BTable;
+ 
+   function Min(A, B : Integer) : Integer;
+   begin
+@@ -1333,7 +1350,7 @@ begin
+   Stream.Seek(0, soFromBeginning);
+ 
+   { Create memory stream for search }
+-  ScanStream := TStringStream.Create;
++  ScanStream := TMemoryStream.Create;
+   try
+     ScanStream.SetSize(StmSize);
+     StmOffset := Stream.Position;
+@@ -1341,20 +1358,20 @@ begin
+       (Stream.Size - Stream.Position)));
+ 
+     SearchString := #13#10'begin';
+-    BMMakeTableL(SearchString, BMT);
+     ScanStream.Position := 0;
+ 
+     while True do begin
+       { Look for an old style attachment -- process appropriately }
+-      if BMSearchL(ScanStream.Memory^, ScanSize, BMT, SearchString, FoundPos) then begin
++      if FindBytes(ScanStream.Memory^, ScanSize, SearchString, FoundPos) then begin
+ 
+-        FillChar(TempBuf, SizeOf(TempBuf), #0);
++        TempBuf := '';
+         Pos := FoundPos + 2;
+ 
+         { Collect line containing potential begin marker }
+         for I := 0 to 79 do begin
++          if Pos+I >= ScanSize then Break;
+           if MemArray(ScanStream.Memory^)[Pos+I] = #13 then Break;
+-          TempBuf[I] := MemArray(ScanStream.Memory^)[Pos+I];
++          TempBuf := TempBuf + MemArray(ScanStream.Memory^)[Pos+I];
+         end;
+ 
+         { Grab second word -- should be a number if this is an attachment }
+@@ -1463,8 +1480,8 @@ const
+   BufSize = 1024;
+ var
+   I : Integer;
+-  Ptr : PChar;
+-  TempBuf : array[0..BufSize] of Char;
++  Found : Cardinal;
++  TempBuf : array[0..BufSize] of AnsiChar;
+ begin
+   FillChar(TempBuf, SizeOf(TempBuf), #0);
+   Stream.Position := Att.atStreamOffset;
+@@ -1477,8 +1494,8 @@ begin
+       end;
+     end;
+   end else begin
+-    Ptr := StrPos(TempBuf, #13#10#13#10'');
+-    Stream.Position := (Att.atStreamOffset + (Ptr - TempBuf));
++    FindBytes(TempBuf, BufSize, #13#10#13#10, Found);
++    Stream.Position := (Att.atStreamOffset + Integer(Found));
+   end;
+ end;
+ 
+@@ -1504,7 +1521,7 @@ procedure TStMimeConverter.ScanAttachments;
+ const
+   StmSize = 32*1024;
+ type
+-  MemArray = array[0..(StmSize-1)] of Char;
++  MemArray = array[0..(StmSize-1)] of AnsiChar;
+ var
+   I, Pos, ScanSize, StmOffset : Integer;
+   TTree : TStTernaryTree;
+@@ -1513,10 +1530,9 @@ var
+   ScanStream : TMemoryStream;
+   OStr : TStString;
+   FoundPos, BoundPos : Cardinal;
+-  SearchString : array[0..80] of Char;
+-  TempBuf : array[0..1024] of Char;
++  SearchString : AnsiString;
++  TempBuf : array[0..1024] of AnsiChar;
+   AttToken : array[0..MaxMimeLine] of Char;
+-  BMT : BTable;
+ 
+   function Min(A, B : Integer) : Integer;
+   begin
+@@ -1555,19 +1571,18 @@ begin
+ 
+     { If we have a boundary, use it -- if not, look for one }
+     if FBoundary = '' then
+-      StrCopy(SearchString, #13#10'--')
++      SearchString := #13#10'--'
+     else begin
+       FBoundaryUsed := True;
+-      StrPCopy(SearchString, string('--' + Boundary));
++      SearchString := AnsiString('--' + Boundary);
+     end;
+-    BMMakeTableL(SearchString, BMT);
+     ScanStream.Position := 0;
+ 
+     while True do begin
+       { Look for a Mime boundary -- process appropriately }
+-      if BMSearchL(ScanStream.Memory^, ScanSize, BMT, SearchString, FoundPos) then begin
++      if FindBytes(ScanStream.Memory^, ScanSize, SearchString, FoundPos) then begin
+ 
+-        Pos := FoundPos + StrLen(SearchString);
++        Pos := Integer(FoundPos) + Length(SearchString);
+ 
+         { Add add'l checks here -- look for the Boundary header entry first }
+         { if that method fails, beef up this method against false positives a bit }
+@@ -1583,14 +1598,11 @@ begin
+             end;
+             TempBuf[I] := MemArray(ScanStream.Memory^)[Pos+I];
+           end;
+-          Boundary := string(StrPas(TempBuf));
+-          StrCopy(StrECopy(SearchString, '--'), TempBuf);
++          Boundary := string(AnsiString(PAnsiChar(@TempBuf[0])));
++          SearchString := '--' + AnsiString(PAnsiChar(@TempBuf[0]));
+ 
+           { Adjust to account for CR/LF searched on this go around }
+           Inc(FoundPos, 2);
+-
+-          { Get this out of the way for subsequent searches }
+-          BMMakeTableL(SearchString, BMT);
+         end;
+ 
+         if not Assigned(TTree) then InitTree;
+@@ -1616,7 +1628,9 @@ begin
+         end;
+ 
+         { Init for token search }
+-        OStr := TStString.CreateZ(PChar(StrLCopy(TempBuf, ScanStream.Memory, SizeOf(TempBuf)-1)));
++        FillChar(TempBuf, SizeOf(TempBuf), #0);
++        Move(ScanStream.Memory^, TempBuf, Min(ScanSize, SizeOf(TempBuf)-1));
++        OStr := TStString.CreateZ(PChar(string(AnsiString(PAnsiChar(@TempBuf[0])))));
+         try
+           with OStr do begin
+             { Check for another boundary in buffer }
+@@ -1697,7 +1711,7 @@ begin
+ 
+       end else begin
+         if (ScanSize < StmSize) then Exit;
+-        Stream.Seek(-StrLen(SearchString), soCurrent);
++        Stream.Seek(-Length(SearchString), soCurrent);
+         StmOffset := Stream.Position;
+         ScanStream.Position := 0;
+         ScanSize := ScanStream.CopyFrom(Stream,
+diff --git a/source/StOStr.pas b/source/StOStr.pas
+index b2cf23a..37d08fb 100644
+--- a/source/StOStr.pas
++++ b/source/StOStr.pas
+@@ -371,6 +371,7 @@ begin
+     for I := 1 to FRepeatValue do begin
+       if BMSearchL(DesiredCursor^, StrLen(DesiredCursor), FBM, Temp, Pos) then begin
+         Result := True;
++        Dec(Pos);    {BMSearchL counts from 1}
+         Pos := GetRelativePos(Pos);
+         UpdateCursor(Pos);
+         if FOneBased then Inc(Pos);
+@@ -400,6 +401,7 @@ begin
+     for I := 1 to FRepeatValue do begin
+       if BMSearchUCL(DesiredCursor^, StrLen(DesiredCursor), FBM, Temp, Pos) then begin
+         Result := True;
++        Dec(Pos);    {BMSearchL counts from 1}
+         Pos := GetRelativePos(Pos);
+         UpdateCursor(Pos);
+         if FOneBased then Inc(Pos);
+diff --git a/source/StRegEx.pas b/source/StRegEx.pas
+index c2699be..6aa4b63 100644
+--- a/source/StRegEx.pas
++++ b/source/StRegEx.pas
+@@ -542,7 +542,7 @@ var
+   C  : Char;
+ begin
+   Result := '';
+-  S := UpperCase(S);
++  S := AnsiUpperCase(S);
+   for I := 1 to Length(S) do begin
+     C := S[I];
+     if not StrChPosL(Result, C, K) then
+@@ -1248,6 +1248,8 @@ var
+   REPosition: TMatchPosition;
+   Found     : Boolean;
+ 
++  AnsiLine : AnsiString;
++  Line : string;
+   Src : PChar; {!!!}
+   FFoundText : string; {!!!}
+ begin
+@@ -1296,11 +1298,17 @@ begin
+       GetMem(FInLineBuf, (MaxLineLength + 3) * SizeOf(Char));
+       GetMem(FOutLineBuf, (MaxLineLength + 3) * SizeOf(Char));
+ 
++      SetLength(AnsiLine, MaxLineLength);
+       LineNum := 1;
+       ATime := Now;
+       while not FInTextStream.AtEndOfStream do begin
+-        Len := FInTextStream.ReadLineArray(PAnsiChar(FInLineBuf), MaxLineLength);
++        {the file holds one-byte text; the search works on Chars}
++        Len := FInTextStream.ReadLineArray(PAnsiChar(AnsiLine), MaxLineLength);
+         Inc(BytesRead, Len);
++        Line := string(Copy(AnsiLine, 1, Len));
++        Len := Length(Line);
++        if Len > 0 then
++          Move(Line[1], FInLineBuf[0], Len * SizeOf(Char));
+ 
+         FInLineBuf[Len]   := #13;
+         FInLineBuf[Len+1] := #10;
+@@ -1380,7 +1388,7 @@ begin
+     tknLitChar :
+       begin
+         if IgnoreCase then
+-          PatRec^.OneChar := Char(UpperCase(S[1])[1])
++          PatRec^.OneChar := Char(AnsiUpperCase(S[1])[1])
+         else
+           PatRec^.OneChar := S[1];
+         PatRec^.StrPtr := nil;
+@@ -1673,7 +1681,7 @@ begin
+   Advance := -1;
+   AToken := PatPtr^.Token;
+   if FIgnoreCase then
+-    C := Char(UpperCase(Buf[I])[1])
++    C := Char(AnsiUpperCase(Buf[I])[1])
+   else
+     C := Buf[I];
+ 
+@@ -1996,7 +2004,7 @@ begin
+   Advance := -1;
+   lToken := PatPtr^.Token;
+   if FIgnoreCase then
+-    C := Char(UpperCase(Buf[I])[1])
++    C := Char(AnsiUpperCase(Buf[I])[1])
+   else
+     C := Buf[I];
+ 
+diff --git a/source/StStrL.pas b/source/StStrL.pas
+index 7a41959..3bd85f1 100644
+--- a/source/StStrL.pas
++++ b/source/StStrL.pas
+@@ -992,6 +992,7 @@ var
+   I, J    : Integer;
+   InQuote : Boolean;
+ begin
++  Result := '';
+   InQuote := False;
+   if AsciiPositionL(N, S, WordDelims, Quote, C) then begin
+     I := C;                                                            
+@@ -1003,8 +1004,7 @@ begin
+         InQuote := not(InQuote);
+       Inc(I);
+     end;
+-    SetLength(Result, I-J);
+-    Move(S[J], Result[1], I-J);
++    Result := System.Copy(S, J, I-J);
+   end;
+ end;
+ 
+diff --git a/source/StUtils.pas b/source/StUtils.pas
+index ea749a5..f48ddcf 100644
+--- a/source/StUtils.pas
++++ b/source/StUtils.pas
+@@ -148,16 +148,9 @@ begin
+ end;
+ 
+ function SwapWord(L : Integer) : Integer;
+-{$IFNDEF CPUARM}
+-register;
+-asm
+-  ror eax,16;
+-end;
+-{$ELSE}
+ begin
+   Result := (L shl 16) or ((L shr 16) and $FFFF);
+ end;
+-{$ENDIF}
+ 
+ procedure SetFlag(var Flags : Word; FlagMask : Word);
+ begin
+@@ -206,15 +199,6 @@ begin
+ end;
+ 
+ procedure ExchangeBytes(var I, J : Byte);
+-{$IFNDEF CPUARM}
+-register;
+-asm
+-  mov  cl, [eax]
+-  mov  ch, [edx]
+-  mov  [edx], cl
+-  mov  [eax], ch
+-end;
+-{$ELSE}
+ var
+   lTemp: Byte;
+ begin
+@@ -222,7 +206,6 @@ begin
+   I := J;
+   J := lTemp;
+ end;
+-{$ENDIF}
+ 
+ procedure ExchangeLongInts(var I, J : Integer);
+ var
+@@ -261,7 +244,7 @@ end;
+ 
+ function AddWordToPtr(P : Pointer; W : Word) : Pointer;
+ begin
+-  Result := Pointer(Integer(P)+W);
++  Result := Pointer(NativeUInt(P)+W);
+ end;
+ 
+ function MakeWord(H, L : Byte) : Word;

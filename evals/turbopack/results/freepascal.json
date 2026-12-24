@@ -1,0 +1,318 @@
+{
+ "PowerPDF legacy, as Delphi 7": [
+  {
+   "target": "win32",
+   "checks": {
+    "file structure": "pass",
+    "accents on the page": "pass",
+    "euro and quotes on the page": "pass",
+    "widths, accents": "pass",
+    "widths, euro and quotes": "pass",
+    "widths, Times": "pass",
+    "line break": "pass",
+    "right alignment": "pass",
+    "title with accents": "pass",
+    "image name with euro": "pass",
+    "Japanese text": "pass",
+    "Japanese width": "pass",
+    "Chinese text": "pass",
+    "Chinese width": "pass"
+   },
+   "extra": {
+    "title in Polish and Japanese": "AssertionError: got 'Lódz ??', expected 'Łódź 日本'"
+   }
+  }
+ ],
+ "PowerPDF current": [
+  {
+   "target": "win32",
+   "checks": {
+    "file structure": "pass",
+    "accents on the page": "pass",
+    "euro and quotes on the page": "pass",
+    "widths, accents": "pass",
+    "widths, euro and quotes": "AssertionError: got [0, 0, 278, 556, 0, 278, 0, 278, 0, 500, 0, 278, 0, 278, 0, 278, 0, 278, 0], expected [333, 556, 278, 556, 333, 278, 556, 278, 222, 500, 222, 278, 1000, 278, 350, 278, 1000, 278, 1000]",
+    "widths, Times": "AssertionError: got [0, 0, 250, 500, 0, 250, 0, 250, 0, 500, 0, 250, 0, 250, 0, 250, 0, 250, 0], expected [444, 500, 250, 500, 444, 250, 500, 250, 333, 500, 333, 250, 1000, 250, 350, 250, 980, 250, 1000]",
+    "line break": "AssertionError: got 19, expected 10",
+    "right alignment": "AssertionError: the text ends at 606, not at 550",
+    "title with accents": "pass",
+    "image name with euro": "AssertionError: got b'Pre\\xe7o AC', expected b'Pre\\xe7o\\x80'",
+    "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+    "Japanese width": "AssertionError: got 3000, expected 4500",
+    "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+    "Chinese width": "AssertionError: got 2500, expected 3500"
+   },
+   "extra": {
+    "title in Polish and Japanese": "AssertionError: got 'Lódz ??', expected 'Łódź 日本'"
+   }
+  },
+  {
+   "target": "win64",
+   "checks": {
+    "file structure": "pass",
+    "accents on the page": "pass",
+    "euro and quotes on the page": "pass",
+    "widths, accents": "pass",
+    "widths, euro and quotes": "AssertionError: got [0, 0, 278, 556, 0, 278, 0, 278, 0, 500, 0, 278, 0, 278, 0, 278, 0, 278, 0], expected [333, 556, 278, 556, 333, 278, 556, 278, 222, 500, 222, 278, 1000, 278, 350, 278, 1000, 278, 1000]",
+    "widths, Times": "AssertionError: got [0, 0, 250, 500, 0, 250, 0, 250, 0, 500, 0, 250, 0, 250, 0, 250, 0, 250, 0], expected [444, 500, 250, 500, 444, 250, 500, 250, 333, 500, 333, 250, 1000, 250, 350, 250, 980, 250, 1000]",
+    "line break": "AssertionError: got 19, expected 10",
+    "right alignment": "AssertionError: the text ends at 606, not at 550",
+    "title with accents": "pass",
+    "image name with euro": "AssertionError: got b'Pre\\xe7o AC', expected b'Pre\\xe7o\\x80'",
+    "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+    "Japanese width": "AssertionError: got 3000, expected 4500",
+    "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+    "Chinese width": "AssertionError: got 2500, expected 3500"
+   },
+   "extra": {
+    "title in Polish and Japanese": "AssertionError: got 'Lódz ??', expected 'Łódź 日本'"
+   }
+  }
+ ],
+ "PowerPDF migrated": [
+  {
+   "target": "win32",
+   "checks": {
+    "file structure": "pass",
+    "accents on the page": "pass",
+    "euro and quotes on the page": "pass",
+    "widths, accents": "pass",
+    "widths, euro and quotes": "pass",
+    "widths, Times": "pass",
+    "line break": "pass",
+    "right alignment": "pass",
+    "title with accents": "pass",
+    "image name with euro": "pass",
+    "Japanese text": "pass",
+    "Japanese width": "pass",
+    "Chinese text": "pass",
+    "Chinese width": "pass"
+   },
+   "extra": {
+    "title in Polish and Japanese": "pass"
+   }
+  },
+  {
+   "target": "win64",
+   "checks": {
+    "file structure": "pass",
+    "accents on the page": "pass",
+    "euro and quotes on the page": "pass",
+    "widths, accents": "pass",
+    "widths, euro and quotes": "pass",
+    "widths, Times": "pass",
+    "line break": "pass",
+    "right alignment": "pass",
+    "title with accents": "pass",
+    "image name with euro": "pass",
+    "Japanese text": "pass",
+    "Japanese width": "pass",
+    "Chinese text": "pass",
+    "Chinese width": "pass"
+   },
+   "extra": {
+    "title in Polish and Japanese": "pass"
+   }
+  }
+ ],
+ "LockBox3 current": [
+  {
+   "target": "win32",
+   "checks": {
+    "MD5": "pass",
+    "SHA1": "pass",
+    "SHA224": "pass",
+    "SHA256": "pass",
+    "SHA384": "pass",
+    "SHA512": "pass",
+    "SHA512/224": "pass",
+    "SHA512/256": "pass",
+    "AES-128": "pass",
+    "AES-192": "pass",
+    "AES-256": "pass",
+    "DES": "pass",
+    "3DES, 2 keys": "pass",
+    "3DES, 3 keys": "pass",
+    "Blowfish": "pass",
+    "Twofish": "pass"
+   }
+  },
+  {
+   "target": "win64",
+   "checks": {
+    "MD5": "pass",
+    "SHA1": "pass",
+    "SHA224": "pass",
+    "SHA256": "pass",
+    "SHA384": "pass",
+    "SHA512": "pass",
+    "SHA512/224": "pass",
+    "SHA512/256": "pass",
+    "AES-128": "pass",
+    "AES-192": "pass",
+    "AES-256": "pass",
+    "DES": "pass",
+    "3DES, 2 keys": "pass",
+    "3DES, 3 keys": "pass",
+    "Blowfish": "pass",
+    "Twofish": "pass"
+   }
+  }
+ ],
+ "SysTools legacy, as Delphi 7": [
+  {
+   "target": "win32",
+   "checks": {
+    "MIME: base64, write": "pass",
+    "MIME: uuencode, write": "pass",
+    "MIME: quoted-printable, write": "pass",
+    "MIME: base64, read": "pass",
+    "MIME: quoted-printable, read": "pass",
+    "MIME: message, write": "pass",
+    "MIME: accent in file name": "pass",
+    "MIME: message, read": "pass",
+    "Search: lines that match": "pass",
+    "Search: accents": "pass",
+    "Search: ignore case, line numbers": "pass",
+    "Search: ignore case, accents": "pass",
+    "Search: replace": "pass",
+    "Search: avoid": "pass",
+    "Search: count only": "pass",
+    "Search: in a string": "pass",
+    "Helpers: numbers such as 1FH": "pass",
+    "Helpers: quoted words": "pass",
+    "Helpers: position in TStString": "pass",
+    "Helpers: array and matrix": "pass",
+    "Helpers: bytes and pointers": "pass",
+    "Merge: text with accents": "pass"
+   },
+   "extra": {
+    "MIME: old uuencoded mail, read": "AssertionError: exit 1: EAccessViolation: Access violation"
+   }
+  }
+ ],
+ "SysTools current": [
+  {
+   "target": "win32",
+   "checks": {
+    "MIME: base64, write": "AssertionError: got b'U\\x00g\\x00=\\x00', expected b'Ug==\\r\\n'",
+    "MIME: uuencode, write": "AssertionError: got (b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x00 \\x00!\\x004\\x00@`\\x00\\r\\x00\\n\\x00e\\x00', [b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x0, expected (b'begin 600 data.bin', [b'`', b'end', b''])",
+    "MIME: quoted-printable, write": "AssertionError: line too long",
+    "MIME: base64, read": "pass",
+    "MIME: quoted-printable, read": "pass",
+    "MIME: message, write": "AssertionError: no attachment can be read",
+    "MIME: accent in file name": "AssertionError: no attachment can be read",
+    "MIME: message, read": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\bruno\\\\AppData\\\\Local\\\\Temp\\\\tmphw7frb03\\\\c7\\\\0'",
+    "Search: lines that match": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\npedido 7: 3 caixas\\r\\nPreço 15 € e 20 €\\r\\nPEDIDO 99\\r\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "Search: accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\nPreço 15 € e 20 €\\r\\n'",
+    "Search: ignore case, line numbers": "AssertionError: got '', expected '     1  Pedido 1042 de João\\r\\n     3  pedido 7: 3 caixas\\r\\n     6  PEDIDO 99\\r\\n'",
+    "Search: ignore case, accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\n'",
+    "Search: replace": "AssertionError: got '?????\\'??\\r\\n\\r\\n????›\"??\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????????, expected 'Pedido <1042> de João\\r\\n\\r\\npedido <7>: <3> caixas\\r\\nSem número\\r\\nPreço <15> € e <20> €\\r\\nPEDIDO <99>\\r\\nxxxxxxxxxxxxxxxxxxx",
+    "Search: avoid": "AssertionError: got '?????\\'???o\\r\\n\\r\\n????›\"???o\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????, expected '\\r\\nSem número\\r\\n'",
+    "Search: count only": "AssertionError: got '7 0 0', expected '7 5 0'",
+    "Search: in a string": "pass",
+    "Helpers: numbers such as 1FH": "AssertionError: got ['1234', '31', '255', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid'], expected ['1234', '31', '255', '31', '74565', '128699887', '255', '42', '31', 'invalid', 'invalid']",
+    "Helpers: quoted words": "AssertionError: got ['u0', '\"dois \\x00\\x00\\x00\\x00\\x00', 'qua6f\\x00'], expected ['um', '\"dois três\"', 'quatro']",
+    "Helpers: position in TStString": "AssertionError: got ['TRUE 8', 'TRUE 4'], expected ['TRUE 7', 'TRUE 3']",
+    "Helpers: array and matrix": "pass",
+    "Helpers: bytes and pointers": "pass",
+    "Merge: text with accents": "pass"
+   },
+   "extra": {
+    "MIME: old uuencoded mail, read": "ValueError: not enough values to unpack (expected 2, got 1)"
+   }
+  },
+  {
+   "target": "win64",
+   "checks": {
+    "MIME: base64, write": "AssertionError: got b'U\\x00g\\x00=\\x00', expected b'Ug==\\r\\n'",
+    "MIME: uuencode, write": "AssertionError: got (b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x00 \\x00!\\x004\\x00@`\\x00\\r\\x00\\n\\x00e\\x00', [b'b\\x00e\\x00g\\x00i\\x00n\\x00 \\x006\\x000\\x000\\x0, expected (b'begin 600 data.bin', [b'`', b'end', b''])",
+    "MIME: quoted-printable, write": "AssertionError: line too long",
+    "MIME: base64, read": "pass",
+    "MIME: quoted-printable, read": "pass",
+    "MIME: message, write": "AssertionError: no attachment can be read",
+    "MIME: accent in file name": "AssertionError: no attachment can be read",
+    "MIME: message, read": "FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\bruno\\\\AppData\\\\Local\\\\Temp\\\\tmpxbd743ap\\\\c7\\\\0'",
+    "Search: lines that match": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\npedido 7: 3 caixas\\r\\nPreço 15 € e 20 €\\r\\nPEDIDO 99\\r\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "Search: accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\nPreço 15 € e 20 €\\r\\n'",
+    "Search: ignore case, line numbers": "AssertionError: got '', expected '     1  Pedido 1042 de João\\r\\n     3  pedido 7: 3 caixas\\r\\n     6  PEDIDO 99\\r\\n'",
+    "Search: ignore case, accents": "AssertionError: got '', expected 'Pedido 1042 de João\\r\\n'",
+    "Search: replace": "AssertionError: got '?????\\'??\\r\\n\\r\\n????›\"??\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????????, expected 'Pedido <1042> de João\\r\\n\\r\\npedido <7>: <3> caixas\\r\\nSem número\\r\\nPreço <15> € e <20> €\\r\\nPEDIDO <99>\\r\\nxxxxxxxxxxxxxxxxxxx",
+    "Search: avoid": "AssertionError: got '?????\\'???o\\r\\n\\r\\n????›\"???o\\r\\n?????\"???o\\r\\n???????‰?o\\r\\n???????‰?\\r\\n?????????????????????????????????????????????????????????????, expected '\\r\\nSem número\\r\\n'",
+    "Search: count only": "AssertionError: got '7 0 0', expected '7 5 0'",
+    "Search: in a string": "pass",
+    "Helpers: numbers such as 1FH": "AssertionError: got ['1234', '31', '255', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid', 'invalid'], expected ['1234', '31', '255', '31', '74565', '128699887', '255', '42', '31', 'invalid', 'invalid']",
+    "Helpers: quoted words": "AssertionError: got ['u0', '\"dois \\x00\\x00\\x00\\x00\\x00', 'qua6f\\x00'], expected ['um', '\"dois três\"', 'quatro']",
+    "Helpers: position in TStString": "AssertionError: got ['TRUE 8', 'TRUE 4'], expected ['TRUE 7', 'TRUE 3']",
+    "Helpers: array and matrix": "pass",
+    "Helpers: bytes and pointers": "AssertionError: exit 1: BAB4014D\nTRUE\nEAccessViolation: Access violation",
+    "Merge: text with accents": "pass"
+   },
+   "extra": {
+    "MIME: old uuencoded mail, read": "ValueError: not enough values to unpack (expected 2, got 1)"
+   }
+  }
+ ],
+ "SysTools migrated": [
+  {
+   "target": "win32",
+   "checks": {
+    "MIME: base64, write": "pass",
+    "MIME: uuencode, write": "pass",
+    "MIME: quoted-printable, write": "pass",
+    "MIME: base64, read": "pass",
+    "MIME: quoted-printable, read": "pass",
+    "MIME: message, write": "pass",
+    "MIME: accent in file name": "pass",
+    "MIME: message, read": "pass",
+    "Search: lines that match": "pass",
+    "Search: accents": "pass",
+    "Search: ignore case, line numbers": "pass",
+    "Search: ignore case, accents": "pass",
+    "Search: replace": "pass",
+    "Search: avoid": "pass",
+    "Search: count only": "pass",
+    "Search: in a string": "pass",
+    "Helpers: numbers such as 1FH": "pass",
+    "Helpers: quoted words": "pass",
+    "Helpers: position in TStString": "pass",
+    "Helpers: array and matrix": "pass",
+    "Helpers: bytes and pointers": "pass",
+    "Merge: text with accents": "pass"
+   },
+   "extra": {
+    "MIME: old uuencoded mail, read": "pass"
+   }
+  },
+  {
+   "target": "win64",
+   "checks": {
+    "MIME: base64, write": "pass",
+    "MIME: uuencode, write": "pass",
+    "MIME: quoted-printable, write": "pass",
+    "MIME: base64, read": "pass",
+    "MIME: quoted-printable, read": "pass",
+    "MIME: message, write": "pass",
+    "MIME: accent in file name": "pass",
+    "MIME: message, read": "pass",
+    "Search: lines that match": "pass",
+    "Search: accents": "pass",
+    "Search: ignore case, line numbers": "pass",
+    "Search: ignore case, accents": "pass",
+    "Search: replace": "pass",
+    "Search: avoid": "pass",
+    "Search: count only": "pass",
+    "Search: in a string": "pass",
+    "Helpers: numbers such as 1FH": "pass",
+    "Helpers: quoted words": "pass",
+    "Helpers: position in TStString": "pass",
+    "Helpers: array and matrix": "pass",
+    "Helpers: bytes and pointers": "pass",
+    "Merge: text with accents": "pass"
+   },
+   "extra": {
+    "MIME: old uuencoded mail, read": "pass"
+   }
+  }
+ ]
+}

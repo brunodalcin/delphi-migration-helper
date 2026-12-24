@@ -1,6 +1,6 @@
 # Relatório: RAG ajuda o Claude a migrar código Delphi?
 
-Dezembro de 2026. Estudo feito com Claude Opus 5.6, Free Pascal 3.2.2 e Delphi 13 Community Edition.
+Dezembro de 2026. Estudo feito com Claude Opus 5.6, com uma rodada extra em Sonnet 5.6 e Haiku 5.5, Free Pascal 3.2.2 e Delphi 13 Community Edition.
 
 ## Resumo
 
@@ -14,6 +14,8 @@ Dezembro de 2026. Estudo feito com Claude Opus 5.6, Free Pascal 3.2.2 e Delphi 1
 - **As 20 soluções de referência passam no Delphi 13,** em 32 e 64 bits.
 - **Em uma biblioteca real, deu empate.** O Claude migrou o núcleo do Abbrevia 3.05 com e sem o
   servidor, e os dois resultados passaram em 22 de 22 verificações, também no Delphi 13.
+- **Com modelos menores também não houve ganho claro.** O Sonnet acertou 30 de 30 com e sem o servidor. O
+  Haiku acertou 28 de 30 com ele e 27 de 30 sem ele.
 - **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que isso vale para sistemas
   com telas e banco de dados.
 
@@ -145,6 +147,65 @@ e o teste oculto tiveram commit antes da primeira execução.
 
 Detalhes em [evals/abbrevia](../evals/abbrevia/README.md).
 
+## Outros modelos: Sonnet 5.6 e Haiku 5.5
+
+Até aqui só o Opus tinha sido testado, e ele acertava tudo. Repetimos os 10 casos difíceis com dois modelos
+menores, 3 vezes de cada lado, e corrigimos no Free Pascal.
+
+| Casos resolvidos | Sem o MCP | Com o MCP |
+|---|---|---|
+| Haiku 5.5 | 27 de 30 | 28 de 30 |
+| Sonnet 5.6 | 30 de 30 | 30 de 30 |
+
+- **Um caso a mais em 30 não prova vantagem.** O Haiku até cumpre o critério escrito antes, mas o critério
+  era frouxo: uma diferença dessas aparece fácil por acaso.
+- **O Haiku erra sempre do mesmo jeito:** corrige a unit pedida e deixa outra que usa o mesmo dado.
+- **O aviso não bastou.** No caso do menu, `analyze` apontou as duas units relacionadas nas 3 rodadas, e em
+  2 delas o Haiku deixou pelo menos uma sem corrigir.
+- **`apply` quase não foi usado,** em 11 de 60 execuções. Nas outras, o modelo editou os arquivos direto e
+  não ficou o rastro de commits do servidor.
+
+No Abbrevia, no Free Pascal, todos passaram em 22 de 22: o Haiku em 3 execuções de cada lado e o Sonnet em 1.
+
+- **O resultado do Haiku deve ser otimista.** Nas 6 execuções ele deixou o `PPointerList`, a causa provável
+  de o Abbrevia original falhar no Delphi 13. O Free Pascal não mostra esse problema. O Opus e o Sonnet
+  trocaram o tipo. As versões do Haiku não rodaram no Delphi, então isso é uma previsão.
+- **O `analyze` aponta essa armadilha,** mas o Haiku não o rodou naquela unit.
+
+Uma primeira rodada de 40 execuções foi descartada: as permissões bloqueavam o compilador, mais no lado sem o
+MCP. Detalhes em [evals/models](../evals/models/README.md).
+
+## Bibliotecas que já foram "atualizadas": SysTools, PowerPDF e LockBox3
+
+O TurboPack mantém as três compilando nas versões novas do Delphi. A pergunta foi se elas ainda fazem o
+que faziam no Delphi 7. As versões atuais e as corrigidas rodaram no Delphi 13; as originais, no Free Pascal.
+
+| Versão | Win32 | Win64 |
+|---|---|---|
+| SysTools original, compilado como no Delphi 7 | 22/22 | não se aplica |
+| SysTools atual | 6/22 | 4/22 |
+| SysTools com o nosso patch | 22/22 | 22/22 |
+| PowerPDF original, compilado como no Delphi 7 | 14/14 | não se aplica |
+| PowerPDF atual | 5/14 | 5/14 |
+| PowerPDF com o nosso patch | 14/14 | 14/14 |
+| LockBox3 atual, sem mudança | 20/20 | 20/20 |
+
+- **No SysTools atual, anexos de e-mail e busca em arquivos não funcionam.** Os anexos saem em UTF-16, e a
+  busca não encontra nada. A biblioteca compila sem erros.
+- **O PowerPDF atual erra sem avisar.** `€`, aspas curvas e travessões recebem largura errada, e um texto
+  alinhado à direita passa 56 pontos da margem. Texto em japonês e chinês vira `?`.
+- **O defeito já tinha sido notado e corrigido pela metade.** Em 2016 o array de larguras virou um
+  dicionário, porque "era pequeno demais". A leitura fora do array acabou, e a largura continuou errada.
+- **O método veio do RepoMod-Bench** ([arXiv 2602.22518](https://arxiv.org/abs/2602.22518)): o programa original
+  é o juiz, os mesmos testes rodam em todas as versões, e compilar é medido à parte de funcionar. Virou uma
+  skill em `.claude/skills/delphi-migration`.
+- **O Delphi 13 achou um erro no nosso programa de teste,** que o Free Pascal não mostrava. Corrigimos e
+  rodamos tudo de novo.
+- **O LockBox3 é o controle:** nas partes testadas, não havia nada para migrar.
+- **Não é uma comparação com e sem o MCP.** A mesma sessão do Claude escolheu os testes e escreveu o patch.
+
+Detalhes em [evals/turbopack](../evals/turbopack/README.md).
+
 ## Como o RAG está hoje
 
 - **Embeddings:** fora da ferramenta. O código da comparação continua em `evals/retrieval`.
@@ -173,7 +234,7 @@ Um modelo maior ou treinado pode ir melhor.
   Abbrevia rodou lá. Tudo foi na versão 13; a 12 não foi testada.
 - **Os casos são sintéticos e pequenos,** criados por um modelo Claude e resolvidos por outro. Isso
   pode favorecer o Claude.
-- **Houve uma execução por caso,** e uma de cada lado no Abbrevia. Não sabemos quanto o resultado varia.
+- **Com o Opus houve uma execução por caso,** e uma de cada lado no Abbrevia. Não sabemos quanto o resultado varia.
 - **O isolamento dependeu de instrução.** Conferimos os registros e não achamos acesso aos testes.
 - **As 24 de 24 armadilhas apontadas por `analyze` não medem precisão.** As regras foram escritas
   por quem conhecia os casos e ajustadas depois de duas falhas.
@@ -185,9 +246,10 @@ Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja segu
 
 1. **Migrar um projeto com telas** que não escrevemos e testar no Delphi 13.
 2. **Comparar com e sem o servidor em algo mais difícil,** com pelo menos 3 execuções de cada lado. O
-   Abbrevia foi resolvido por completo pelos dois, então não separa um do outro.
+   Abbrevia foi resolvido por completo com e sem ele, até pelo Haiku, então não separa um do outro.
 3. **Medir se a lista de usos e os avisos novos ajudam** em uma migração. Eles foram criados depois do
-   piloto e ainda não passaram por uma comparação.
+   piloto. Nos testes com Sonnet e Haiku eles já existiam, mas o efeito deles não foi medido à parte.
+4. **Rodar no Delphi 13 as versões do Abbrevia feitas pelo Haiku,** para conferir a previsão do `PPointerList`.
 
 ## Como reproduzir
 

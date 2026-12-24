@@ -1,0 +1,424 @@
+diff --git a/Source/PdfDoc.pas b/Source/PdfDoc.pas
+index e8df7ce..fa6b0f2 100644
+--- a/Source/PdfDoc.pas
++++ b/Source/PdfDoc.pas
+@@ -377,6 +377,7 @@ type
+     procedure SetPageWidth(AValue: integer);
+     procedure SetPageHeight(AValue: integer);
+     procedure WriteString(S: string);
++    function EncodeText(const s: string): string;
+     function GetDoc: TPdfDoc;
+     function GetPage: TPdfDictionary;
+     function GetPageWidth: Integer;
+@@ -539,6 +540,7 @@ type
+     procedure AddIntElements(ADic: TPdfDictionary; ATable: array of TPDF_INT_TBL);
+   public
+     constructor Create(AXref: TPdfXref; AName: string); virtual;
++    function EncodeText(const AText: string): TBytes; virtual;
+     function GetCharWidth(AText: string; APos: integer): integer; virtual;
+     property Name: string read FName;
+   end;
+@@ -1989,28 +1991,26 @@ begin
+   WriteString('T*'#10);
+ end;
+ 
++// EncodeText
++function TPdfCanvas.EncodeText(const s: string): string;
++begin
++  // the font decides which bytes stand for the characters.
++  if FAttr.Font <> nil then
++    result := _BytesToPdfString(FAttr.Font.EncodeText(s))
++  else
++    result := _BytesToPdfString(_StrToCodePage(s, PDF_WINANSI_CODEPAGE));
++end;
++
+ // ShowText
+ procedure TPdfCanvas.ShowText(s: string);
+-var
+-  FString: string;
+ begin
+-  if _HasMultiByteString(s) then
+-    FString := '<' + _StrToHex(s) + '>'
+-  else
+-    FString := '(' + _EscapeText(s) + ')';
+-  WriteString(FString + ' Tj'#10);
++  WriteString(EncodeText(s) + ' Tj'#10);
+ end;
+ 
+ // ShowTextNextLine
+ procedure TPdfCanvas.ShowTextNextLine(s: string);
+-var
+-  FString: string;
+ begin
+-  if _HasMultiByteString(s) then
+-    FString := '<' + _StrToHex(s) + '>'
+-  else
+-    FString := '(' + _EscapeText(s) + ')';
+-  WriteString(FString + ' '''#10);
++  WriteString(EncodeText(s) + ' '''#10);
+ end;
+ 
+ {* external objects *}
+@@ -2519,6 +2519,12 @@ begin
+     ADic.AddItem(ATable[i].KEY, TPdfNumber.CreateNumber(ATable[i].VAL));
+ end;
+ 
++// EncodeText
++function TPdfFont.EncodeText(const AText: string): TBytes;
++begin
++  result := _StrToCodePage(AText, PDF_WINANSI_CODEPAGE);
++end;
++
+ // GetCharWidth
+ function TPdfFont.GetCharWidth(AText: string; APos: integer): integer;
+ begin
+diff --git a/Source/PdfFonts.pas b/Source/PdfFonts.pas
+index 32793fd..678bb46 100644
+--- a/Source/PdfFonts.pas
++++ b/Source/PdfFonts.pas
+@@ -26,6 +26,7 @@ unit PdfFonts;
+ interface
+ 
+ uses
++  System.SysUtils,
+   System.Classes,
+   System.Generics.Collections,
+   PdfDoc,
+@@ -586,8 +587,11 @@ end;
+ function TPdfType1Font.GetCharWidth(AText: string; APos: integer): integer;
+ var
+   lDefaultWidth: Word;
++  lBytes: TBytes;
+ begin
+-  if not FArray.TryGetValue(Ord(AText[APos]), Result) then
++  // the widths are listed by the code written to the file, not by the Unicode value.
++  lBytes := EncodeText(AText[APos]);
++  if (Length(lBytes) <> 1) or not FArray.TryGetValue(lBytes[0], Result) then
+   begin
+     // initialize char widths array by default value (if missing width parameter
+     // is defined, use it as default value.)
+diff --git a/Source/PdfGBFonts.pas b/Source/PdfGBFonts.pas
+index 123df32..adddef7 100644
+--- a/Source/PdfGBFonts.pas
++++ b/Source/PdfGBFonts.pas
+@@ -40,6 +40,8 @@ const
+                          (KEY: 'WinCharSet'; VAL: '128')
+                          );
+ 
++  PDF_CHINESE_CODEPAGE = 936;
++
+   CIDTYPE2_GB_FONT_DEFAULT_WIDTH = 1000;
+   CIDTYPE2_GB_FONT_WIDTH_ARRAY: array[0..2] of Integer = (231, 631, 500);
+ 
+@@ -68,6 +70,7 @@ type
+     function GetFontName: string; virtual;
+   public
+     constructor Create(AXref: TPdfXref; AName: string); override;
++    function EncodeText(const AText: string): TBytes; override;
+   end;
+ 
+   TPdfGBFixedFont = class(TPdfGBFont)
+@@ -91,17 +94,20 @@ implementation
+ { CharToCMap_GB_EUC_H }
+ function CharToCMap_GB_EUC_H(S: string; Index: integer): integer;
+ begin
+-  case ByteType(S, Index) of
+-    mbSingleByte: result := 0;
+-    mbLeadByte: result := 0;
+-    mbTrailByte: result := -1;
++  if (S[Index] >= #$DC00) and (S[Index] <= #$DFFF) then
++    result := -1
+   else
+-    Result := 0;
+-  end;
++    result := 0;
+ end;
+ 
+ { TPdfGBFont }
+ 
++// EncodeText
++function TPdfGBFont.EncodeText(const AText: string): TBytes;
++begin
++  result := _StrToCodePage(AText, PDF_CHINESE_CODEPAGE);
++end;
++
+ // AddDescriptorItem
+ procedure TPdfGBFont.AddDescriptorItem(AFontDescriptor: TPdfDictionary);
+ begin
+diff --git a/Source/PdfJPFonts.pas b/Source/PdfJPFonts.pas
+index 68d9cf5..387cb81 100644
+--- a/Source/PdfJPFonts.pas
++++ b/Source/PdfJPFonts.pas
+@@ -242,6 +242,7 @@ type
+     function GetFontName: string; virtual;
+   public
+     constructor Create(AXref: TPdfXref; AName: string); override;
++    function EncodeText(const AText: string): TBytes; override;
+   end;
+ 
+   TPdfJpFixedFont = class(TPdfJpFont)
+@@ -461,7 +462,7 @@ begin
+ 
+   result := CidWidth(CID);
+   if result = 0 then
+-    if ByteType(AText, APos) = mbSingleByte then
++    if Length(EncodeText(AText[APos])) = 1 then
+       result := FMissingWidth
+     else
+       result := FDW;
+@@ -489,6 +490,12 @@ end;
+ 
+ { TPdfJpFont }
+ 
++// EncodeText
++function TPdfJpFont.EncodeText(const AText: string): TBytes;
++begin
++  result := _StrToCodePage(AText, PDF_JAPANESE_CODEPAGE);
++end;
++
+ // AddDescriptorItem
+ procedure TPdfJpFont.AddDescriptorItem(AFontDescriptor: TPdfDictionary);
+ begin
+diff --git a/Source/PdfJpCMap.pas b/Source/PdfJpCMap.pas
+index aa734a4..b520db0 100644
+--- a/Source/PdfJpCMap.pas
++++ b/Source/PdfJpCMap.pas
+@@ -28,6 +28,9 @@ interface
+ uses
+   System.SysUtils;
+ 
++const
++  PDF_JAPANESE_CODEPAGE = 932;
++
+ type
+   {*
+    * PdfCidRange
+@@ -390,22 +393,36 @@ const
+ 
+ implementation
+ 
++uses
++  PdfTypes;
++
++// Code of a character in the 90ms-RKSJ encoding, or -1 for the second half of a pair.
++function ShiftJisCode(const S: string; Index: integer): integer;
++var
++  Bytes: TBytes;
++begin
++  result := -1;
++  if (S[Index] >= #$DC00) and (S[Index] <= #$DFFF) then
++    Exit;
++  Bytes := _StrToCodePage(S[Index], PDF_JAPANESE_CODEPAGE);
++  if Length(Bytes) = 2 then
++    result := Bytes[0] * 256 + Bytes[1]
++  else
++    result := Bytes[0];
++end;
++
+ { CharToCMap_90MS_RKSJ_H }
+ function CharToCMap_90MS_RKSJ_H(S: string; Index: integer): integer;
+ var
+   i: integer;
+   C: integer;
+ begin
+-  C := 0;
+   result := 0;
+-  case ByteType(S, Index) of
+-    mbSingleByte: C := Integer(S[Index]);
+-    mbLeadByte: C := Integer(S[Index])*256 + Integer(S[Index+1]);
+-    mbTrailByte:
+-      begin
+-        result := -1;
+-        Exit;
+-      end;
++  C := ShiftJisCode(S, Index);
++  if C = -1 then
++  begin
++    result := -1;
++    Exit;
+   end;
+ 
+   for i := 0 to High(CMAP_90MS_RKSJ_H) - 1 do
+@@ -425,16 +442,12 @@ var
+   i: integer;
+   C: integer;
+ begin
+-  C := 0;
+   result := 0;
+-  case ByteType(S, Index) of
+-    mbSingleByte: C := Integer(S[Index]);
+-    mbLeadByte: C := Integer(S[Index])*256 + Integer(S[Index+1]);
+-    mbTrailByte:
+-      begin
+-        result := -1;
+-        Exit;
+-      end;
++  C := ShiftJisCode(S, Index);
++  if C = -1 then
++  begin
++    result := -1;
++    Exit;
+   end;
+ 
+   for i := 0 to High(CMAP_90MSP_RKSJ_H) do
+diff --git a/Source/PdfTypes.pas b/Source/PdfTypes.pas
+index c0f5dfb..e98e4fe 100644
+--- a/Source/PdfTypes.pas
++++ b/Source/PdfTypes.pas
+@@ -69,6 +69,9 @@ const
+   PDF_LANG_STRING = 'en';
+ //  PDF_LANG_STRING = 'jp';
+ 
++  // Code page of WinAnsiEncoding, used by the Type1 fonts and by names.
++  PDF_WINANSI_CODEPAGE = 1252;
++
+ type
+   TPdfRect = record
+     Left, Top, Right, Bottom: Single;
+@@ -283,6 +286,8 @@ type
+    *}
+   procedure _WriteString(const Value: string; AStream: TStream);
+   function _StrToUnicodeHex(const Value: string): string;
++  function _StrToCodePage(const Value: string; CodePage: Integer): TBytes;
++  function _BytesToPdfString(const Value: TBytes): string;
+   function _StrToHex(const Value: string): string;
+   function _HasMultiByteString(const Value: string): boolean;
+   function _DateTimeToPdfDate(ADate: TDateTime): TPdfDate;
+@@ -445,12 +450,7 @@ procedure TPdfString.InternalWriteStream(const AStream: TStream);
+ var
+   S: string;
+ begin
+-  // if the value has multibyte character, convert the value to hex code.
+-  // otherwise, escape characters.
+-  if _HasMultiByteString(FValue) then
+-    S := '<' + _StrToHex(FValue) + '>'
+-  else
+-    S := '(' + _EscapeText(FValue) + ')';
++  S := _BytesToPdfString(_StrToCodePage(FValue, PDF_WINANSI_CODEPAGE));
+   _WriteString(S, AStream);
+ end;
+ 
+@@ -467,10 +467,16 @@ end;
+ procedure TPdfText.InternalWriteStream(const AStream: TStream);
+ var
+   S: string;
++  i: integer;
++  IsAscii: boolean;
+ begin
+-  // if the value has multibyte character, convert the value to hex unicode.
++  // if the value has a character outside ASCII, convert the value to hex unicode.
+   // otherwise, escape characters.
+-  if _HasMultiByteString(FValue) then
++  IsAscii := true;
++  for i := 1 to Length(FValue) do
++    if Ord(FValue[i]) > 126 then
++      IsAscii := false;
++  if not IsAscii then
+     S := '<' + _GetUnicodeHeader + _StrToUnicodeHex(FValue) + '>'
+   else
+     S := '(' + _EscapeText(FValue) + ')';
+@@ -492,17 +498,19 @@ const
+   EscapeChars = ['%','(',')','<','>','[',']','{','}','/','#'];
+ var
+   i: integer;
++  Bytes: TBytes;
+ begin
+   //  If text contains chars to need escape, replace text using <#> + hex value.
++  //  The two digits hold one byte, so the text is converted to bytes first.
+   result := '';
+-  for i := 1 to Length(Value) do
++  Bytes := _StrToCodePage(Value, PDF_WINANSI_CODEPAGE);
++  for i := 0 to Length(Bytes) - 1 do
+   begin
+-    if CharInSet(Value[i], EscapeChars) or
+-      (#33 > Value[i]) or
+-      (#126 < Value[i]) then
+-      result := result + '#'+ IntToHex(Ord(Value[i]), 02)
++    if (Bytes[i] < 33) or (Bytes[i] > 126) or
++      CharInSet(Char(Bytes[i]), EscapeChars) then
++      result := result + '#'+ IntToHex(Bytes[i], 2)
+     else
+-      result := result + Value[i];
++      result := result + Char(Bytes[i]);
+   end;
+ end;
+ 
+@@ -1034,6 +1042,60 @@ begin
+     result := result + IntToHex(ord(Value[i]), 2);
+ end;
+ 
++// _StrToCodePage
++function _StrToCodePage(const Value: string; CodePage: Integer): TBytes;
++var
++  i: integer;
++  IsAscii: boolean;
++  Encoding: TEncoding;
++begin
++  // ASCII is the same in every code page used here and needs no conversion.
++  SetLength(result, Length(Value));
++  IsAscii := true;
++  for i := 1 to Length(Value) do
++    if Ord(Value[i]) < 128 then
++      result[i - 1] := Ord(Value[i])
++    else
++    begin
++      IsAscii := false;
++      Break;
++    end;
++  if IsAscii then
++    Exit;
++
++  Encoding := TEncoding.GetEncoding(CodePage);
++  try
++    result := Encoding.GetBytes(Value);
++  finally
++    Encoding.Free;
++  end;
++end;
++
++// _BytesToPdfString
++function _BytesToPdfString(const Value: TBytes): string;
++var
++  i: integer;
++  S: string;
++  Hex: string;
++  IsAscii: boolean;
++begin
++  // write bytes over 127 as hex code, so that no code page can change them.
++  S := '';
++  Hex := '';
++  IsAscii := true;
++  for i := 0 to Length(Value) - 1 do
++  begin
++    S := S + Char(Value[i]);
++    Hex := Hex + IntToHex(Value[i], 2);
++    if Value[i] > 127 then
++      IsAscii := false;
++  end;
++  if IsAscii then
++    result := '(' + _EscapeText(S) + ')'
++  else
++    result := '<' + Hex + '>';
++end;
++
+ function _HasMultiByteString(const Value: string): boolean;
+ var
+   i: integer;
+@@ -1090,12 +1152,12 @@ end;
+ // _WriteString
+ procedure _WriteString(const Value: string; AStream: TStream);
+ var
+-  sAnsi: AnsiString;
++  Bytes: TBytes;
+ begin
+-  //The stream should be ansified
+-  sAnsi := AnsiString(Value);
+-  AStream.Write(PAnsiChar(sAnsi)^, Length(sAnsi));
+-//  AStream.Write(PChar(Value)^, Length(Value) * SizeOf(Char));
++  //The stream holds bytes, and they must not depend on the code page of Windows
++  Bytes := _StrToCodePage(Value, PDF_WINANSI_CODEPAGE);
++  if Length(Bytes) > 0 then
++    AStream.Write(Bytes[0], Length(Bytes));
+ end;
+ 
+ // _FloatToStrR

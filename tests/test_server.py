@@ -164,6 +164,37 @@ class ServerTest(unittest.TestCase):
         self.assertIsNone(broken["new"])
         self.assertIn("does not build", broken["why"])
 
+    @unittest.skipUnless(HAS_FPC, "needs Free Pascal")
+    def test_risks_left(self):
+        client = self.client(YES)
+        rows = lambda result: {(p["file"], p["rule"]) for p in result["risks_left"]["places"]}
+        before = client.tool("test", units=["src/MenuAcoes.pas"])[1]
+        others = {("src/AtalhosTeclado.pas", "tag-32bit"), ("src/Despachante.pas", "tag-32bit")}
+        self.assertLessEqual(others | {("src/MenuAcoes.pas", "pointer-cast")}, rows(before))
+        self.assertIn("pointer-cast", before["risks_left"]["why"])
+        client.tool("apply", proposal=self.propose(client))
+        after = client.tool("test", units=["src/MenuAcoes.pas"])[1]
+        self.assertEqual(after["risks_left"]["places"], [])
+        self.assertNotIn("risks_left", after["note"])
+
+    @unittest.skipUnless(HAS_FPC, "needs Free Pascal")
+    def test_hidden_list_type_never_passes(self):
+        unit = "unit {};\ninterface\n{}implementation\nend.\n"
+        source = self.folder / "src"
+        (source / "Topo.pas").write_text(unit.format("Topo", "uses Meio;\n"))
+        (source / "Meio.pas").write_text(unit.format("Meio", "uses Fundo;\n"))
+        (source / "Fundo.pas").write_text(unit.format(
+            "Fundo", "uses Classes;\nvar Itens: PPointerList;\n"))
+        (source / "Prova.dpr").write_text("program Prova;\nuses Topo;\nbegin\nend.\n")
+        client = self.client()
+        result = client.tool("test", tests=["src/Prova.dpr"])[1]
+        self.assertEqual({r["status"] for r in result["results"]}, {"passed"})
+        self.assertEqual(result["verdict"], "review by hand")
+        first = result["risks_left"]["places"][0]
+        self.assertEqual((first["file"], first["rule"], first["lines"]),
+                         ("src/Fundo.pas", "list-type", [4]))
+        self.assertIn("src/Fundo.pas", result["note"])
+
     def test_uses(self):
         files = {
             "Tela.pas": "unit Tela;\ninterface\ntype TTela = class(TForm)\n"

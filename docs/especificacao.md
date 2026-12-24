@@ -82,4 +82,5 @@ Um modelo maior ou treinado pode ir melhor.
 7. Teste de estresse: sistemas gerados, com armadilhas em lugares conhecidos. **Feito** (`evals/stress`).
 8. Abbrevia 3.05 (Delphi 7): migrar com e sem o MCP e comparar. **Piloto feito** (`evals/abbrevia`):
    empate, 22 de 22 dos dois lados, tambem no Delphi 13, uma execucao de cada.
+   Sonnet 5.6 e Haiku 5.5, nos casos dificeis e no Abbrevia: **feito** (`evals/models`), sem ganho claro.
 9. Publicacao no GitHub: licenca MIT e testes automaticos **prontos**; falta publicar e a demonstracao.

@@ -91,7 +91,8 @@ class Types:
     ROUTINE = re.compile(r"\b(?:function|procedure|constructor|destructor)\b", re.I)
     SIMPLE = {"string": "text", "char": "char", "pchar": "pchar", "pointer": "pointer",
               "pbyte": "bytes", "pbytearray": "bytes", "byte": "byte", "extended": "extended",
-              "ptrint": "number", "ptruint": "number"}
+              "ptrint": "number", "ptruint": "number", "nativeint": "number",
+              "nativeuint": "number"}
 
     def __init__(self, code, aliases):
         self.code, self.aliases = code, aliases
@@ -288,6 +289,52 @@ def used_units(text):
             if words:
                 units.append(words[0])
     return units
+
+
+# Most certain first. The rules left out stay true after a correct migration, so they would be noise.
+LEFT = ("list-type", "pointer-cast", "tag-32bit", "window-long", "pointer-stride", "pchar-step",
+        "string-bytes", "char-count", "char-as-byte")
+MAX_LEFT = 25
+
+
+def risks_left(project, seeds):
+    """Return what the rules still find in the given units and in the units related to them."""
+    texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
+    units = {f.stem.lower(): f for f in texts if f.suffix.lower() == ".pas"}
+    uses = {f: [units[u.lower()] for u in used_units(t) if u.lower() in units]
+            for f, t in texts.items()}
+    related, level = {f: "tested" for f in seeds}, list(seeds)
+    while level:        # nearest units first
+        level = [u for u in dict.fromkeys(u for f in level for u in uses.get(f, ()))
+                 if u not in related]
+        related |= {u: "used by the tested code" for u in level}
+    given = [f for f in seeds if f.suffix.lower() == ".pas"]
+    for full in texts:
+        if full.suffix.lower() == ".pas" and set(uses[full]) & set(given):
+            related.setdefault(full, "uses a tested unit")
+    tag = re.compile(r"\.Tag\b", re.I)
+    if any(tag.search(blank(texts[f])) for f in given):
+        for full, text in texts.items():
+            if full.suffix.lower() == ".pas" and tag.search(blank(text)):
+                related.setdefault(full, "also uses Tag, like a tested unit")
+    aliases, rows = int32_aliases(texts.values()), []
+    for full, relation in related.items():
+        if full.suffix.lower() != ".pas":
+            continue
+        lines = {}
+        for finding in analyze(texts[full], aliases):
+            lines.setdefault(finding.rule, []).append(finding.line)
+        rows += [{"file": project.name(full), "relation": relation, "rule": rule,
+                  "lines": lines[rule]} for rule in LEFT if rule in lines]
+    # A changed library type comes first: Free Pascal kept the old one and cannot show the problem.
+    hidden = lambda row: RULES[row["rule"]][0] == "rtl"
+    rows.sort(key=lambda row: not hidden(row))
+    shown = rows[:MAX_LEFT]
+    result = {"places": shown, "why": {r: RULES[r][2] for r in dict.fromkeys(
+        row["rule"] for row in shown)}}
+    if len(rows) > MAX_LEFT:
+        result["not_listed"] = len(rows) - MAX_LEFT
+    return result, sorted({row["file"] for row in rows if hidden(row)})
 
 
 def report(project, relative):
