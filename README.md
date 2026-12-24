@@ -15,6 +15,9 @@ Abbrevia 3.05 is a real library from the Delphi 7 era. In Delphi 13 it builds fo
   checked in Delphi.
 - **An evaluation** with 20 cases, hidden tests, and results checked in Delphi 13.
 
+- **A demo with screens** in [demo](demo/README.md): a small shop system, migrated with the server and
+  tested by opening its screens in Delphi 13. The original passes 3 of 24 checks, the migrated one 24.
+
 **Status: early version.** On one real library, Claude did equally well with and without it. It has not
 been shown that Claude migrates better with the server, and there is only one run of each so far. See [Limits](#limits).
 

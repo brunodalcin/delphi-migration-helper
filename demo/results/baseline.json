@@ -1,0 +1,58 @@
+{
+ "Original32": {
+  "login": "entered: got \"False\", expected \"True\"",
+  "login-wrong": "pass",
+  "list": "codes: got \"1 108 0\", expected \"1 2 3 4 5 6\"",
+  "sort-name": "order: got \"0 1 108\", expected \"4 3 2 6 1 5\"",
+  "sort-price": "order: got \"1 0 108\", expected \"4 2 6 5 1 3\"",
+  "search": "found for PÃO: got \"\", expected \"1 6\"",
+  "search-long": "EAccessViolation: Access violation at address 00C99B1B in module 'Original32.exe' (offset 229B1B). Read of address 00000304",
+  "menu": "low stock: got \"1\", expected \"3 5\"",
+  "edit": "no product 6",
+  "new": "codes: got \"1 108 0 109\", expected \"1 2 3 4 5 6 7\"",
+  "numbers": "pass",
+  "sale": "grid: got \"⁯牦湡s|10|225179981368,53\", expected \"Pão francês|10|37,50\""
+ },
+ "Original64": {
+  "login": "entered: got \"False\", expected \"True\"",
+  "login-wrong": "pass",
+  "list": "codes: got \"1 108 0\", expected \"1 2 3 4 5 6\"",
+  "sort-name": "EAccessViolation: Access violation at address 0000000000B95470 in module 'Original64.exe' (offset 345470). Read of address FFFFFFFFCC3B42A8",
+  "sort-price": "EAccessViolation: Access violation at address 0000000000B95470 in module 'Original64.exe' (offset 345470). Read of address FFFFFFFFFD2B42A8",
+  "search": "found for PÃO: got \"\", expected \"1 6\"",
+  "search-long": "the program stopped with code 0xc0000005",
+  "menu": "low stock: got \"1\", expected \"3 5\"",
+  "edit": "no product 6",
+  "new": "the program stopped with code 0xc000041d",
+  "numbers": "the program stopped with code 0xc000041d",
+  "sale": "the program stopped with code 0xc000041d"
+ },
+ "Reference32": {
+  "login": "pass",
+  "login-wrong": "pass",
+  "list": "pass",
+  "sort-name": "pass",
+  "sort-price": "pass",
+  "search": "pass",
+  "search-long": "pass",
+  "menu": "pass",
+  "edit": "pass",
+  "new": "pass",
+  "numbers": "pass",
+  "sale": "pass"
+ },
+ "Reference64": {
+  "login": "pass",
+  "login-wrong": "pass",
+  "list": "pass",
+  "sort-name": "pass",
+  "sort-price": "pass",
+  "search": "pass",
+  "search-long": "pass",
+  "menu": "pass",
+  "edit": "pass",
+  "new": "pass",
+  "numbers": "pass",
+  "sale": "pass"
+ }
+}

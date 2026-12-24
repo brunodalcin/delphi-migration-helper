@@ -23,6 +23,8 @@ evals/stress/stress.py report
 delphi/generate.py --check
 evals/analyzer_check.py
 evals/charts.py --check
+demo/checks/judge.py logic demo/legacy/src --old
+demo/checks/judge.py logic demo/migrated/src
 """.strip().splitlines()
 
 

@@ -14,8 +14,10 @@ Dezembro de 2026. Estudo feito com Claude Opus 5.6, Free Pascal 3.2.2 e Delphi 1
 - **As 20 soluções de referência passam no Delphi 13,** em 32 e 64 bits.
 - **Em uma biblioteca real, deu empate.** O Claude migrou o núcleo do Abbrevia 3.05 com e sem o
   servidor, e os dois resultados passaram em 22 de 22 verificações, também no Delphi 13.
+- **Um sistema pequeno com telas foi migrado com o servidor** e passou em 24 de 24 testes no Delphi 13.
+  O original, que também compila, passa em 3. Os detalhes estão em [demo](../demo/README.md).
 - **Ainda não provamos** que o servidor faz o Claude migrar melhor, nem que isso vale para sistemas
-  com telas e banco de dados.
+  grandes, com muitas telas e banco de dados.
 
 ## O que está sendo feito
 
@@ -177,7 +179,8 @@ Um modelo maior ou treinado pode ir melhor.
 - **O isolamento dependeu de instrução.** Conferimos os registros e não achamos acesso aos testes.
 - **As 24 de 24 armadilhas apontadas por `analyze` não medem precisão.** As regras foram escritas
   por quem conhecia os casos e ajustadas depois de duas falhas.
-- **Telas, BDE, FireDAC e componentes de terceiros** não foram avaliados.
+- **Telas** só foram avaliadas em um sistema pequeno, que nós mesmos escrevemos.
+- **BDE, FireDAC e componentes de terceiros** não foram avaliados.
 
 Acertar 20 de 20 não significa que migrar um sistema real dessa forma seja seguro.
 
