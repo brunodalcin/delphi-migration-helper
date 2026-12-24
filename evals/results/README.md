@@ -27,3 +27,12 @@ These rules were written before the first run that counts.
 5. Both arms are published. With few runs per project, a difference between them is not evidence.
 6. PowerPDF and SysTools start from a copy with small mechanical changes, so that Free Pascal can build it, and
    the model also gets the Delphi 7 version. Both starting points keep their known scores: 10/28 and 11/44.
+
+### Added after the first Delphi build, before any second chance
+
+Delphi 13 refused some migrations that pass every check in Free Pascal. Rule 2 stands, and those runs count as
+failed. A person would now paste the message into Claude, so we measure that too:
+
+7. **Second chance.** Each run that Delphi refuses goes once to a new Sonnet session, in the same arm. It gets the
+   same task, its own code and the compiler messages, word for word. It does not get our opinion or the checks.
+8. The first score and the score after the second chance are always shown apart. There is no third chance.

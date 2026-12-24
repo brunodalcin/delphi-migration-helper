@@ -2,6 +2,7 @@
 
 python evals/harness.py run DIR [--model sonnet] [--arms with without] [--rounds 1] [--tasks NAME...]
 python evals/harness.py baseline [--json evals/results/baseline.json]
+python evals/harness.py fix DIR NEW_DIR evals/results/delphi-errors.json
 python evals/harness.py grade DIR [--json evals/results/freepascal.json]
 python evals/harness.py delphi DIR PROJECTS_DIR       write the projects for the Delphi IDE
 python evals/harness.py judge DIR PROJECTS_DIR [--json evals/results/delphi13.json]
@@ -252,6 +253,18 @@ class Shop:
                 for line in out.getvalue().splitlines() if re.match(r"win\d\d: ", line)}
 
 
+SECOND = """
+
+# Where it stands
+
+An earlier session did this migration in this folder, without Delphi. Delphi 13 does not build the result. It says:
+
+```
+{errors}
+```
+
+Correct the code so that it builds in Delphi 13 and still works. The same mistake may be in other places.
+"""
 LOCK = threading.RLock()
 TASKS = [Case(c, "pilot", s, h) for c, s, h in load_cases("pilot")]
 TASKS += [Case(c, "hard", s, h) for c, s, h in load_cases("hard")]
@@ -318,6 +331,36 @@ def run_all(args):
     jobs = [(n, a, t) for n in args.rounds for t in wanted for a in args.arms]
     with ThreadPoolExecutor(args.jobs) as pool:
         list(pool.map(one, jobs))
+
+
+def second_chance(args):
+    """Give runs that Delphi refused to a new session, with the messages of Delphi and nothing else."""
+    first, base = args.first.resolve(), args.dir.resolve()
+    claude = os.environ.get("CLAUDE") or shutil.which("claude")
+    if base.is_relative_to(REPO) or not claude:
+        sys.exit("DIR must be outside this repository, and CLAUDE must point to Claude Code")
+    if not (base / "server").exists():
+        shutil.copytree(first / "server", base / "server")
+
+    def one(item):
+        place, errors = item        # such as sonnet-with-1/systools
+        folder, log = base / place, base / f"{place}.jsonl"
+        for attempt in range(40):
+            if cases.finished(log):
+                break
+            if folder.exists():
+                shutil.rmtree(folder, onexc=lambda f, p, e: (os.chmod(p, 0o700), f(p)))
+            shutil.copytree(first / place, folder)
+            with (folder / "TASK.md").open("a", encoding="utf-8") as task:
+                task.write(SECOND.format(errors="\n".join(errors)))
+            cases.start(claude, base, folder.parent.name.split("-")[0], folder.parent.name.split("-")[1],
+                        folder, log, args.minutes)
+            if not cases.finished(log):
+                time.sleep(600)
+        print(f"{place}: done", flush=True)
+
+    with ThreadPoolExecutor(args.jobs) as pool:
+        list(pool.map(one, json.loads(args.errors.read_text("utf-8")).items()))
 
 
 def baseline(args):
@@ -466,6 +509,12 @@ if __name__ == "__main__":
     one.add_argument("--abbrevia", type=Path, default=REPO.parent / "abbrevia-piloto/without-1")
     one.add_argument("--jobs", type=int, default=8)
     one.add_argument("--minutes", type=int, default=90)
+    again = commands.add_parser("fix")
+    again.add_argument("first", type=Path)
+    again.add_argument("dir", type=Path)
+    again.add_argument("errors", type=Path)
+    again.add_argument("--jobs", type=int, default=8)
+    again.add_argument("--minutes", type=int, default=90)
     zero = commands.add_parser("baseline")
     zero.add_argument("--abbrevia", type=Path, default=REPO.parent / "abbrevia-piloto/without-1")
     zero.add_argument("--json", type=Path)
@@ -477,4 +526,4 @@ if __name__ == "__main__":
         two.add_argument("--json", type=Path)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    {"run": run_all, "baseline": baseline, "grade": grade_all, "delphi": make_projects, "judge": judge_all}[args.action](args)
+    {"run": run_all, "fix": second_chance, "baseline": baseline, "grade": grade_all, "delphi": make_projects, "judge": judge_all}[args.action](args)
