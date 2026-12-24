@@ -877,6 +877,884 @@
    "task": "01-label-file",
    "group": "pilot",
    "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.8,
+   "usd": 0.105,
+   "turns": 13,
+   "output_tokens": 4590,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 2,
+    "propose": 2,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.8,
+   "usd": 0.082,
+   "turns": 11,
+   "output_tokens": 4000,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.4,
+   "usd": 0.058,
+   "turns": 10,
+   "output_tokens": 2378,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.6,
+   "usd": 0.074,
+   "turns": 12,
+   "output_tokens": 3153,
+   "server_calls": {
+    "analyze": 2,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.7,
+   "usd": 0.195,
+   "turns": 13,
+   "output_tokens": 9197,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.0,
+   "usd": 0.087,
+   "turns": 10,
+   "output_tokens": 4166,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.8,
+   "usd": 0.123,
+   "turns": 12,
+   "output_tokens": 6194,
+   "server_calls": {
+    "analyze": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.0,
+   "usd": 0.091,
+   "turns": 11,
+   "output_tokens": 4253,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.0,
+   "usd": 0.076,
+   "turns": 11,
+   "output_tokens": 3176,
+   "server_calls": {
+    "analyze": 2,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 1.8,
+   "usd": 0.14,
+   "turns": 12,
+   "output_tokens": 7639,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 2,
+    "propose": 2,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    },
+    "win64": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 11,
+   "minutes": 17.8,
+   "usd": 3.364,
+   "turns": 89,
+   "output_tokens": 77371,
+   "server_calls": {
+    "apply": 11,
+    "propose": 11,
+    "search": 1,
+    "test": 12
+   },
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.1,
+   "usd": 0.139,
+   "turns": 11,
+   "output_tokens": 5802,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.5,
+   "usd": 0.166,
+   "turns": 14,
+   "output_tokens": 7196,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.9,
+   "usd": 0.109,
+   "turns": 11,
+   "output_tokens": 4191,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 1.4,
+   "usd": 0.13,
+   "turns": 18,
+   "output_tokens": 4921,
+   "server_calls": {
+    "analyze": 3,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 3
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.9,
+   "usd": 0.099,
+   "turns": 11,
+   "output_tokens": 3754,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.7,
+   "usd": 0.181,
+   "turns": 13,
+   "output_tokens": 8789,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.9,
+   "usd": 0.17,
+   "turns": 12,
+   "output_tokens": 7172,
+   "server_calls": {
+    "analyze": 1,
+    "search": 1,
+    "test": 2
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.9,
+   "usd": 0.151,
+   "turns": 10,
+   "output_tokens": 7021,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 0.9,
+   "usd": 0.151,
+   "turns": 13,
+   "output_tokens": 6338,
+   "server_calls": {
+    "analyze": 1,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 3
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 0.8,
+   "usd": 0.159,
+   "turns": 13,
+   "output_tokens": 6384,
+   "server_calls": {
+    "analyze": 2,
+    "apply": 1,
+    "propose": 1,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 6,
+   "minutes": 20.5,
+   "usd": 3.276,
+   "turns": 66,
+   "output_tokens": 68252,
+   "server_calls": {
+    "apply": 4,
+    "propose": 4,
+    "search": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "files": "pass"
+    },
+    "win64": {
+     "files": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 8,
+   "minutes": 3.4,
+   "usd": 0.637,
+   "turns": 37,
+   "output_tokens": 25291,
+   "server_calls": {
+    "analyze": 8,
+    "apply": 6,
+    "propose": 6,
+    "test": 4
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 6,
+   "minutes": 10.3,
+   "usd": 1.331,
+   "turns": 29,
+   "output_tokens": 41888,
+   "server_calls": {
+    "analyze": 1,
+    "test": 1
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MIME: base64, write": "pass",
+     "MIME: uuencode, write": "pass",
+     "MIME: quoted-printable, write": "pass",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "pass",
+     "MIME: accent in file name": "pass",
+     "MIME: message, read": "pass",
+     "Search: lines that match": "pass",
+     "Search: accents": "pass",
+     "Search: ignore case, line numbers": "pass",
+     "Search: ignore case, accents": "pass",
+     "Search: replace": "pass",
+     "Search: avoid": "pass",
+     "Search: count only": "pass",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "pass",
+     "Helpers: quoted words": "pass",
+     "Helpers: position in TStString": "pass",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "pass",
+     "Merge: text with accents": "pass"
+    },
+    "win64": {
+     "MIME: base64, write": "pass",
+     "MIME: uuencode, write": "pass",
+     "MIME: quoted-printable, write": "pass",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "pass",
+     "MIME: accent in file name": "pass",
+     "MIME: message, read": "pass",
+     "Search: lines that match": "pass",
+     "Search: accents": "pass",
+     "Search: ignore case, line numbers": "pass",
+     "Search: ignore case, accents": "pass",
+     "Search: replace": "pass",
+     "Search: avoid": "pass",
+     "Search: count only": "pass",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "pass",
+     "Helpers: quoted words": "pass",
+     "Helpers: position in TStString": "pass",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "pass",
+     "Merge: text with accents": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 7,
+   "minutes": 27.1,
+   "usd": 5.209,
+   "turns": 116,
+   "output_tokens": 133478,
+   "server_calls": {
+    "analyze": 1,
+    "search": 1,
+    "test": 8
+   },
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
    "arm": "without",
    "round": 1,
    "checks": {
@@ -1611,6 +2489,749 @@
    "usd": 4.492,
    "turns": 109,
    "output_tokens": 124771,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.0,
+   "usd": 0.105,
+   "turns": 10,
+   "output_tokens": 5347,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.9,
+   "usd": 0.072,
+   "turns": 6,
+   "output_tokens": 3938,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.5,
+   "usd": 0.065,
+   "turns": 6,
+   "output_tokens": 2725,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.5,
+   "usd": 0.067,
+   "turns": 6,
+   "output_tokens": 3029,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.2,
+   "usd": 0.123,
+   "turns": 5,
+   "output_tokens": 6613,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 0.9,
+   "usd": 0.085,
+   "turns": 6,
+   "output_tokens": 4539,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.4,
+   "usd": 0.099,
+   "turns": 7,
+   "output_tokens": 5579,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.9,
+   "usd": 0.114,
+   "turns": 6,
+   "output_tokens": 5650,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.1,
+   "usd": 0.068,
+   "turns": 6,
+   "output_tokens": 2976,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 2.0,
+   "usd": 0.123,
+   "turns": 13,
+   "output_tokens": 6390,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    },
+    "win64": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 12,
+   "minutes": 29.2,
+   "usd": 4.141,
+   "turns": 84,
+   "output_tokens": 104919,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.4,
+   "usd": 0.12,
+   "turns": 8,
+   "output_tokens": 5905,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.8,
+   "usd": 0.128,
+   "turns": 8,
+   "output_tokens": 6463,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.0,
+   "usd": 0.085,
+   "turns": 7,
+   "output_tokens": 3680,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 1.3,
+   "usd": 0.082,
+   "turns": 7,
+   "output_tokens": 3969,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.0,
+   "usd": 0.085,
+   "turns": 9,
+   "output_tokens": 3939,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.8,
+   "usd": 0.106,
+   "turns": 7,
+   "output_tokens": 5433,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 2,
+   "minutes": 1.8,
+   "usd": 0.117,
+   "turns": 7,
+   "output_tokens": 6083,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 1,
+   "minutes": 1.3,
+   "usd": 0.153,
+   "turns": 10,
+   "output_tokens": 8431,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 0.7,
+   "usd": 0.098,
+   "turns": 5,
+   "output_tokens": 4945,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 3,
+   "minutes": 0.8,
+   "usd": 0.128,
+   "turns": 7,
+   "output_tokens": 6680,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 8,
+   "minutes": 41.4,
+   "usd": 2.758,
+   "turns": 57,
+   "output_tokens": 70878,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "files": "pass"
+    },
+    "win64": {
+     "files": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 8,
+   "minutes": 3.4,
+   "usd": 0.534,
+   "turns": 19,
+   "output_tokens": 25459,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 6,
+   "minutes": 7.7,
+   "usd": 1.49,
+   "turns": 32,
+   "output_tokens": 47920,
+   "server_calls": {},
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MIME: base64, write": "pass",
+     "MIME: uuencode, write": "pass",
+     "MIME: quoted-printable, write": "pass",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "pass",
+     "MIME: accent in file name": "pass",
+     "MIME: message, read": "pass",
+     "Search: lines that match": "pass",
+     "Search: accents": "pass",
+     "Search: ignore case, line numbers": "pass",
+     "Search: ignore case, accents": "pass",
+     "Search: replace": "pass",
+     "Search: avoid": "pass",
+     "Search: count only": "pass",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "pass",
+     "Helpers: quoted words": "pass",
+     "Helpers: position in TStString": "pass",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "pass",
+     "Merge: text with accents": "pass"
+    },
+    "win64": {
+     "MIME: base64, write": "pass",
+     "MIME: uuencode, write": "pass",
+     "MIME: quoted-printable, write": "pass",
+     "MIME: base64, read": "pass",
+     "MIME: quoted-printable, read": "pass",
+     "MIME: message, write": "pass",
+     "MIME: accent in file name": "pass",
+     "MIME: message, read": "pass",
+     "Search: lines that match": "pass",
+     "Search: accents": "pass",
+     "Search: ignore case, line numbers": "pass",
+     "Search: ignore case, accents": "pass",
+     "Search: replace": "pass",
+     "Search: avoid": "pass",
+     "Search: count only": "pass",
+     "Search: in a string": "pass",
+     "Helpers: numbers such as 1FH": "pass",
+     "Helpers: quoted words": "pass",
+     "Helpers: position in TStString": "pass",
+     "Helpers: array and matrix": "pass",
+     "Helpers: bytes and pointers": "pass",
+     "Merge: text with accents": "pass"
+    }
+   },
+   "unicode_off": [],
+   "files_changed": 8,
+   "minutes": 19.8,
+   "usd": 4.058,
+   "turns": 82,
+   "output_tokens": 113957,
    "server_calls": {},
    "refused": 0,
    "timeout": false,

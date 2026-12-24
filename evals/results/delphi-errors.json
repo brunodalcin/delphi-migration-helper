@@ -1,0 +1,28 @@
+{
+ "sonnet-with-1/systools": [
+  "[dcc32 Error] StBase.pas(827): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(842): E2251 Ambiguous overloaded call to 'UpCase'"
+ ],
+ "sonnet-without-1/systools": [
+  "[dcc32 Error] StBase.pas(771): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(771): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(842): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(857): E2251 Ambiguous overloaded call to 'UpCase'"
+ ],
+ "sonnet-with-2/systools": [
+  "[dcc32 Error] StBase.pas(751): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(751): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(819): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(834): E2251 Ambiguous overloaded call to 'UpCase'"
+ ],
+ "sonnet-without-2/systools": [
+  "[dcc32 Error] StBase.pas(767): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(767): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(828): E2251 Ambiguous overloaded call to 'UpCase'",
+  "[dcc32 Error] StBase.pas(843): E2251 Ambiguous overloaded call to 'UpCase'"
+ ],
+ "sonnet-without-1/05-customer-record": [
+  "[dcc32 Error] CustomerRecord.pas(29): E2251 Ambiguous overloaded call to 'StrPLCopy'",
+  "[dcc32 Warning] CustomerRecord.pas(29): W1000 Symbol 'StrPLCopy' is deprecated: 'Moved to the AnsiStrings unit'"
+ ]
+}

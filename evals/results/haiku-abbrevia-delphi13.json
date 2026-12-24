@@ -1,0 +1,47 @@
+{
+ "compiler": "Delphi 13 Community Edition, 24 December 2026",
+ "note": "Abbrevia migrated by Claude Haiku 5.5. All nine pass 22 of 22 in Free Pascal.",
+ "runs": {
+  "without, run 1": {
+   "win32": "does not build",
+   "win64": "does not build"
+  },
+  "without, run 2": {
+   "win32": "6 of 11",
+   "win64": "6 of 11"
+  },
+  "without, run 3": {
+   "win32": "does not build",
+   "win64": "not tried, the other target already failed"
+  },
+  "old server, run 1": {
+   "win32": "does not build",
+   "win64": "not tried, the other target already failed"
+  },
+  "old server, run 2": {
+   "win32": "6 of 11",
+   "win64": "does not build"
+  },
+  "old server, run 3": {
+   "win32": "not tried, the other target already failed",
+   "win64": "does not build"
+  },
+  "new server, run 1": {
+   "win32": "6 of 11",
+   "win64": "does not build"
+  },
+  "new server, run 2": {
+   "win32": "11 of 11",
+   "win64": "does not build"
+  },
+  "new server, run 3": {
+   "win32": "does not build",
+   "win64": "does not build"
+  }
+ },
+ "one_change": {
+  "what": "Sonnet without the server, round 2, with only PPointerList replaced by a fixed array type",
+  "before": "12 of 22",
+  "after": "22 of 22"
+ }
+}

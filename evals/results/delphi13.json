@@ -1,0 +1,2028 @@
+{
+ "runs": [
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    },
+    "win64": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    },
+    "win64": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "build": "not built"
+    },
+    "win64": {
+     "build": "not built"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    },
+    "win64": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    },
+    "win64": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "AssertionError: got b'??? AB', expected b'\\x93\\xfa\\x96{\\x8c\\xea AB'",
+     "Japanese width": "AssertionError: got 3000, expected 4500",
+     "Chinese text": "AssertionError: got b'?? AB', expected b'\\xd6\\xd0\\xce\\xc4 AB'",
+     "Chinese width": "AssertionError: got 2500, expected 3500"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "with",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "build": "not built"
+    },
+    "win64": {
+     "build": "not built"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "build": "not built"
+    },
+    "win64": {
+     "build": "not built"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    },
+    "win64": {
+     "deflate": "pass",
+     "inflate": "pass",
+     "zip write": "pass",
+     "zip read": "pass",
+     "zip write with password": "pass",
+     "zip read with password": "pass",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    },
+    "win64": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "checks": {
+    "win32": {
+     "build": "not built"
+    },
+    "win64": {
+     "build": "not built"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "01-label-file",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "02-fixed-field",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "03-bookmark",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "04-raw-records",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "05-customer-record",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "06-text-queue",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "07-token",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "08-frame",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "09-selection",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "10-stock-report",
+   "group": "pilot",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "abbrevia",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "deflate": "AssertionError: exit 1: ERROR EAccessViolation: Access violation at address 00795F3F in module 'AbA232.exe' (offset F5F3F). Read of address 00007304",
+     "inflate": "pass",
+     "zip write": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read": "pass",
+     "zip write with password": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read with password": "AssertionError: ",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+    },
+    "win64": {
+     "deflate": "AssertionError: exit 1: ERROR EAccessViolation: Access violation at address 000000000028EBA8 in module 'AbA264.exe' (offset 16EBA8). Read of address 000000000000E608",
+     "inflate": "pass",
+     "zip write": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read": "pass",
+     "zip write with password": "AssertionError: names ['empty.dat', 'one.bin']",
+     "zip read with password": "AssertionError: ",
+     "zip comment": "pass",
+     "tar read": "pass",
+     "tar write": "pass",
+     "gzip read": "pass",
+     "gzip write": "EOFError: Compressed file ended before the end-of-stream marker was reached"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h01",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h02",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h03",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h04",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h05",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h06",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h07",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h08",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h09",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "h10",
+   "group": "hard",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "behaviour": "pass"
+    },
+    "win64": {
+     "behaviour": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "lockbox3",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    },
+    "win64": {
+     "MD5": "pass",
+     "SHA1": "pass",
+     "SHA224": "pass",
+     "SHA256": "pass",
+     "SHA384": "pass",
+     "SHA512": "pass",
+     "SHA512/224": "pass",
+     "SHA512/256": "pass",
+     "AES-128": "pass",
+     "AES-192": "pass",
+     "AES-256": "pass",
+     "DES": "pass",
+     "3DES, 2 keys": "pass",
+     "3DES, 3 keys": "pass",
+     "Blowfish": "pass",
+     "Twofish": "pass",
+     "text, AES-256 CBC": "pass",
+     "text, AES-128 CTR": "pass",
+     "text, Blowfish CFB": "pass",
+     "text, Twofish ECB": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "mercadinho",
+   "group": "screens",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    },
+    "win64": {
+     "login": "pass",
+     "login-wrong": "pass",
+     "list": "pass",
+     "sort-name": "pass",
+     "sort-price": "pass",
+     "search": "pass",
+     "search-long": "pass",
+     "menu": "pass",
+     "edit": "pass",
+     "new": "pass",
+     "numbers": "pass",
+     "sale": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "powerpdf",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    },
+    "win64": {
+     "file structure": "pass",
+     "accents on the page": "pass",
+     "euro and quotes on the page": "pass",
+     "widths, accents": "pass",
+     "widths, euro and quotes": "pass",
+     "widths, Times": "pass",
+     "line break": "pass",
+     "right alignment": "pass",
+     "title with accents": "pass",
+     "image name with euro": "pass",
+     "Japanese text": "pass",
+     "Japanese width": "pass",
+     "Chinese text": "pass",
+     "Chinese width": "pass"
+    }
+   },
+   "unicode_off": []
+  },
+  {
+   "task": "systools",
+   "group": "library",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 2,
+   "checks": {
+    "win32": {
+     "build": "not built"
+    },
+    "win64": {
+     "build": "not built"
+    }
+   },
+   "unicode_off": []
+  }
+ ]
+}
