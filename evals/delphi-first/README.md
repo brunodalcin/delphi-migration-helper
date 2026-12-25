@@ -42,6 +42,8 @@ We decided to add them up after seeing the data, and each used the server of its
 - **The two builds before the judge were thrown away.** Each time, Delphi skipped 2 of 256 projects without a message, and not the same
   ones. No test had run. `migrate.py` now builds the skipped ones again, in the same way for every arm.
 - **After the last code review, three small corrections** went into the frozen server. The same reviewer read them after the runs.
+- **The server changed once after this study:** one warning became faster, and is no longer lost when another routine uses the same
+  name. The findings of `across_units` on these 46 programs stay the same.
 - **The authors.** One saw the title of a commit that sums up the last study. Both used some kinds of problem that programs 01 to 30
   also have, which may favour the new warnings. They did not see each other's programs, and both chose a hotel and a school.
 - **One program, 45, can only be judged in Delphi.** One date in program 39 is valid until the end of 2030. No real Delphi 7 was used.

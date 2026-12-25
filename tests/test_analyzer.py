@@ -195,6 +195,11 @@ class NewerTrapsTest(unittest.TestCase):
          CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S) * SizeOf(Char)); MessageBox(0, Pointer(S), nil, 0); end;"),
         ("string-bytes", CRC + "var S: string; begin N := Length(S); X := CrcOf(Pointer(S), N); end;",
          CRC + "var S: string; begin N := Length(S) * SizeOf(Char); X := CrcOf(Pointer(S), N); end;"),
+        # The same name in another routine says nothing about this one, unless this one does not set it.
+        ("string-bytes", CRC + "procedure A; begin N := K * 2; end;\nprocedure B; var S: string; begin N := Length(S); X := CrcOf(Pointer(S), N); end;",
+         CRC + "procedure A; begin FSize := Length(S) * 2; end;\nprocedure B; var S: string; begin X := CrcOf(Pointer(S), FSize); end;"),
+        ("string-bytes", CRC + "var S: string; begin N := Length(S); X := CrcOf(Pointer(S), N); N := K * 2; end;",
+         CRC + "var S: string; begin if Wide then N := Length(S) * 2 else N := 0; N := N + 2; X := CrcOf(Pointer(S), N); end;"),
         ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
          "type TSlot = record\n  case Kind: TKind of\n    kCode: (Code: Integer);\n    kItem: (Item: TObject);\nend;"),
         ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
@@ -254,6 +259,14 @@ class NewerTrapsTest(unittest.TestCase):
         begin = time.time()
         analyze(unit + "implementation\nend.\n")
         self.assertLess(time.time() - begin, 10)
+
+    def test_thousands_of_calls_with_a_size(self):
+        routines = "".join(f"procedure P{n};\nvar S: string; N: Integer;\nbegin\n  N := Length(S){' * 2' * (n % 2)};\n  X := CrcOf(Pointer(S), N);\nend;\n\n"
+                           for n in range(3000))
+        begin = time.time()
+        found = across_units({Path("U.pas"): f"unit U;\ninterface\nimplementation\n{CRC}{routines}end."})
+        self.assertLess(time.time() - begin, 10)
+        self.assertEqual(1500, len(found[Path("U.pas")]))
 
     def test_headings_that_never_close(self):
         text = "unit U;\ninterface\n" + "procedure Foo(P: Pointer; A: Integer; B: string\n" * 120 + "implementation\nend."
