@@ -1,0 +1,3516 @@
+=== frame-tail trap unicode
+function Crc16_(const Buf; Len: Integer): Word;
+var
+  P: PByte;
+  I, J: Integer;
+begin
+  Result := $FFFF;
+  P := @Buf;
+  for I := 1 to Len do
+  begin
+    Result := Result xor P^;
+    for J := 1 to 8 do
+      if Odd(Result) then
+        Result := (Result shr 1) xor $A001
+      else
+        Result := Result shr 1;
+    Inc(P);
+  end;
+end;
+
+function CloseFrame_(const Cmd: string): string;
+begin
+  Result := Cmd + IntToHex(Crc16_(Cmd[1], Length(Cmd)), 4);
+end;
+
+function Check: Boolean;
+begin
+  Result := CloseFrame_('123456789') = '1234567894B37';
+end;
+=== save-ticket trap unicode
+procedure SaveTicket_(const FileName, Body: string);
+var
+  H: Integer;
+begin
+  H := FileCreate(FileName);
+  if H < 0 then
+    raise Exception.Create('Cannot create ' + FileName);
+  try
+    FileWrite(H, PChar(Body)^, Length(Body));
+  finally
+    FileClose(H);
+  end;
+end;
+
+function Check: Boolean;
+const
+  Want: array[0..4] of Byte = (84, 79, 84, 65, 76);
+var
+  F: TFileStream;
+  Got: array[0..7] of Byte;
+begin
+  SaveTicket_('ticket_b3.txt', 'TOTAL');
+  F := TFileStream.Create('ticket_b3.txt', fmOpenRead);
+  try
+    Result := (F.Size = 5) and (F.Read(Got, 8) = 5) and CompareMem(@Got, @Want, 5);
+  finally
+    F.Free;
+    DeleteFile('ticket_b3.txt');
+  end;
+end;
+=== whole-stream trap unicode
+type
+  TLoader_ = class
+  private
+    FText: string;
+  public
+    procedure Load(Source: TStream);
+    property Text: string read FText;
+  end;
+
+procedure TLoader_.Load(Source: TStream);
+begin
+  Source.Position := 0;
+  SetLength(FText, Source.Size);
+  if FText <> '' then
+    Source.ReadBuffer(FText[1], Source.Size);
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..5] of Byte = (90, 49, 50, 51, 13, 10);
+var
+  M: TMemoryStream;
+  L: TLoader_;
+begin
+  M := TMemoryStream.Create;
+  L := TLoader_.Create;
+  try
+    M.Write(Raw, SizeOf(Raw));
+    L.Load(M);
+    Result := L.Text = 'Z123'#13#10;
+  finally
+    L.Free;
+    M.Free;
+  end;
+end;
+=== bank-header trap unicode
+type
+  TRemessa_ = packed record
+    Banco: array[0..2] of Char;
+    Lote: array[0..3] of Char;
+    Tipo: Char;
+    Total: LongInt;
+  end;
+
+procedure WriteHeader_(Dest: TStream; const Banco, Lote: string; Total: LongInt);
+var
+  H: TRemessa_;
+  I: Integer;
+begin
+  for I := 0 to High(H.Banco) do
+    H.Banco[I] := Banco[I + 1];
+  for I := 0 to High(H.Lote) do
+    H.Lote[I] := Lote[I + 1];
+  H.Tipo := '0';
+  H.Total := Total;
+  Dest.WriteBuffer(H, SizeOf(H));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    WriteHeader_(M, '237', '0001', 9);
+    Result := (M.Size = 12) and (PByteArray(M.Memory)^[8] = 9);
+  finally
+    M.Free;
+  end;
+end;
+=== file-mark trap unicode
+const
+  Mark_: array[0..3] of Char = 'DBX1';
+
+function KnownFormat_(Buf: Pointer; Size: Integer): Boolean;
+begin
+  Result := (Size > SizeOf(Mark_)) and CompareMem(Buf, @Mark_, SizeOf(Mark_));
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..15] of Byte = (68, 66, 88, 49, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+begin
+  Result := KnownFormat_(@Raw, SizeOf(Raw));
+end;
+=== scale-lrc trap unicode
+type
+  TScale_ = class
+  protected
+    function Lrc(const Msg: string): Byte;
+  public
+    function Command(const Msg: string): string;
+  end;
+
+function TScale_.Lrc(const Msg: string): Byte;
+var
+  P: PByte;
+  N: Integer;
+begin
+  Result := 0;
+  P := PByte(PChar(Msg));
+  N := Length(Msg);
+  while N > 0 do
+  begin
+    Result := Result xor P^;
+    Inc(P);
+    Dec(N);
+  end;
+end;
+
+function TScale_.Command(const Msg: string): string;
+begin
+  Result := Msg + Chr(Lrc(Msg));
+end;
+
+function Check: Boolean;
+var
+  S: TScale_;
+begin
+  S := TScale_.Create;
+  try
+    Result := S.Command('ABC4') = 'ABC4' + Chr($74);
+  finally
+    S.Free;
+  end;
+end;
+=== dotted-line trap unicode
+function PriceLine_(const Item: string; Price: Currency; Cols: Integer): string;
+var
+  Value, Dots: string;
+begin
+  Value := IntToStr(Trunc(Price));
+  SetLength(Dots, Cols - Length(Item) - Length(Value));
+  FillChar(Dots[1], Length(Dots), '.');
+  Result := Item + Dots + Value;
+end;
+
+function Check: Boolean;
+begin
+  Result := PriceLine_('Cafe', 12, 12) = 'Cafe......12';
+end;
+=== fixed-slot trap unicode
+type
+  TSlot_ = record
+    Nome: array[0..7] of Char;
+    Qtd: Integer;
+    Resto: array[0..31] of Integer;
+  end;
+
+procedure FillSlot_(var Slot: TSlot_; const Nome: string; Qtd: Integer);
+begin
+  Slot.Qtd := Qtd;
+  StrPLCopy(Slot.Nome, Nome, SizeOf(Slot.Nome) - 1);
+end;
+
+function Check: Boolean;
+var
+  S: TSlot_;
+begin
+  FillSlot_(S, 'PARAFUSO SEXTAVADO', 7);
+  Result := (S.Qtd = 7) and (S.Nome = 'PARAFUS');
+end;
+=== name-pool trap unicode
+type
+  TNamePool_ = class
+  private
+    FData: array[0..255] of Byte;
+    FUsed: Integer;
+  public
+    function Keep(const S: string): PChar;
+  end;
+
+function TNamePool_.Keep(const S: string): PChar;
+begin
+  Result := PChar(@FData[FUsed]);
+  StrPCopy(Result, S);
+  Inc(FUsed, Length(S) + 1);
+end;
+
+function Check: Boolean;
+var
+  Pool: TNamePool_;
+  A, B: PChar;
+begin
+  Pool := TNamePool_.Create;
+  try
+    A := Pool.Keep('Norte');
+    B := Pool.Keep('Sul');
+    Result := (StrComp(A, 'Norte') = 0) and (StrComp(B, 'Sul') = 0);
+  finally
+    Pool.Free;
+  end;
+end;
+=== kernel-compare trap unicode
+function CompareNames_(A, B: PChar): Integer; stdcall; external 'kernel32.dll' name 'lstrcmpiA';
+
+function FindCode_(const List: array of string; const Code: string): Integer;
+begin
+  Result := High(List);
+  while (Result >= 0) and (CompareNames_(PChar(List[Result]), PChar(Code)) <> 0) do
+    Dec(Result);
+end;
+
+function Check: Boolean;
+begin
+  Result := FindCode_(['A10', 'A20', 'A30'], 'a10') = 0;
+end;
+=== turn-letters trap unicode
+function Turn_(const S: string; Offset: Integer): string;
+var
+  I: Integer;
+begin
+  Result := S;
+  for I := 1 to Length(Result) do
+    Result[I] := Chr(Ord(Result[I]) + Offset);
+end;
+
+function Hide_(const S: string): string;
+begin
+  Result := Turn_(S, 200);
+end;
+
+function Show_(const S: string): string;
+begin
+  Result := Turn_(S, 56);
+end;
+
+function Check: Boolean;
+begin
+  Result := Show_(Hide_('Senha123')) = 'Senha123';
+end;
+=== key-map trap unicode
+type
+  TKeyMap_ = array[Char] of Byte;
+
+var
+  Keys_: TKeyMap_;
+
+procedure StoreMap_(Dest: TStream);
+begin
+  Dest.WriteBuffer(Keys_, SizeOf(TKeyMap_));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  Keys_['A'] := 3;
+  M := TMemoryStream.Create;
+  try
+    StoreMap_(M);
+    Result := (M.Size = 256) and (PByteArray(M.Memory)^[65] = 3);
+  finally
+    M.Free;
+  end;
+end;
+=== short-name trap unicode
+type
+  TShort_ = string[20];
+
+function Widen_(const Name: TShort_): string;
+var
+  Z: TShort_;
+begin
+  Z := Name + #0;
+  Result := UpperCase(StrPas(PChar(@Z[1])));
+end;
+
+function Check: Boolean;
+begin
+  Result := Widen_('Bahia') = 'BAHIA';
+end;
+=== reply-text trap unicode
+function ReplyText_(Reply: TMemoryStream): string;
+begin
+  SetString(Result, PChar(Reply.Memory), Reply.Size);
+  Result := Trim(Result);
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..5] of Byte = (32, 79, 75, 55, 13, 10);
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    Result := ReplyText_(M) = 'OK7';
+  finally
+    M.Free;
+  end;
+end;
+=== count-lines trap unicode
+function CountLines_(const FileName: string): Integer;
+var
+  F: file of Char;
+  C: Char;
+begin
+  Result := 0;
+  AssignFile(F, FileName);
+  Reset(F);
+  try
+    while not Eof(F) do
+    begin
+      Read(F, C);
+      if C = #10 then
+        Inc(Result);
+    end;
+  finally
+    CloseFile(F);
+  end;
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..5] of Byte = (97, 10, 98, 10, 99, 10);
+var
+  F: TFileStream;
+begin
+  F := TFileStream.Create('lines_b3.txt', fmCreate);
+  try
+    F.WriteBuffer(Raw, SizeOf(Raw));
+  finally
+    F.Free;
+  end;
+  Result := CountLines_('lines_b3.txt') = 3;
+  DeleteFile('lines_b3.txt');
+end;
+=== next-field trap unicode
+function NextField_(Source: TStream): string;
+var
+  C: Char;
+begin
+  Result := '';
+  while (Source.Read(C, SizeOf(C)) = SizeOf(C)) and (C <> ';') do
+    Result := Result + C;
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..5] of Byte = (49, 48, 59, 50, 48, 59);
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    M.Position := 0;
+    Result := (NextField_(M) = '10') and (NextField_(M) = '20');
+  finally
+    M.Free;
+  end;
+end;
+=== image-sum trap unicode
+function SumBytes_(Image: TStream): Integer;
+var
+  Work: TStringStream;
+  S: string;
+  I: Integer;
+begin
+  Work := TStringStream.Create('');
+  try
+    Work.CopyFrom(Image, 0);
+    S := Work.DataString;
+  finally
+    Work.Free;
+  end;
+  Result := 0;
+  for I := 1 to Length(S) do
+    Inc(Result, Ord(S[I]));
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..3] of Byte = ($80, $99, $10, $42);
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    Result := SumBytes_(M) = $80 + $99 + $10 + $42;
+  finally
+    M.Free;
+  end;
+end;
+=== qr-field trap unicode
+function QrField_(const Id: string; const Value: WideString): string;
+var
+  Body: string;
+begin
+  Body := UTF8Encode(Value);
+  Result := Id + Format('%.2d', [Length(Body)]);
+end;
+
+function Check: Boolean;
+var
+  Cidade: WideString;
+begin
+  Cidade := 'Sao Paulo';
+  Cidade[2] := WideChar($E3);
+  Result := QrField_('60', Cidade) = '6010';
+end;
+=== join-args trap unicode
+function Join_(const Parts: array of const): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := Low(Parts) to High(Parts) do
+    case Parts[I].VType of
+      vtInteger: Result := Result + IntToStr(Parts[I].VInteger);
+      vtChar: Result := Result + string(Parts[I].VChar);
+      vtAnsiString: Result := Result + string(Parts[I].VAnsiString);
+    end;
+end;
+
+function Check: Boolean;
+var
+  Nome: string;
+begin
+  Nome := IntToStr(55) + 'x';
+  Result := Join_([Nome, 7]) = '55x7';
+end;
+=== sql-value trap unicode
+//uses: Variants
+function SqlValue_(const V: Variant): string;
+begin
+  case VarType(V) of
+    varEmpty, varNull: Result := 'NULL';
+    varString, varOleStr: Result := QuotedStr(VarToStr(V));
+  else
+    Result := VarToStr(V);
+  end;
+end;
+
+function Check: Boolean;
+var
+  Cidade: string;
+begin
+  Cidade := 'Rio';
+  Result := (SqlValue_(Cidade) = '''Rio''') and (SqlValue_(Null) = 'NULL') and (SqlValue_(12) = '12');
+end;
+=== copy-props trap unicode
+//uses: TypInfo
+type
+  TProduct_ = class(TPersistent)
+  private
+    FUnidade: Char;
+    FQtd: Integer;
+  published
+    property Unidade: Char read FUnidade write FUnidade;
+    property Qtd: Integer read FQtd write FQtd;
+  end;
+
+procedure CopyProps_(Source, Dest: TPersistent);
+const
+  Simple = [tkInteger, tkChar, tkEnumeration];
+var
+  List: PPropList;
+  I, N: Integer;
+begin
+  GetMem(List, GetTypeData(Source.ClassInfo)^.PropCount * SizeOf(Pointer));
+  try
+    N := GetPropList(Source.ClassInfo, Simple, List);
+    for I := 0 to N - 1 do
+      SetOrdProp(Dest, List^[I], GetOrdProp(Source, List^[I]));
+  finally
+    FreeMem(List);
+  end;
+end;
+
+function Check: Boolean;
+var
+  A, B: TProduct_;
+begin
+  A := TProduct_.Create;
+  B := TProduct_.Create;
+  try
+    A.Unidade := 'K';
+    A.Qtd := 5;
+    CopyProps_(A, B);
+    Result := (B.Unidade = 'K') and (B.Qtd = 5);
+  finally
+    A.Free;
+    B.Free;
+  end;
+end;
+=== to-wide trap unicode
+//uses: Windows
+function ToWide_(const S: string; CodePage: LongWord): WideString;
+var
+  N: Integer;
+begin
+  Result := '';
+  N := MultiByteToWideChar(CodePage, 0, PChar(S), Length(S), nil, 0);
+  if N > 0 then
+  begin
+    SetLength(Result, N);
+    MultiByteToWideChar(CodePage, 0, PChar(S), Length(S), PWideChar(Result), N);
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := ToWide_('Pedido', CP_ACP) = 'Pedido';
+end;
+=== dos-printer trap unicode
+//uses: Windows
+procedure PrintDos_(Lines: TStrings; const FileName: string);
+var
+  F: TextFile;
+  I: Integer;
+  S: string;
+begin
+  AssignFile(F, FileName);
+  Rewrite(F);
+  try
+    for I := 0 to Lines.Count - 1 do
+    begin
+      S := Lines[I];
+      CharToOem(PChar(S), PChar(S));
+      Writeln(F, S);
+    end;
+  finally
+    CloseFile(F);
+  end;
+end;
+
+function Check: Boolean;
+var
+  L: TStringList;
+begin
+  L := TStringList.Create;
+  try
+    L.Add('Total' + IntToStr(5));
+    PrintDos_(L, 'dos_b3.txt');
+    L.LoadFromFile('dos_b3.txt');
+    Result := L[0] = 'Total5';
+  finally
+    L.Free;
+    SysUtils.DeleteFile('dos_b3.txt');
+  end;
+end;
+=== run-tool trap unicode
+//uses: Windows
+function StartUpdater_: Integer;
+var
+  Start: TStartupInfo;
+  Info: TProcessInformation;
+begin
+  FillChar(Start, SizeOf(Start), 0);
+  Start.cb := SizeOf(Start);
+  Result := 0;
+  if CreateProcess(nil, 'nao_existe_b3.exe /silent', nil, nil, False, 0, nil, nil, Start, Info) then
+  begin
+    CloseHandle(Info.hThread);
+    CloseHandle(Info.hProcess);
+  end
+  else
+    Result := GetLastError;
+end;
+
+function Check: Boolean;
+begin
+  Result := StartUpdater_ = ERROR_FILE_NOT_FOUND;
+end;
+=== frame-size trap unicode
+function FrameSize_(const Frame: string): Integer;
+var
+  At: Integer;
+begin
+  Result := -1;
+  At := Pos(#2, Frame);
+  if At > 0 then
+    Result := PWord(@Frame[At + 1])^;
+end;
+
+function Check: Boolean;
+begin
+  Result := FrameSize_('**' + #2 + Chr($34) + Chr($12) + 'dados') = $1234;
+end;
+=== same-label trap unicode
+function SameLabel_(const A, B: string): Boolean;
+begin
+  Result := (Length(A) = Length(B)) and CompareMem(Pointer(A), Pointer(B), Length(A));
+end;
+
+function Check: Boolean;
+begin
+  Result := SameLabel_('LOTE-0001', 'LOTE-000' + IntToStr(1)) and not SameLabel_('LOTE-0001', 'LOTE-0002');
+end;
+=== escape-url trap unicode
+function EscapeUrl_(const S: string): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(S) do
+    if S[I] in ['A'..'Z', 'a'..'z', '0'..'9'] then
+      Result := Result + S[I]
+    else
+      Result := Result + '%' + IntToHex(Ord(S[I]), 2);
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..3] of Byte = (53, 128, 13, 10);
+var
+  M: TMemoryStream;
+  L: TStringList;
+begin
+  M := TMemoryStream.Create;
+  L := TStringList.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    M.Position := 0;
+    L.LoadFromStream(M);
+    Result := EscapeUrl_(L[0]) = '5%80';
+  finally
+    L.Free;
+    M.Free;
+  end;
+end;
+=== printer-codes trap unicode
+procedure SetColumns_(const Port: string; Cols: Byte);
+var
+  F: TextFile;
+begin
+  AssignFile(F, Port);
+  Rewrite(F);
+  Write(F, #27, 'Q', Chr(Cols));
+  CloseFile(F);
+end;
+
+function Check: Boolean;
+var
+  F: TFileStream;
+  Got: array[0..7] of Byte;
+begin
+  SetColumns_('port_b3.txt', 137);
+  F := TFileStream.Create('port_b3.txt', fmOpenRead);
+  try
+    Result := (F.Read(Got, 8) = 3) and (Got[0] = 27) and (Got[2] = 137);
+  finally
+    F.Free;
+    DeleteFile('port_b3.txt');
+  end;
+end;
+=== hex-to-text trap unicode
+function HexToText_(const Hex: string): string;
+begin
+  SetLength(Result, Length(Hex) div 2);
+  HexToBin(PChar(Hex), PChar(Result), Length(Result));
+end;
+
+function Check: Boolean;
+begin
+  Result := HexToText_('4F4B') = 'OK';
+end;
+=== put-char trap unicode
+type
+  TWriter_ = class
+  private
+    FCount: Integer;
+  public
+    procedure Put(C: Char); overload;
+    procedure Put(C: WideChar); overload;
+    property Count: Integer read FCount;
+  end;
+
+procedure TWriter_.Put(C: Char);
+begin
+  Inc(FCount);
+end;
+
+procedure TWriter_.Put(C: WideChar);
+begin
+  Inc(FCount, 2);
+end;
+
+function Check: Boolean;
+var
+  W: TWriter_;
+begin
+  W := TWriter_.Create;
+  try
+    W.Put('a');
+    W.Put(WideChar($E3));
+    Result := W.Count = 3;
+  finally
+    W.Free;
+  end;
+end;
+=== pack-number trap unicode
+function PackNumber_(Value: LongWord): string;
+begin
+  SetLength(Result, SizeOf(Value));
+  Move(Value, Result[1], SizeOf(Value));
+end;
+
+function Check: Boolean;
+begin
+  Result := PackNumber_($44434241) = 'ABCD';
+end;
+=== attach-data trap win64
+procedure Attach_(Owner: TComponent; Data: TObject);
+begin
+  Owner.Tag := Longint(Data);
+end;
+
+function Attached_(Owner: TComponent): TObject;
+begin
+  Result := TObject(Owner.Tag);
+end;
+
+function Check: Boolean;
+var
+  C: TComponent;
+begin
+  C := TComponent.Create(nil);
+  try
+    Attach_(C, TObject(Pointer(Fake)));
+    Result := Pointer(Attached_(C)) = Pointer(Fake);
+  finally
+    C.Free;
+  end;
+end;
+=== grid-cell trap win64
+type
+  TGridBuffer_ = class
+  private
+    FBase: Pointer;
+    FRowSize: Integer;
+  public
+    constructor Create(ABase: Pointer; ARowSize: Integer);
+    function Row(Index: Integer): Pointer;
+  end;
+
+constructor TGridBuffer_.Create(ABase: Pointer; ARowSize: Integer);
+begin
+  inherited Create;
+  FBase := ABase;
+  FRowSize := ARowSize;
+end;
+
+function TGridBuffer_.Row(Index: Integer): Pointer;
+begin
+  Result := Pointer(Integer(FBase) + Index * FRowSize);
+end;
+
+function Check: Boolean;
+var
+  G: TGridBuffer_;
+begin
+  G := TGridBuffer_.Create(Pointer(Fake), 8);
+  try
+    Result := G.Row(3) = Pointer(Fake + 24);
+  finally
+    G.Free;
+  end;
+end;
+=== used-slots trap win64
+function UsedSlots_(Slots: Pointer; Count: Integer): Integer;
+var
+  P: PInteger;
+begin
+  Result := 0;
+  P := Slots;
+  while Count > 0 do
+  begin
+    if P^ <> 0 then
+      Inc(Result);
+    Inc(P);
+    Dec(Count);
+  end;
+end;
+
+function Check: Boolean;
+var
+  Slots: array[0..3] of Pointer;
+begin
+  Slots[0] := Pointer(16);
+  Slots[1] := nil;
+  Slots[2] := Pointer(32);
+  Slots[3] := Pointer(48);
+  Result := UsedSlots_(@Slots, 4) = 3;
+end;
+=== remove-item trap win64
+type
+  TPack_ = class
+  private
+    FItems: array[0..15] of Pointer;
+    FCount: Integer;
+  public
+    procedure Add(Item: Pointer);
+    procedure Delete(Index: Integer);
+  end;
+
+procedure TPack_.Add(Item: Pointer);
+begin
+  FItems[FCount] := Item;
+  Inc(FCount);
+end;
+
+procedure TPack_.Delete(Index: Integer);
+begin
+  Dec(FCount);
+  if Index < FCount then
+    Move(FItems[Index + 1], FItems[Index], (FCount - Index) * 4);
+end;
+
+function Check: Boolean;
+var
+  P: TPack_;
+begin
+  P := TPack_.Create;
+  try
+    P.Add(Pointer(1));
+    P.Add(Pointer(2));
+    P.Add(Pointer(3));
+    P.Add(Pointer(4));
+    P.Delete(0);
+    Result := (P.FItems[0] = Pointer(2)) and (P.FItems[2] = Pointer(4));
+  finally
+    P.Free;
+  end;
+end;
+=== cache-record trap win64
+const
+  EntrySize_ = 12;
+
+type
+  TEntry_ = packed record
+    Code: Integer;
+    Owner: Pointer;
+    Quantity: Integer;
+  end;
+
+procedure SaveEntry_(Dest: TStream; const E: TEntry_);
+begin
+  Dest.WriteBuffer(E, EntrySize_);
+end;
+
+function LoadEntry_(Source: TStream; Index: Integer): TEntry_;
+begin
+  FillChar(Result, SizeOf(Result), 0);
+  Source.Position := Index * EntrySize_;
+  Source.ReadBuffer(Result, EntrySize_);
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+  E: TEntry_;
+begin
+  M := TMemoryStream.Create;
+  try
+    E.Code := 1;
+    E.Owner := nil;
+    E.Quantity := 77;
+    SaveEntry_(M, E);
+    E.Quantity := 78;
+    SaveEntry_(M, E);
+    Result := LoadEntry_(M, 1).Quantity = 78;
+  finally
+    M.Free;
+  end;
+end;
+=== read-weight trap win64
+type
+  TWeight_ = packed record
+    Code: Word;
+    Value: Extended;
+  end;
+
+function ReadWeight_(Source: TStream; Index: Integer): Double;
+var
+  W: TWeight_;
+begin
+  Source.Position := Index * SizeOf(W);
+  Source.ReadBuffer(W, SizeOf(W));
+  Result := W.Value;
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..23] of Byte = (1, 0, 0, 0, 0, 0, 0, 0, 0, $C0, $FF, $3F,
+    2, 0, 0, 0, 0, 0, 0, 0, 0, $A0, $00, $40);
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    Result := (ReadWeight_(M, 0) = 1.5) and (ReadWeight_(M, 1) = 2.5);
+  finally
+    M.Free;
+  end;
+end;
+=== split-share trap win64
+function Share_(Total: Int64; Part, Whole: Integer): Int64;
+var
+  E: Extended;
+begin
+  E := Total;
+  E := E * Part / Whole;
+  Result := Round(E);
+end;
+
+function Check: Boolean;
+var
+  N: Int64;
+begin
+  N := 9007199254740993;
+  Result := Share_(N, 1, 1) = N;
+end;
+=== high-bit trap win64
+function HighBit_(Value: LongWord): Integer;
+var
+  N: Integer;
+begin
+  N := -1;
+  if Value <> 0 then
+    asm
+      mov ecx, Value
+      bsr eax, ecx
+      mov N, eax
+    end;
+  Result := N;
+end;
+
+function Check: Boolean;
+begin
+  Result := (HighBit_(0) = -1) and (HighBit_($8000) = 15) and (HighBit_(6) = 2);
+end;
+=== mul-div trap win64
+function MulDiv_(Value, Num, Den: Integer): Integer; register;
+asm
+  imul edx
+  idiv ecx
+end;
+
+function Check: Boolean;
+begin
+  Result := (MulDiv_(100, 30, 12) = 250) and (MulDiv_(2000000000, 6, 8) = 1500000000);
+end;
+=== fill-long trap win64
+procedure FillLong_(var Dest; Count: Integer; Value: LongWord); register;
+asm
+  push edi
+  mov edi, eax
+  mov eax, ecx
+  mov ecx, edx
+  cld
+  rep stosd
+  pop edi
+end;
+
+function Check: Boolean;
+var
+  A: array[0..3] of LongWord;
+begin
+  FillLong_(A, 4, $FF00FF);
+  Result := (A[0] = $FF00FF) and (A[3] = $FF00FF);
+end;
+=== read-clock trap win64
+function Ticks_: Int64;
+asm
+  db $0F, $31
+end;
+
+function Check: Boolean;
+begin
+  Result := Ticks_ > 4294967296;
+end;
+=== queue-item trap win64
+//uses: Windows, Messages
+const
+  WM_ITEM_ = WM_USER + 71;
+
+procedure Send_(Thread: LongWord; Item: Pointer);
+begin
+  PostThreadMessage(Thread, WM_ITEM_, 0, Integer(Item));
+end;
+
+function Receive_: Pointer;
+var
+  M: TMsg;
+begin
+  Result := nil;
+  if PeekMessage(M, 0, WM_ITEM_, WM_ITEM_, PM_REMOVE) then
+    Result := Pointer(M.lParam);
+end;
+
+function Check: Boolean;
+begin
+  Receive_;
+  Send_(GetCurrentThreadId, Pointer(Fake));
+  Result := Receive_ = Pointer(Fake);
+end;
+=== resource-kinds trap win64
+//uses: Windows
+var
+  Seen_: Pointer;
+
+function OnKind_(Module: HMODULE; Kind: PChar; Owner: Longint): BOOL; stdcall;
+begin
+  Seen_ := Pointer(Owner);
+  Result := False;
+end;
+
+procedure ListKinds_(Owner: Pointer);
+begin
+  EnumResourceTypes(GetModuleHandle('kernel32.dll'), @OnKind_, Longint(Owner));
+end;
+
+function Check: Boolean;
+begin
+  ListKinds_(Pointer(Fake));
+  Result := Seen_ = Pointer(Fake);
+end;
+=== swap-current trap win64
+//uses: Windows
+var
+  Current_: Pointer;
+
+function Exchange_(Item: Pointer): Pointer;
+begin
+  Result := Pointer(InterlockedExchange(Integer(Current_), Integer(Item)));
+end;
+
+function Check: Boolean;
+begin
+  Exchange_(Pointer(Fake));
+  Result := Exchange_(nil) = Pointer(Fake);
+end;
+=== same-event trap win64
+type
+  TStep_ = procedure(Sender: TObject) of object;
+
+  TBar_ = class
+  public
+    procedure One(Sender: TObject);
+    procedure Two(Sender: TObject);
+  end;
+
+procedure TBar_.One(Sender: TObject);
+begin
+end;
+
+procedure TBar_.Two(Sender: TObject);
+begin
+end;
+
+function SameEvent_(const A, B: TStep_): Boolean;
+begin
+  Result := Int64(TMethod(A)) = Int64(TMethod(B));
+end;
+
+function Check: Boolean;
+var
+  X, Y: TBar_;
+begin
+  X := TBar_.Create;
+  Y := TBar_.Create;
+  try
+    Result := SameEvent_(X.One, X.One) and not SameEvent_(X.One, X.Two) and not SameEvent_(X.One, Y.One);
+  finally
+    X.Free;
+    Y.Free;
+  end;
+end;
+=== peek-field trap win64
+type
+  TPort_ = class
+  private
+    FHandle: Integer;
+  public
+    constructor Create(AHandle: Integer);
+  end;
+
+constructor TPort_.Create(AHandle: Integer);
+begin
+  inherited Create;
+  FHandle := AHandle;
+end;
+
+function PortHandle_(Port: TObject): Integer;
+begin
+  Result := PInteger(PAnsiChar(Port) + 4)^;
+end;
+
+function Check: Boolean;
+var
+  P: TPort_;
+begin
+  P := TPort_.Create(1234);
+  try
+    Result := PortHandle_(P) = 1234;
+  finally
+    P.Free;
+  end;
+end;
+=== sum-cells trap win64
+//uses: Variants
+function SumCells_(const Cells: Variant): Integer;
+var
+  P: PAnsiChar;
+  I: Integer;
+begin
+  Result := 0;
+  P := VarArrayLock(Cells);
+  try
+    for I := VarArrayLowBound(Cells, 1) to VarArrayHighBound(Cells, 1) do
+    begin
+      Inc(Result, TVarData(Pointer(P)^).VInteger);
+      Inc(P, 16);
+    end;
+  finally
+    VarArrayUnlock(Cells);
+  end;
+end;
+
+function Check: Boolean;
+var
+  V: Variant;
+  I: Integer;
+begin
+  V := VarArrayCreate([0, 2], varVariant);
+  for I := 0 to 2 do
+    V[I] := 100000 * (I + 1);
+  Result := SumCells_(V) = 600000;
+end;
+=== sort-codes trap win64
+procedure AddCode_(List: TList; Code: Integer);
+begin
+  List.Add(Ptr(Code));
+end;
+
+procedure SortCodes_(List: TList);
+
+  function Order(A, B: Pointer): Integer;
+  begin
+    Result := Integer(A) - Integer(B);
+  end;
+
+begin
+  List.Sort(@Order);
+end;
+
+function Check: Boolean;
+var
+  L: TList;
+begin
+  L := TList.Create;
+  try
+    AddCode_(L, 30);
+    AddCode_(L, 10);
+    AddCode_(L, 20);
+    SortCodes_(L);
+    Result := (Integer(L[0]) = 10) and (Integer(L[1]) = 20) and (Integer(L[2]) = 30);
+  finally
+    L.Free;
+  end;
+end;
+=== shared-array trap win64
+type
+  TIds_ = array of Integer;
+
+function IsShared_(const Ids: TIds_): Boolean;
+begin
+  Result := (Ids <> nil) and (PInteger(PAnsiChar(Pointer(Ids)) - 8)^ > 1);
+end;
+
+function Check: Boolean;
+var
+  A, B: TIds_;
+begin
+  SetLength(A, 5);
+  Result := not IsShared_(A);
+  B := A;
+  Result := Result and IsShared_(B);
+end;
+=== readable-page trap win64
+type
+  TPageInfo_ = packed record
+    BaseAddress: LongWord;
+    AllocationBase: LongWord;
+    AllocationProtect: LongWord;
+    RegionSize: LongWord;
+    State: LongWord;
+    Protect: LongWord;
+    Kind: LongWord;
+  end;
+
+function QueryPage_(Address: Pointer; var Info: TPageInfo_; Size: LongWord): LongWord; stdcall;
+  external 'kernel32.dll' name 'VirtualQuery';
+
+function IsReadable_(P: Pointer): Boolean;
+var
+  Info: TPageInfo_;
+begin
+  Result := (QueryPage_(P, Info, SizeOf(Info)) = SizeOf(Info)) and (Info.State = $1000) and
+    (Info.Protect and $101 = 0);
+end;
+
+function Check: Boolean;
+var
+  N: Integer;
+begin
+  N := 5;
+  Result := IsReadable_(@N) and not IsReadable_(nil);
+end;
+=== api-exists trap win64
+//uses: Windows
+function ApiExists_(const Dll, Name: string): Boolean;
+var
+  Lib: LongWord;
+begin
+  Lib := GetModuleHandle(PChar(Dll));
+  Result := (Lib <> 0) and (GetProcAddress(Lib, PChar(Name)) <> nil);
+end;
+
+function Check: Boolean;
+begin
+  Result := ApiExists_('kernel32.dll', 'GetTickCount') and not ApiExists_('kernel32.dll', 'NaoExiste');
+end;
+=== two-words trap win64
+type
+  TParts_ = record
+    Low, High: Word;
+  end;
+
+procedure Split_(Item: Pointer; var Parts: TParts_);
+begin
+  Parts.Low := LongRec(Item).Lo;
+  Parts.High := LongRec(Item).Hi;
+end;
+
+function Join_(const Parts: TParts_): Pointer;
+begin
+  Result := Pointer(Parts.High shl 16 or Parts.Low);
+end;
+
+function Check: Boolean;
+var
+  P: TParts_;
+begin
+  Split_(Pointer(Fake), P);
+  Result := Join_(P) = Pointer(Fake);
+end;
+=== log-line trap win64
+function LogLine_(Address: Pointer; const Text: string): string;
+begin
+  Result := Format('%p %s', [Address, Text]);
+end;
+
+function LogText_(const Line: string): string;
+begin
+  Result := Copy(Line, 10, MaxInt);
+end;
+
+function Check: Boolean;
+begin
+  Result := LogText_(LogLine_(Pointer(Fake), 'gravado')) = 'gravado';
+end;
+=== align-block trap win64
+function AlignBlock_(P: Pointer): Pointer;
+begin
+  Result := Pointer((Cardinal(P) + 15) and not 15);
+end;
+
+function Check: Boolean;
+begin
+  Result := AlignBlock_(Pointer(Fake)) = Pointer((Fake + 15) div 16 * 16);
+end;
+=== to-cents trap win64
+function ToCents_(Price: Double; Quantity: Integer): Integer;
+begin
+  Result := Round(Price * Quantity * 100);
+end;
+
+function Check: Boolean;
+begin
+  Result := (ToCents_(2.675, 1) = 267) and (ToCents_(1.5, 2) = 300);
+end;
+=== guarded-ratio trap win64
+function Ratio_(A, B: Double): Double;
+var
+  Saved: Word;
+begin
+  Saved := Get8087CW;
+  Set8087CW($1332);
+  try
+    try
+      Result := A / B;
+    except
+      on EZeroDivide do
+        Result := 0;
+    end;
+  finally
+    Set8087CW(Saved);
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := (Ratio_(9, 3) = 3) and (Ratio_(9, 0) = 0);
+end;
+=== block-count trap win64
+const
+{$IFDEF WIN32}
+  BlockSize_ = 1048576;
+{$ELSE}
+  BlockSize_ = 65520;
+{$ENDIF}
+
+function BlocksFor_(Size: Integer): Integer;
+begin
+  Result := (Size + BlockSize_ - 1) div BlockSize_;
+end;
+
+function Check: Boolean;
+begin
+  Result := (BlocksFor_(3000000) = 3) and (BlocksFor_(0) = 0);
+end;
+=== can-open trap win64
+//uses: Windows
+function CanOpen_(const Name: string): Boolean;
+var
+  H: THandle;
+begin
+  H := CreateFile(PChar(Name), GENERIC_READ, FILE_SHARE_READ, nil, OPEN_EXISTING, 0, 0);
+  Result := H <> $FFFFFFFF;
+  if Result then
+    CloseHandle(H);
+end;
+
+function Check: Boolean;
+begin
+  Result := not CanOpen_('nao_existe_b3.dat');
+end;
+=== has-files trap win64
+//uses: Windows
+function HasFiles_(const Mask: string): Boolean;
+var
+  Data: TWin32FindData;
+  Find: DWORD;
+begin
+  Find := FindFirstFile(PChar(Mask), Data);
+  Result := Find <> INVALID_HANDLE_VALUE;
+  if Result then
+    Windows.FindClose(Find);
+end;
+
+function Check: Boolean;
+begin
+  Result := HasFiles_('*.*') and not HasFiles_('nao_existe_b3.*');
+end;
+=== big-table trap win64
+type
+  PSlots_ = ^TSlots_;
+  TSlots_ = array[0..MaxInt div 4 - 1] of Pointer;
+
+function LastUsed_(Slots: PSlots_; Count: Integer): Integer;
+begin
+  Result := Count - 1;
+  while (Result >= 0) and (Slots^[Result] = nil) do
+    Dec(Result);
+end;
+
+function Check: Boolean;
+var
+  A: array[0..3] of Pointer;
+begin
+  FillChar(A, SizeOf(A), 0);
+  A[1] := @A;
+  Result := LastUsed_(@A, 4) = 1;
+end;
+=== wait-two trap win64
+//uses: Windows
+function WaitTwo_(First, Second: THandle): Integer;
+var
+  Handles: array[0..1] of LongWord;
+begin
+  Handles[0] := First;
+  Handles[1] := Second;
+  Result := WaitForMultipleObjects(2, @Handles, False, 0);
+end;
+
+function Check: Boolean;
+var
+  A, B: THandle;
+begin
+  A := CreateEvent(nil, True, False, nil);
+  B := CreateEvent(nil, True, True, nil);
+  Result := WaitTwo_(A, B) = WAIT_OBJECT_0 + 1;
+  CloseHandle(A);
+  CloseHandle(B);
+end;
+=== swap-cells trap win64
+type
+  TCell_ = record
+    case Integer of
+      0: (Link: Pointer);
+      1: (Number: Longint);
+  end;
+
+procedure SwapCells_(var A, B: TCell_);
+var
+  T: Longint;
+begin
+  T := A.Number;
+  A.Number := B.Number;
+  B.Number := T;
+end;
+
+function Check: Boolean;
+var
+  A, B: TCell_;
+begin
+  A.Link := Pointer(Fake);
+  B.Link := Pointer(16);
+  SwapCells_(A, B);
+  Result := (A.Link = Pointer(16)) and (B.Link = Pointer(Fake));
+end;
+=== object-key trap win64
+function KeyOf_(Item: TObject): Longint;
+var
+  Key: Longint absolute Item;
+begin
+  Result := Key;
+end;
+
+function ItemOf_(Key: Longint): TObject;
+begin
+  Result := nil;
+  Move(Key, Result, SizeOf(Key));
+end;
+
+function Check: Boolean;
+begin
+  Result := Pointer(ItemOf_(KeyOf_(TObject(Pointer(Fake))))) = Pointer(Fake);
+end;
+=== float-exponent trap win64
+type
+  PParts_ = ^TParts_;
+  TParts_ = packed record
+    Mantissa: Int64;
+    Exponent: Word;
+  end;
+
+function ExponentOf_(const Value: Extended): Integer;
+begin
+  Result := (PParts_(@Value)^.Exponent and $7FFF) - 16383;
+end;
+
+function Check: Boolean;
+begin
+  Result := (ExponentOf_(8) = 3) and (ExponentOf_(0.5) = -1);
+end;
+=== shared-block trap win64
+//uses: Windows
+type
+  TSharedBlock_ = class
+  private
+    FMap: THandle;
+    FData: PInteger;
+  public
+    constructor Create(const Name: string; Size: Integer);
+    destructor Destroy; override;
+    property Data: PInteger read FData;
+  end;
+
+constructor TSharedBlock_.Create(const Name: string; Size: Integer);
+begin
+  inherited Create;
+  FMap := CreateFileMapping($FFFFFFFF, nil, PAGE_READWRITE, 0, Size, PChar(Name));
+  if FMap <> 0 then
+    FData := MapViewOfFile(FMap, FILE_MAP_ALL_ACCESS, 0, 0, Size);
+end;
+
+destructor TSharedBlock_.Destroy;
+begin
+  if FData <> nil then
+    UnmapViewOfFile(FData);
+  if FMap <> 0 then
+    CloseHandle(FMap);
+  inherited Destroy;
+end;
+
+function Check: Boolean;
+var
+  B: TSharedBlock_;
+begin
+  B := TSharedBlock_.Create('b3_shared_block', 64);
+  try
+    Result := B.Data <> nil;
+    if Result then
+    begin
+      B.Data^ := 5;
+      Result := B.Data^ = 5;
+    end;
+  finally
+    B.Free;
+  end;
+end;
+=== next-record trap win64
+type
+  PSale_ = ^TSale_;
+  TSale_ = packed record
+    Code: Integer;
+    Total: Currency;
+  end;
+
+function TotalOf_(First: PSale_; Count: Integer): Currency;
+begin
+  Result := 0;
+  while Count > 0 do
+  begin
+    Result := Result + First^.Total;
+    Inc(Integer(First), SizeOf(TSale_));
+    Dec(Count);
+  end;
+end;
+
+function Check: Boolean;
+var
+  S: array[0..2] of TSale_;
+  I: Integer;
+begin
+  for I := 0 to 2 do
+    S[I].Total := I + 1.5;
+  Result := TotalOf_(@S, 3) = 7.5;
+end;
+=== where-am-i trap win64
+//uses: Windows
+function CodeAddress_(Thread: THandle): Pointer;
+var
+  Context: TContext;
+begin
+  FillChar(Context, SizeOf(Context), 0);
+  Context.ContextFlags := CONTEXT_CONTROL;
+  Result := nil;
+  if GetThreadContext(Thread, Context) then
+    Result := Pointer(Context.Eip);
+end;
+
+function Check: Boolean;
+begin
+  Result := CodeAddress_(GetCurrentThread) <> nil;
+end;
+=== read-other trap win64
+//uses: Windows
+function ReadOther_(Process: THandle; Address: Pointer; var Value: Integer): Boolean;
+var
+  Done: DWORD;
+begin
+  Result := ReadProcessMemory(Process, Address, @Value, SizeOf(Value), Done) and (Done = SizeOf(Value));
+end;
+
+function Check: Boolean;
+var
+  A, B: Integer;
+begin
+  A := 77;
+  B := 0;
+  Result := ReadOther_(GetCurrentProcess, @A, B) and (B = 77);
+end;
+=== rounded-buffer trap win64
+type
+  TBuffer_ = class(TMemoryStream)
+  protected
+    function Realloc(var NewCapacity: Longint): Pointer; override;
+  end;
+
+function TBuffer_.Realloc(var NewCapacity: Longint): Pointer;
+begin
+  if NewCapacity > 0 then
+    NewCapacity := (NewCapacity + 65535) and not 65535;
+  Result := inherited Realloc(NewCapacity);
+end;
+
+function Check: Boolean;
+var
+  B: TBuffer_;
+  N: Integer;
+begin
+  B := TBuffer_.Create;
+  try
+    N := 5;
+    B.WriteBuffer(N, SizeOf(N));
+    Result := (B.Size = 4) and (B.Capacity = 65536);
+  finally
+    B.Free;
+  end;
+end;
+=== open-token trap win64
+//uses: Windows
+function TokenOpens_: Boolean;
+var
+  Token: Cardinal;
+begin
+  Result := OpenProcessToken(GetCurrentProcess, TOKEN_QUERY, Token);
+  if Result then
+    CloseHandle(Token);
+end;
+
+function Check: Boolean;
+begin
+  Result := TokenOpens_;
+end;
+=== sql-number trap delphi
+function SqlNumber_(const Value: Double): string;
+var
+  Saved: Char;
+begin
+  Saved := DecimalSeparator;
+  DecimalSeparator := '.';
+  try
+    Result := FloatToStr(Value);
+  finally
+    DecimalSeparator := Saved;
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := SqlNumber_(12.5) = '12.5';
+end;
+=== long-date trap delphi
+function LongDate_(Date: TDateTime): string;
+var
+  Y, M, D: Word;
+begin
+  DecodeDate(Date, Y, M, D);
+  Result := IntToStr(D) + ' de ' + LongMonthNames[M] + ' de ' + IntToStr(Y);
+end;
+
+function Check: Boolean;
+var
+  S: string;
+begin
+  S := LongDate_(EncodeDate(2005, 3, 9));
+  Result := (Copy(S, 1, 5) = '9 de ') and (Copy(S, Length(S) - 7, 8) = ' de 2005');
+end;
+=== list-total trap delphi
+function ListTotal_(List: TList): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to List.Count - 1 do
+    Inc(Result, PInteger(List.List^[I])^);
+end;
+
+function Check: Boolean;
+var
+  L: TList;
+  A, B: Integer;
+begin
+  A := 4;
+  B := 5;
+  L := TList.Create;
+  try
+    L.Add(@A);
+    L.Add(@B);
+    Result := ListTotal_(L) = 9;
+  finally
+    L.Free;
+  end;
+end;
+=== average-price trap delphi
+function AveragePrice_(const Total, Quantity: Double): Double;
+begin
+  try
+    Result := Total / Quantity;
+  except
+    on EZeroDivide do
+      Result := 0;
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := (AveragePrice_(10, 4) = 2.5) and (AveragePrice_(10, 0) = 0);
+end;
+=== whole-units trap delphi
+function TryUnits_(const Value: Double; var Units: Int64): Boolean;
+begin
+  Result := True;
+  try
+    Units := Trunc(Value);
+  except
+    Result := False;
+  end;
+end;
+
+function Check: Boolean;
+var
+  N: Int64;
+begin
+  Result := TryUnits_(99.9, N) and (N = 99) and not TryUnits_(1E25, N);
+end;
+=== blocks-left trap delphi
+function BlocksLeft_(const Names: array of string): Integer;
+var
+  L: TStringList;
+  I, Before: Integer;
+begin
+  Before := AllocMemCount;
+  L := TStringList.Create;
+  for I := 0 to High(Names) do
+    L.AddObject(Names[I], TObject.Create);
+  L.Free;
+  Result := AllocMemCount - Before;
+end;
+
+function Check: Boolean;
+begin
+  Result := BlocksLeft_(['a', 'b', 'c']) = 3;
+end;
+=== text-of-code trap delphi
+function ToString(Code: Integer): string;
+begin
+  Result := Format('%.5d', [Code]);
+end;
+
+type
+  TOrder_ = class
+  private
+    FCode: Integer;
+  public
+    function Caption: string;
+  end;
+
+function TOrder_.Caption: string;
+begin
+  Result := 'Pedido ' + ToString(FCode);
+end;
+
+function Check: Boolean;
+var
+  O: TOrder_;
+begin
+  O := TOrder_.Create;
+  try
+    O.FCode := 42;
+    Result := O.Caption = 'Pedido 00042';
+  finally
+    O.Free;
+  end;
+end;
+=== error-trail trap delphi
+var
+  Trail_: TStringList;
+
+function StackTrace: string;
+begin
+  Result := Trail_.CommaText;
+end;
+
+type
+  EBusiness_ = class(Exception)
+  private
+    FWhere: string;
+  public
+    constructor Create(const Msg: string);
+    property Where: string read FWhere;
+  end;
+
+constructor EBusiness_.Create(const Msg: string);
+begin
+  inherited Create(Msg);
+  FWhere := StackTrace;
+end;
+
+function Check: Boolean;
+begin
+  Result := False;
+  Trail_ := TStringList.Create;
+  try
+    Trail_.Add('Abrir');
+    Trail_.Add('Gravar');
+    try
+      raise EBusiness_.Create('Saldo');
+    except
+      on E: EBusiness_ do
+        Result := E.Where = 'Abrir,Gravar';
+    end;
+  finally
+    Trail_.Free;
+  end;
+end;
+=== worker-flag trap delphi
+var
+  Finished: Boolean;
+
+type
+  TWorker_ = class(TThread)
+  protected
+    procedure Execute; override;
+  end;
+
+procedure TWorker_.Execute;
+begin
+  Sleep(1);
+  Finished := True;
+end;
+
+function Check: Boolean;
+var
+  W: TWorker_;
+begin
+  Finished := False;
+  W := TWorker_.Create(False);
+  W.WaitFor;
+  W.Free;
+  Result := Finished;
+end;
+=== tool-version trap delphi
+{$IFDEF VER130}
+const
+  PropSuffix_ = '5';
+{$ENDIF}
+{$IFDEF VER140}
+const
+  PropSuffix_ = '6';
+{$ENDIF}
+{$IFDEF VER150}
+const
+  PropSuffix_ = '7';
+{$ENDIF}
+
+function PackageName_(const Base: string): string;
+begin
+  Result := Base + PropSuffix_ + '0.bpl';
+end;
+
+function Check: Boolean;
+begin
+  Result := Length(PackageName_('Rel')) = 9;
+end;
+=== box-size trap delphi
+//uses: Types
+type
+  IBox_ = interface
+    ['{5B1F0E0A-7C0D-4B53-9F0B-2C1B8E0D7A11}']
+    procedure Measure(const Area: TRect);
+  end;
+
+  TBox_ = class(TObject, IInterface, IBox_)
+  private
+    FWidth, FHeight: Integer;
+  public
+    function QueryInterface(const IID: TGUID; out Obj): HResult; stdcall;
+    function _AddRef: Integer; stdcall;
+    function _Release: Integer; stdcall;
+    procedure Measure(const Area: TRect);
+    property AreaWidth: Integer read FWidth;
+    property AreaHeight: Integer read FHeight;
+  end;
+
+function TBox_.QueryInterface(const IID: TGUID; out Obj): HResult;
+begin
+  if GetInterface(IID, Obj) then
+    Result := 0
+  else
+    Result := HResult($80004002);
+end;
+
+function TBox_._AddRef: Integer;
+begin
+  Result := -1;
+end;
+
+function TBox_._Release: Integer;
+begin
+  Result := -1;
+end;
+
+procedure TBox_.Measure(const Area: TRect);
+var
+  Width, Height: Integer;
+  R: TRect;
+begin
+  R := Area;
+  Width := 0;
+  Height := 0;
+  with R do
+  begin
+    Width := Right - Left;
+    Height := Bottom - Top;
+  end;
+  FWidth := Width;
+  FHeight := Height;
+end;
+
+function Check: Boolean;
+var
+  B: TBox_;
+  I: IBox_;
+  R: TRect;
+begin
+  R.Left := 10;
+  R.Top := 5;
+  R.Right := 110;
+  R.Bottom := 45;
+  B := TBox_.Create;
+  try
+    I := B;
+    I.Measure(R);
+    I := nil;
+    Result := (B.AreaWidth = 100) and (B.AreaHeight = 40);
+  finally
+    B.Free;
+  end;
+end;
+=== empty-basket trap delphi
+type
+  TBasket_ = class
+  private
+    FLines: TStringList;
+    FEmpty: Boolean;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure Fill(const Items: string);
+    property Empty: Boolean read FEmpty;
+  end;
+
+constructor TBasket_.Create;
+begin
+  inherited Create;
+  FLines := TStringList.Create;
+end;
+
+destructor TBasket_.Destroy;
+begin
+  FLines.Free;
+  inherited Destroy;
+end;
+
+procedure TBasket_.Fill(const Items: string);
+var
+  IsEmpty: Boolean;
+begin
+  with FLines do
+  begin
+    CommaText := Items;
+    IsEmpty := Trim(Items) = '';
+    if not IsEmpty then
+      Sort;
+  end;
+  FEmpty := IsEmpty;
+end;
+
+function Check: Boolean;
+var
+  B: TBasket_;
+begin
+  B := TBasket_.Create;
+  try
+    B.Fill('b,a');
+    Result := not B.Empty and (B.FLines[0] = 'a');
+  finally
+    B.Free;
+  end;
+end;
+=== parser-options trap delphi
+type
+  TParser_ = class
+  private
+    Strict: Boolean;
+    FErrors: Integer;
+  public
+    constructor Create(AStrict: Boolean);
+    procedure Feed(const Text: string);
+    property Errors: Integer read FErrors;
+  end;
+
+constructor TParser_.Create(AStrict: Boolean);
+begin
+  inherited Create;
+  Strict := AStrict;
+end;
+
+procedure TParser_.Feed(const Text: string);
+begin
+  if Strict and (Trim(Text) <> Text) then
+    Inc(FErrors);
+end;
+
+function Check: Boolean;
+var
+  P: TParser_;
+begin
+  P := TParser_.Create(True);
+  try
+    P.Feed(' a');
+    P.Feed('b');
+    Result := P.Errors = 1;
+  finally
+    P.Free;
+  end;
+end;
+=== built-code trap delphi
+type
+  TStub_ = packed record
+    Load: Byte;
+    Value: Integer;
+    Return: Byte;
+  end;
+  PStub_ = ^TStub_;
+  TAnswer_ = function: Integer;
+
+function MakeStub_(Value: Integer): PStub_;
+begin
+  GetMem(Result, SizeOf(TStub_));
+  Result^.Load := $B8;
+  Result^.Value := Value;
+  Result^.Return := $C3;
+end;
+
+function Check: Boolean;
+var
+  P: PStub_;
+begin
+  P := MakeStub_(77);
+  try
+    Result := TAnswer_(P)() = 77;
+  finally
+    FreeMem(P);
+  end;
+end;
+=== map-address trap delphi
+function MapAddress_(Address: Pointer): Integer;
+begin
+  Result := Integer(Address) - $400000 - $1000;
+end;
+
+function Check: Boolean;
+begin
+  Result := MapAddress_(@MapAddress_) = Integer(PAnsiChar(@MapAddress_) - PAnsiChar(HInstance)) - $1000;
+end;
+=== compress-text trap delphi
+//uses: ZLib
+procedure Squeeze_(const Source: string; Dest: TStream);
+var
+  Data_: Pointer;
+  Size, Original: Integer;
+begin
+  Original := Length(Source) * SizeOf(Char);
+  CompressBuf(PChar(Source), Original, Data_, Size);
+  try
+    Dest.WriteBuffer(Original, SizeOf(Original));
+    Dest.WriteBuffer(Data_^, Size);
+  finally
+    FreeMem(Data_);
+  end;
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    Squeeze_(StringOfChar('x', 5000), M);
+    Result := M.Size < 500;
+  finally
+    M.Free;
+  end;
+end;
+=== stream-meter trap delphi
+//uses: ActiveX
+type
+  TMeterStream_ = class(TStreamAdapter)
+  private
+    FTotal: Integer;
+  public
+    function Read(pv: Pointer; cb: Longint; pcbRead: PLongint): HResult; override; stdcall;
+    property Total: Integer read FTotal;
+  end;
+
+function TMeterStream_.Read(pv: Pointer; cb: Longint; pcbRead: PLongint): HResult;
+begin
+  Inc(FTotal, cb);
+  Result := inherited Read(pv, cb, pcbRead);
+end;
+
+function Check: Boolean;
+var
+  Meter: TMeterStream_;
+  Stream: IStream;
+  Buf: array[0..3] of Byte;
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  M.Size := 10;
+  Meter := TMeterStream_.Create(M, soOwned);
+  Stream := Meter;
+  Stream.Read(@Buf, 4, nil);
+  Stream.Read(@Buf, 3, nil);
+  Result := Meter.Total = 7;
+end;
+=== class-bytes trap delphi
+function ClassBytes_(Item: TObject): Integer;
+begin
+  Result := PInteger(Ptr(Longint(Item.ClassType) - 40))^;
+end;
+
+function Check: Boolean;
+var
+  L: TList;
+begin
+  L := TList.Create;
+  try
+    Result := ClassBytes_(L) = L.InstanceSize;
+  finally
+    L.Free;
+  end;
+end;
+=== reuse-text trap delphi
+type
+  ILabel_ = interface
+    ['{0F8F9E52-3C0E-4B38-8D3D-6B1C1B1F7A22}']
+    function Render(const Value: string): string;
+  end;
+
+  TLabelMaker_ = class(TObject, IInterface, ILabel_)
+  private
+    FText: TStringStream;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    function QueryInterface(const IID: TGUID; out Obj): HResult; stdcall;
+    function _AddRef: Integer; stdcall;
+    function _Release: Integer; stdcall;
+    function Render(const Value: string): string;
+  end;
+
+constructor TLabelMaker_.Create;
+begin
+  inherited Create;
+  FText := TStringStream.Create('');
+end;
+
+destructor TLabelMaker_.Destroy;
+begin
+  FText.Free;
+  inherited Destroy;
+end;
+
+function TLabelMaker_.QueryInterface(const IID: TGUID; out Obj): HResult;
+begin
+  if GetInterface(IID, Obj) then
+    Result := 0
+  else
+    Result := HResult($80004002);
+end;
+
+function TLabelMaker_._AddRef: Integer;
+begin
+  Result := -1;
+end;
+
+function TLabelMaker_._Release: Integer;
+begin
+  Result := -1;
+end;
+
+function TLabelMaker_.Render(const Value: string): string;
+begin
+  FText.Position := 0;
+  FText.WriteString('[');
+  FText.WriteString(Value);
+  FText.WriteString(']');
+  Result := FText.DataString;
+end;
+
+function Check: Boolean;
+var
+  Maker: TLabelMaker_;
+begin
+  Maker := TLabelMaker_.Create;
+  try
+    Result := (Maker.Render('PARAFUSO') = '[PARAFUSO]') and (Maker.Render('RUELA') = '[RUELA]');
+  finally
+    Maker.Free;
+  end;
+end;
+=== code-list safe
+type
+  TCodes_ = class
+  private
+    FList: TList;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure Add(Code: Integer);
+    function Total: Integer;
+    function Position(Code: Integer): Integer;
+  end;
+
+constructor TCodes_.Create;
+begin
+  inherited Create;
+  FList := TList.Create;
+end;
+
+destructor TCodes_.Destroy;
+begin
+  FList.Free;
+  inherited Destroy;
+end;
+
+procedure TCodes_.Add(Code: Integer);
+begin
+  FList.Add(Pointer(Code));
+end;
+
+function TCodes_.Total: Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to FList.Count - 1 do
+    Inc(Result, Integer(FList[I]));
+end;
+
+function TCodes_.Position(Code: Integer): Integer;
+begin
+  Result := FList.IndexOf(Pointer(Code));
+end;
+
+function Check: Boolean;
+var
+  C: TCodes_;
+begin
+  C := TCodes_.Create;
+  try
+    C.Add(40);
+    C.Add(-5);
+    C.Add(7);
+    Result := (C.Total = 42) and (C.Position(-5) = 1);
+  finally
+    C.Free;
+  end;
+end;
+=== status-objects safe
+type
+  TStatus_ = (stOpen, stPaid, stCancelled);
+
+procedure AddOrder_(Orders: TStrings; const Number: string; Status: TStatus_);
+begin
+  Orders.AddObject(Number, TObject(Ord(Status)));
+end;
+
+function CountOf_(Orders: TStrings; Status: TStatus_): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to Orders.Count - 1 do
+    if TStatus_(Integer(Orders.Objects[I])) = Status then
+      Inc(Result);
+end;
+
+function Check: Boolean;
+var
+  L: TStringList;
+begin
+  L := TStringList.Create;
+  try
+    AddOrder_(L, '1', stPaid);
+    AddOrder_(L, '2', stOpen);
+    AddOrder_(L, '3', stPaid);
+    Result := (CountOf_(L, stPaid) = 2) and (CountOf_(L, stCancelled) = 0);
+  finally
+    L.Free;
+  end;
+end;
+=== used-bytes safe
+function UsedBytes_(First, Current: PAnsiChar): Integer;
+begin
+  Result := Integer(Current) - Integer(First);
+end;
+
+function Check: Boolean;
+begin
+  Result := UsedBytes_(PAnsiChar(Fake), PAnsiChar(Fake + 300)) = 300;
+end;
+=== is-aligned safe
+function IsAligned_(P: Pointer; Bytes: Integer): Boolean;
+begin
+  Result := Longint(P) and (Bytes - 1) = 0;
+end;
+
+function Check: Boolean;
+begin
+  Result := IsAligned_(Pointer(Fake div 8 * 8), 8) and not IsAligned_(Pointer(Fake div 8 * 8 + 2), 4);
+end;
+=== object-table safe
+type
+  TObjectTable_ = class
+  private
+    FSlots: array[0..30] of Pointer;
+    function SlotOf(Item: Pointer): Integer;
+  public
+    procedure Add(Item: Pointer);
+    function Has(Item: Pointer): Boolean;
+  end;
+
+function TObjectTable_.SlotOf(Item: Pointer): Integer;
+begin
+  Result := (Cardinal(Item) shr 3) mod 31;
+  while (FSlots[Result] <> nil) and (FSlots[Result] <> Item) do
+    Result := (Result + 1) mod 31;
+end;
+
+procedure TObjectTable_.Add(Item: Pointer);
+begin
+  FSlots[SlotOf(Item)] := Item;
+end;
+
+function TObjectTable_.Has(Item: Pointer): Boolean;
+begin
+  Result := FSlots[SlotOf(Item)] = Item;
+end;
+
+function Check: Boolean;
+var
+  T: TObjectTable_;
+begin
+  T := TObjectTable_.Create;
+  try
+    T.Add(Pointer(Fake));
+    T.Add(Pointer(Fake + 8 * 31));
+    Result := T.Has(Pointer(Fake)) and T.Has(Pointer(Fake + 8 * 31)) and not T.Has(Pointer(Fake + 8));
+  finally
+    T.Free;
+  end;
+end;
+=== line-start safe
+function LineStart_(Bits: Pointer; Line, Stride: Integer): Pointer;
+begin
+  Result := PAnsiChar(Bits) + Line * Stride;
+end;
+
+function Check: Boolean;
+begin
+  Result := LineStart_(Pointer(Fake), 2, -16) = Pointer(Fake - 32);
+end;
+=== next-block safe
+function NextBlock_(Block: Pointer; Size: Integer): Pointer;
+begin
+  Result := Pointer(NativeInt(Block) + Size);
+end;
+
+function Check: Boolean;
+begin
+  Result := NextBlock_(Pointer(Fake), 64) = Pointer(Fake + 64);
+end;
+=== linked-owner safe
+type
+  TNodeItem_ = class(TComponent)
+  public
+    procedure Link(Target: TObject);
+    function Target: TObject;
+  end;
+
+procedure TNodeItem_.Link(Target: TObject);
+begin
+  Tag := NativeInt(Target);
+end;
+
+function TNodeItem_.Target: TObject;
+begin
+  Result := TObject(Tag);
+end;
+
+function Check: Boolean;
+var
+  N: TNodeItem_;
+begin
+  N := TNodeItem_.Create(nil);
+  try
+    N.Link(TObject(Pointer(Fake)));
+    Result := Pointer(N.Target) = Pointer(Fake);
+  finally
+    N.Free;
+  end;
+end;
+=== pointer-stack safe
+type
+  PItems_ = ^TItems_;
+  TItems_ = array[0..1023] of Pointer;
+
+  TPointerStack_ = class
+  private
+    FItems: PItems_;
+    FCount, FSpace: Integer;
+  public
+    destructor Destroy; override;
+    procedure Push(Item: Pointer);
+    procedure DropFirst;
+    function Pop: Pointer;
+  end;
+
+destructor TPointerStack_.Destroy;
+begin
+  FreeMem(FItems);
+  inherited Destroy;
+end;
+
+procedure TPointerStack_.Push(Item: Pointer);
+begin
+  if FCount = FSpace then
+  begin
+    Inc(FSpace, 4);
+    ReallocMem(FItems, FSpace * SizeOf(Pointer));
+  end;
+  FItems^[FCount] := Item;
+  Inc(FCount);
+end;
+
+procedure TPointerStack_.DropFirst;
+begin
+  Dec(FCount);
+  Move(FItems^[1], FItems^[0], FCount * SizeOf(Pointer));
+end;
+
+function TPointerStack_.Pop: Pointer;
+begin
+  Dec(FCount);
+  Result := FItems^[FCount];
+end;
+
+function Check: Boolean;
+var
+  S: TPointerStack_;
+  I: Integer;
+begin
+  S := TPointerStack_.Create;
+  try
+    for I := 1 to 6 do
+      S.Push(Pointer(I));
+    S.Push(Pointer(Fake));
+    S.DropFirst;
+    Result := (S.Pop = Pointer(Fake)) and (S.Pop = Pointer(6)) and (S.FItems^[0] = Pointer(2));
+  finally
+    S.Free;
+  end;
+end;
+=== swap-bytes safe
+function SwapBytes_(Value: LongWord): LongWord;
+{$IFDEF WIN64}
+begin
+  Result := (Value shl 24) or ((Value and $FF00) shl 8) or ((Value shr 8) and $FF00) or (Value shr 24);
+end;
+{$ELSE}
+asm
+  bswap eax
+end;
+{$ENDIF}
+
+function Check: Boolean;
+begin
+  Result := SwapBytes_($11223344) = $44332211;
+end;
+=== file-size safe
+//uses: Windows
+function SizeOfFile_(const Name: string): Integer;
+var
+  H: THandle;
+begin
+  Result := -1;
+  H := CreateFile(PChar(Name), GENERIC_READ, FILE_SHARE_READ, nil, OPEN_EXISTING, 0, 0);
+  if H = INVALID_HANDLE_VALUE then
+    Exit;
+  Result := GetFileSize(H, nil);
+  CloseHandle(H);
+end;
+
+function Check: Boolean;
+begin
+  Result := (SizeOfFile_('nao_existe_b3.dat') = -1) and (SizeOfFile_(ParamStr(0)) > 0);
+end;
+=== try-open safe
+function TryOpen_(const Name: string): Boolean;
+var
+  H: Integer;
+begin
+  H := FileOpen(Name, fmOpenRead or fmShareDenyNone);
+  Result := H >= 0;
+  if Result then
+    FileClose(H);
+end;
+
+function Check: Boolean;
+begin
+  Result := TryOpen_(ParamStr(0)) and not TryOpen_('nao_existe_b3.dat');
+end;
+=== signal-number safe
+//uses: Windows
+type
+  TSignal_ = class
+  private
+    FEvent: Longint;
+  public
+    constructor Create;
+    destructor Destroy; override;
+    procedure Fire;
+    function Fired: Boolean;
+  end;
+
+constructor TSignal_.Create;
+begin
+  inherited Create;
+  FEvent := CreateEvent(nil, True, False, nil);
+end;
+
+destructor TSignal_.Destroy;
+begin
+  CloseHandle(FEvent);
+  inherited Destroy;
+end;
+
+procedure TSignal_.Fire;
+begin
+  SetEvent(FEvent);
+end;
+
+function TSignal_.Fired: Boolean;
+begin
+  Result := WaitForSingleObject(FEvent, 0) = WAIT_OBJECT_0;
+end;
+
+function Check: Boolean;
+var
+  S: TSignal_;
+begin
+  S := TSignal_.Create;
+  try
+    Result := not S.Fired;
+    S.Fire;
+    Result := Result and S.Fired;
+  finally
+    S.Free;
+  end;
+end;
+=== sale-record safe
+const
+  SaleSize_ = 16;
+
+type
+  TSaleRecord_ = packed record
+    Code: LongInt;
+    Quantity: SmallInt;
+    Kind: Word;
+    Total: Double;
+  end;
+
+procedure AppendSale_(Dest: TStream; const Sale: TSaleRecord_);
+begin
+  Dest.WriteBuffer(Sale, SaleSize_);
+end;
+
+function SaleTotal_(Source: TStream; Index: Integer): Double;
+var
+  Sale: TSaleRecord_;
+begin
+  Source.Position := Index * SaleSize_;
+  Source.ReadBuffer(Sale, SaleSize_);
+  Result := Sale.Total * Sale.Quantity;
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+  S: TSaleRecord_;
+begin
+  M := TMemoryStream.Create;
+  try
+    S.Code := 1;
+    S.Quantity := 2;
+    S.Kind := 0;
+    S.Total := 2.5;
+    AppendSale_(M, S);
+    S.Quantity := 3;
+    AppendSale_(M, S);
+    Result := (M.Size = 32) and (SaleTotal_(M, 1) = 7.5);
+  finally
+    M.Free;
+  end;
+end;
+=== shift-left safe
+procedure ShiftLeft_(var Values: array of Integer);
+begin
+  Move(Values[1], Values[0], High(Values) * 4);
+  Values[High(Values)] := 0;
+end;
+
+function Check: Boolean;
+var
+  A: array[0..3] of Integer;
+begin
+  A[0] := 1;
+  A[1] := 2;
+  A[2] := 3;
+  A[3] := 4;
+  ShiftLeft_(A);
+  Result := (A[0] = 2) and (A[2] = 4) and (A[3] = 0);
+end;
+=== sum-longs safe
+function SumLongs_(Data: Pointer; Count: Integer): Integer;
+var
+  P: PLongint;
+begin
+  Result := 0;
+  P := Data;
+  while Count > 0 do
+  begin
+    Inc(Result, P^);
+    Inc(P);
+    Dec(Count);
+  end;
+end;
+
+function Check: Boolean;
+var
+  A: array[0..2] of Longint;
+begin
+  A[0] := 100;
+  A[1] := -30;
+  A[2] := 5;
+  Result := SumLongs_(@A, 3) = 75;
+end;
+=== post-code safe
+//uses: Windows, Messages
+const
+  WM_SALE_ = WM_USER + 90;
+
+procedure Notify_(Code, Quantity: Integer);
+begin
+  PostThreadMessage(GetCurrentThreadId, WM_SALE_, Code, Longint(Quantity));
+end;
+
+function NextSale_(var Code, Quantity: Integer): Boolean;
+var
+  M: TMsg;
+begin
+  Result := PeekMessage(M, 0, WM_SALE_, WM_SALE_, PM_REMOVE);
+  if Result then
+  begin
+    Code := Integer(M.wParam);
+    Quantity := Integer(M.lParam);
+  end;
+end;
+
+function Check: Boolean;
+var
+  C, Q: Integer;
+begin
+  NextSale_(C, Q);
+  Notify_(15, -2);
+  Result := NextSale_(C, Q) and (C = 15) and (Q = -2);
+end;
+=== each-kind safe
+//uses: Windows
+function AddKind_(Module: HMODULE; Kind: PChar; List: LPARAM): BOOL; stdcall;
+begin
+  TList(List).Add(Kind);
+  Result := True;
+end;
+
+procedure KindsOf_(const Dll: string; List: TList);
+begin
+  EnumResourceTypes(GetModuleHandle(PChar(Dll)), @AddKind_, LPARAM(List));
+end;
+
+function Check: Boolean;
+var
+  L: TList;
+begin
+  L := TList.Create;
+  try
+    KindsOf_('kernel32.dll', L);
+    Result := L.IndexOf(Pointer(16)) >= 0;
+  finally
+    L.Free;
+  end;
+end;
+=== event-target safe
+type
+  TClick_ = procedure(Sender: TObject) of object;
+
+  TPanel_ = class
+  public
+    procedure First(Sender: TObject);
+    procedure Second(Sender: TObject);
+  end;
+
+procedure TPanel_.First(Sender: TObject);
+begin
+end;
+
+procedure TPanel_.Second(Sender: TObject);
+begin
+end;
+
+function SameClick_(const A, B: TClick_): Boolean;
+begin
+  Result := (TMethod(A).Code = TMethod(B).Code) and (TMethod(A).Data = TMethod(B).Data);
+end;
+
+function Check: Boolean;
+var
+  P: TPanel_;
+begin
+  P := TPanel_.Create;
+  try
+    Result := SameClick_(P.First, P.First) and not SameClick_(P.First, P.Second);
+  finally
+    P.Free;
+  end;
+end;
+=== count-links safe
+type
+  PLinks_ = ^TLinks_;
+  TLinks_ = array[0..MaxInt div SizeOf(Pointer) - 1] of Pointer;
+
+function CountLinks_(Links: PLinks_; Count: Integer): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to Count - 1 do
+    if Links^[I] <> nil then
+      Inc(Result);
+end;
+
+function Check: Boolean;
+var
+  A: array[0..3] of Pointer;
+begin
+  FillChar(A, SizeOf(A), 0);
+  A[0] := Pointer(Fake);
+  A[3] := Pointer(1);
+  Result := CountLinks_(@A, 4) = 2;
+end;
+=== common-area safe
+//uses: Windows
+function StoreShared_(const Name: string; Value: Integer): Integer;
+var
+  Map: THandle;
+  P: PInteger;
+begin
+  Result := 0;
+  Map := CreateFileMapping(INVALID_HANDLE_VALUE, nil, PAGE_READWRITE, 0, SizeOf(Integer), PChar(Name));
+  if Map = 0 then
+    Exit;
+  P := MapViewOfFile(Map, FILE_MAP_WRITE, 0, 0, 0);
+  if P <> nil then
+  begin
+    P^ := P^ + Value;
+    Result := P^;
+    UnmapViewOfFile(P);
+  end;
+  CloseHandle(Map);
+end;
+
+function Check: Boolean;
+begin
+  Result := StoreShared_('b3_common_area', 31) = 31;
+end;
+=== can-write safe
+//uses: Windows
+function CanWrite_(P: Pointer): Boolean;
+var
+  Info: TMemoryBasicInformation;
+begin
+  Result := (VirtualQuery(P, Info, SizeOf(Info)) = SizeOf(Info)) and (Info.State = MEM_COMMIT) and
+    (Info.Protect and (PAGE_READWRITE or PAGE_WRITECOPY) <> 0);
+end;
+
+function Check: Boolean;
+var
+  N: Integer;
+begin
+  N := 1;
+  Result := CanWrite_(@N) and not CanWrite_(nil);
+end;
+=== save-average safe
+procedure SaveAverage_(Dest: TStream; const Values: array of Double);
+var
+  Sum: Extended;
+  Average: Double;
+  I: Integer;
+begin
+  Sum := 0;
+  for I := 0 to High(Values) do
+    Sum := Sum + Values[I];
+  Average := Sum / Length(Values);
+  Dest.WriteBuffer(Average, SizeOf(Average));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    SaveAverage_(M, [1.5, 2.5, 3.5]);
+    Result := (M.Size = 8) and (PDouble(M.Memory)^ = 2.5);
+  finally
+    M.Free;
+  end;
+end;
+=== entry-chain safe
+type
+  PEntry_ = ^TEntry_;
+  TEntry_ = record
+    Next: PEntry_;
+    Value: Integer;
+  end;
+
+function Chain_(Pool: Pointer; Count: Integer): PEntry_;
+var
+  E: PEntry_;
+  I: Integer;
+begin
+  Result := nil;
+  E := Pool;
+  for I := 1 to Count do
+  begin
+    E^.Next := Result;
+    E^.Value := I * I;
+    Result := E;
+    Inc(E);
+  end;
+end;
+
+function Check: Boolean;
+var
+  Pool: Pointer;
+  E: PEntry_;
+  Sum: Integer;
+begin
+  Pool := AllocMem(5 * SizeOf(TEntry_));
+  try
+    Sum := 0;
+    E := Chain_(Pool, 5);
+    while E <> nil do
+    begin
+      Inc(Sum, E^.Value);
+      E := E^.Next;
+    end;
+    Result := Sum = 55;
+  finally
+    FreeMem(Pool);
+  end;
+end;
+=== modbus-value safe
+type
+  TRegister_ = packed record
+    case Integer of
+      0: (Bytes: array[0..3] of Byte);
+      1: (Number: Longint);
+      2: (Value: Single);
+      3: (Low, High: Word);
+  end;
+
+function ReadSingle_(High, Low: Word): Single;
+var
+  R: TRegister_;
+begin
+  R.High := High;
+  R.Low := Low;
+  Result := R.Value;
+end;
+
+function Check: Boolean;
+begin
+  Result := (ReadSingle_($4148, 0) = 12.5) and (ReadSingle_($C020, 0) = -2.5);
+end;
+=== show-address safe
+function ShowAddress_(P: Pointer): string;
+begin
+  Result := IntToHex(NativeUInt(P), SizeOf(P) * 2);
+end;
+
+function ParseAddress_(const S: string): Pointer;
+begin
+  Result := Pointer(NativeInt(StrToInt64('$' + S)));
+end;
+
+function Check: Boolean;
+begin
+  Result := ParseAddress_(ShowAddress_(Pointer(Fake))) = Pointer(Fake);
+end;
+=== sum-column safe
+//uses: Variants
+function SumColumn_(const Column: Variant): Integer;
+var
+  P: PInteger;
+  I: Integer;
+begin
+  Result := 0;
+  P := VarArrayLock(Column);
+  try
+    for I := VarArrayLowBound(Column, 1) to VarArrayHighBound(Column, 1) do
+    begin
+      Inc(Result, P^);
+      Inc(P);
+    end;
+  finally
+    VarArrayUnlock(Column);
+  end;
+end;
+
+function Check: Boolean;
+var
+  V: Variant;
+begin
+  V := VarArrayCreate([1, 3], varInteger);
+  V[1] := 10;
+  V[2] := 20;
+  V[3] := -5;
+  Result := SumColumn_(V) = 25;
+end;
+=== cents-of safe
+function CentsOf_(Value: Currency): Int64;
+begin
+  Result := Round(Value * 100);
+end;
+
+function Check: Boolean;
+begin
+  Result := (CentsOf_(19.99) = 1999) and (CentsOf_(-0.07) = -7);
+end;
+=== call-dynamic safe
+//uses: Windows
+type
+  TTickCount_ = function: DWORD; stdcall;
+
+function Load_(const Name: string): TTickCount_;
+var
+  Lib: HMODULE;
+begin
+  Result := nil;
+  Lib := GetModuleHandle('kernel32.dll');
+  if Lib <> 0 then
+    @Result := GetProcAddress(Lib, PChar(Name));
+end;
+
+function Check: Boolean;
+var
+  F: TTickCount_;
+begin
+  F := Load_('GetTickCount');
+  Result := Assigned(F) and (F() > 0) and not Assigned(Load_('NaoExiste'));
+end;
+=== copy-buffer safe
+function LastPart_(const S: string; Count: Integer): string;
+var
+  Buf: array[0..63] of Char;
+begin
+  Move(S[Length(S) - Count + 1], Buf, Count * SizeOf(Char));
+  Buf[Count] := #0;
+  Result := Buf;
+end;
+
+function Check: Boolean;
+begin
+  Result := LastPart_('Fatura 2005', 4) = '2005';
+end;
+=== send-frame safe
+procedure SendFrame_(Port: TStream; const Command: AnsiString);
+var
+  Frame: AnsiString;
+begin
+  Frame := #2 + Command + #3;
+  Port.WriteBuffer(Frame[1], Length(Frame));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    SendFrame_(M, 'P1');
+    Result := (M.Size = 4) and (PByteArray(M.Memory)^[2] = 49) and (PByteArray(M.Memory)^[3] = 3);
+  finally
+    M.Free;
+  end;
+end;
+=== only-digits safe
+function OnlyDigits_(const S: string): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(S) do
+    if S[I] in ['0'..'9'] then
+      Result := Result + S[I];
+end;
+
+function CheckDigit_(const S: string): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 1 to Length(S) do
+    Inc(Result, (Ord(S[I]) - Ord('0')) * (Length(S) + 2 - I));
+  Result := (Result * 10) mod 11 mod 10;
+end;
+
+function Check: Boolean;
+begin
+  Result := (OnlyDigits_('123.456.789-09') = '12345678909') and (CheckDigit_('123456789') = 0);
+end;
+=== cut-name safe
+type
+  TCustomer_ = record
+    Name: array[0..9] of Char;
+    Code: Integer;
+  end;
+
+procedure SetCustomer_(var C: TCustomer_; const Name: string; Code: Integer);
+begin
+  FillChar(C, SizeOf(C), 0);
+  C.Code := Code;
+  StrPLCopy(C.Name, Name, High(C.Name));
+end;
+
+function Check: Boolean;
+var
+  C: TCustomer_;
+begin
+  SetCustomer_(C, 'Comercial Paulista', 8);
+  Result := (string(C.Name) = 'Comercial') and (C.Code = 8);
+end;
+=== new-text safe
+function NewText_(const S: string): PChar;
+begin
+  GetMem(Result, (Length(S) + 1) * SizeOf(Char));
+  StrCopy(Result, PChar(S));
+end;
+
+function Check: Boolean;
+var
+  A, B: PChar;
+begin
+  A := NewText_('Rua das Flores, 100');
+  B := NewText_('Centro');
+  Result := (StrLen(A) = 19) and (StrComp(B, 'Centro') = 0);
+  FreeMem(A);
+  FreeMem(B);
+end;
+=== temp-folder safe
+//uses: Windows
+function TempFolder_: string;
+var
+  Buf: array[0..MAX_PATH] of Char;
+begin
+  SetString(Result, Buf, GetTempPath(Length(Buf), Buf));
+end;
+
+function Check: Boolean;
+begin
+  Result := DirectoryExists(TempFolder_) and (Pos(#0, TempFolder_) = 0);
+end;
+=== lot-header safe
+type
+  TLot_ = packed record
+    Mark: array[0..3] of AnsiChar;
+    Version: Byte;
+    Count: Word;
+  end;
+
+procedure WriteLot_(Dest: TStream; Count: Word);
+const
+  Mark: array[0..3] of AnsiChar = 'LOT1';
+var
+  L: TLot_;
+begin
+  Move(Mark, L.Mark, SizeOf(Mark));
+  L.Version := 1;
+  L.Count := Count;
+  Dest.WriteBuffer(L, SizeOf(L));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    WriteLot_(M, 300);
+    Result := (M.Size = 7) and (PByteArray(M.Memory)^[3] = 49) and (PWord(PAnsiChar(M.Memory) + 5)^ = 300);
+  finally
+    M.Free;
+  end;
+end;
+=== client-file safe
+type
+  TClient_ = packed record
+    Name: string[15];
+    Limit: Currency;
+  end;
+
+  TClientFile_ = file of TClient_;
+
+procedure Save_(const FileName, Name: string; Limit: Currency);
+var
+  F: TClientFile_;
+  C: TClient_;
+begin
+  FillChar(C, SizeOf(C), 0);
+  C.Name := Name;
+  C.Limit := Limit;
+  AssignFile(F, FileName);
+  Rewrite(F);
+  Write(F, C);
+  Write(F, C);
+  CloseFile(F);
+end;
+
+function Check: Boolean;
+var
+  F: TFileStream;
+begin
+  Save_('client_b3.dat', 'Joana', 150);
+  F := TFileStream.Create('client_b3.dat', fmOpenRead);
+  try
+    Result := F.Size = 48;
+  finally
+    F.Free;
+    DeleteFile('client_b3.dat');
+  end;
+end;
+=== dll-length safe
+function DllLength_(Text: PAnsiChar): Integer; stdcall; external 'kernel32.dll' name 'lstrlenA';
+
+function LengthInDll_(const S: string): Integer;
+var
+  Narrow: AnsiString;
+begin
+  Narrow := AnsiString(S);
+  Result := DllLength_(PAnsiChar(Narrow));
+end;
+
+function Check: Boolean;
+begin
+  Result := LengthInDll_('Duplicata') = 9;
+end;
+=== scramble safe
+function Scramble_(const S: string; Key: Byte): string;
+var
+  I: Integer;
+begin
+  Result := S;
+  for I := 1 to Length(Result) do
+    Result[I] := Chr(Ord(Result[I]) xor Key);
+end;
+
+function Check: Boolean;
+begin
+  Result := (Scramble_('Senha', 37) <> 'Senha') and (Scramble_(Scramble_('Senha', 37), 37) = 'Senha');
+end;
+=== write-log safe
+procedure Append_(const FileName, Line: string);
+var
+  F: TextFile;
+begin
+  AssignFile(F, FileName);
+  if FileExists(FileName) then
+    Append(F)
+  else
+    Rewrite(F);
+  Writeln(F, Line);
+  CloseFile(F);
+end;
+
+function Check: Boolean;
+var
+  F: TFileStream;
+begin
+  Append_('log_b3.txt', 'inicio');
+  Append_('log_b3.txt', 'fim');
+  F := TFileStream.Create('log_b3.txt', fmOpenRead);
+  try
+    Result := F.Size = 13;
+  finally
+    F.Free;
+    DeleteFile('log_b3.txt');
+  end;
+end;
+=== field-text safe
+//uses: Variants
+function FieldText_(const V: Variant): string;
+begin
+  if VarIsNull(V) then
+    Result := 'null'
+  else if VarIsStr(V) then
+    Result := '"' + VarToStr(V) + '"'
+  else
+    Result := VarToStr(V);
+end;
+
+function Check: Boolean;
+var
+  S: string;
+begin
+  S := 'Rio';
+  Result := (FieldText_(S) = '"Rio"') and (FieldText_(Null) = 'null') and (FieldText_(3) = '3');
+end;
+=== letter-count safe
+function MostUsed_(const S: string): Char;
+var
+  Count: array[Char] of Integer;
+  C: Char;
+  I: Integer;
+begin
+  FillChar(Count, SizeOf(Count), 0);
+  for I := 1 to Length(S) do
+    Inc(Count[S[I]]);
+  Result := #0;
+  for C := 'a' to 'z' do
+    if Count[C] > Count[Result] then
+      Result := C;
+end;
+
+function Check: Boolean;
+begin
+  Result := MostUsed_('banana') = 'a';
+end;
+=== per-box safe
+function PerBox_(Total, Boxes: Integer): Integer;
+begin
+  try
+    Result := Total div Boxes;
+  except
+    on EDivByZero do
+      Result := -1;
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := (PerBox_(10, 3) = 3) and (PerBox_(10, 0) = -1);
+end;
+=== parse-price safe
+function ParsePrice_(const S: string): Double;
+var
+  Settings: TFormatSettings;
+begin
+  FillChar(Settings, SizeOf(Settings), 0);
+  Settings.DecimalSeparator := '.';
+  Settings.ThousandSeparator := ',';
+  Result := StrToFloat(S, Settings);
+end;
+
+function Check: Boolean;
+begin
+  Result := ParsePrice_('12.75') = 12.75;
+end;
+=== order-text safe
+type
+  TOrderBase_ = class
+  private
+    FNumber: Integer;
+  public
+    function ToString: string;
+  end;
+
+function TOrderBase_.ToString: string;
+begin
+  Result := 'Pedido ' + IntToStr(FNumber);
+end;
+
+function Check: Boolean;
+var
+  O: TOrderBase_;
+begin
+  O := TOrderBase_.Create;
+  try
+    O.FNumber := 12;
+    Result := O.ToString = 'Pedido 12';
+  finally
+    O.Free;
+  end;
+end;
+=== inner-box safe
+//uses: Types
+function InnerBox_(const Box: TRect; Margin: Integer): TRect;
+var
+  W, H: Integer;
+begin
+  Result := Box;
+  with Result do
+  begin
+    W := Right - Left;
+    H := Bottom - Top;
+    if (W > 2 * Margin) and (H > 2 * Margin) then
+    begin
+      Inc(Left, Margin);
+      Inc(Top, Margin);
+      Dec(Right, Margin);
+      Dec(Bottom, Margin);
+    end;
+  end;
+end;
+
+function Check: Boolean;
+var
+  R: TRect;
+begin
+  R.Left := 0;
+  R.Top := 0;
+  R.Right := 100;
+  R.Bottom := 50;
+  R := InnerBox_(R, 5);
+  Result := (R.Left = 5) and (R.Right = 95) and (R.Bottom = 45);
+end;
+=== list-pointers safe
+function FirstNil_(List: TList): Integer;
+begin
+  Result := 0;
+  while (Result < List.Count) and (List.List[Result] <> nil) do
+    Inc(Result);
+end;
+
+function Check: Boolean;
+var
+  L: TList;
+begin
+  L := TList.Create;
+  try
+    L.Add(L);
+    L.Add(nil);
+    Result := FirstNil_(L) = 1;
+  finally
+    L.Free;
+  end;
+end;
+=== counting-stream safe
+type
+  TCounter_ = class(TStream)
+  private
+    FPos, FTotal: Longint;
+  public
+    function Read(var Buffer; Count: Longint): Longint; override;
+    function Write(const Buffer; Count: Longint): Longint; override;
+    function Seek(Offset: Longint; Origin: Word): Longint; override;
+  end;
+
+function TCounter_.Read(var Buffer; Count: Longint): Longint;
+begin
+  Result := 0;
+end;
+
+function TCounter_.Write(const Buffer; Count: Longint): Longint;
+begin
+  Inc(FPos, Count);
+  if FPos > FTotal then
+    FTotal := FPos;
+  Result := Count;
+end;
+
+function TCounter_.Seek(Offset: Longint; Origin: Word): Longint;
+begin
+  case Origin of
+    soFromBeginning: FPos := Offset;
+    soFromCurrent: Inc(FPos, Offset);
+    soFromEnd: FPos := FTotal + Offset;
+  end;
+  Result := FPos;
+end;
+
+function Check: Boolean;
+var
+  C: TCounter_;
+  D: Double;
+begin
+  C := TCounter_.Create;
+  try
+    D := 1;
+    C.WriteBuffer(D, SizeOf(D));
+    C.Position := 4;
+    C.WriteBuffer(D, SizeOf(D));
+    Result := (C.Size = 12) and (C.Position = 12);
+  finally
+    C.Free;
+  end;
+end;
+=== strict-division safe
+//uses: Math
+function Divide_(const A, B: Double): Double;
+var
+  Saved: TFPUExceptionMask;
+begin
+  Saved := SetExceptionMask([exDenormalized, exUnderflow, exPrecision]);
+  try
+    try
+      Result := A / B;
+    except
+      on EMathError do
+        Result := 0;
+    end;
+  finally
+    SetExceptionMask(Saved);
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := (Divide_(1, 4) = 0.25) and (Divide_(1, 0) = 0);
+end;
+=== free-node safe
+type
+  PNode_ = ^TNode_;
+  TNode_ = record
+    Next: PNode_;
+    Data: Pointer;
+  end;
+
+procedure ClearNodes_(var First: PNode_);
+var
+  N: PNode_;
+begin
+  while First <> nil do
+  begin
+    N := First;
+    First := N^.Next;
+    FreeAndNil(N^.Data);
+    Dispose(N);
+  end;
+end;
+
+function Check: Boolean;
+var
+  N: PNode_;
+begin
+  New(N);
+  N^.Next := nil;
+  N^.Data := TStringList.Create;
+  ClearNodes_(N);
+  Result := N = nil;
+end;
