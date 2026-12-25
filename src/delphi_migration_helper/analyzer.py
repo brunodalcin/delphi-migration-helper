@@ -777,9 +777,9 @@ def library_traps(code, types, add, scan):
     """Changes in the library of Delphi that compile, learned from the programs 01 to 30 of evals/blind."""
     kind = lambda name, match: types.of(name, match.start())
     for match in re.finditer(r"\bclass\s*\(\s*T(?:Custom)?(?:Memory|String|Bytes)Stream\s*\)(.*?)\bend\s*;", code, re.I | re.S):
-        # Someone who overrides the new version too knows about it.
-        if not re.search(r"\bfunction\s+(?:Read|Write)\s*\([^)]*:\s*(?:NativeInt|TNativeCount)\s*\)", match[1], re.I):
-            for method in re.finditer(r"\bfunction\s+(?:Read|Write)\s*\([^)]*:\s*(?:Longint|Integer)\s*\)[^;]*;\s*override\b", match[1], re.I):
+        for method in re.finditer(r"\bfunction\s+(Read|Write)\s*\([^()]*:\s*(?:Longint|Integer)\s*\)[^;]*;\s*override\b", match[1], re.I):
+            # Someone who overrides the new version too knows about it.
+            if not re.search(rf"\bfunction\s+{method[1]}\s*\([^()]*:\s*(?:NativeInt|TNativeCount)\s*\)", match[1], re.I):
                 add("stream-override", match.start(1) + method.start())
     own = lambda name: re.search(rf"\b(?:function|procedure|property)\s+(?:\w+\s*\.\s*)?{name}\b|\b{name}\s*(?:,\s*\w+\s*)*:(?!=)", code, re.I)
     for kinds, members in MEMBERS_NOW.items():
@@ -841,8 +841,8 @@ def library_across(codes, uses, shared, found):
                 choices.setdefault(name, set()).add(at)
     # A Variant keeps the kind of the number, and code that asks for varInteger does not know varInt64.
     # Routines of the project that take the address of bytes and their number.
-    takers = {m[1].lower() for m in re.finditer(r"\b(?:function|procedure)\s+(?:\w+\s*\.\s*)?(\w+)\s*\([^)]*:\s*(?:Pointer|PByte|PByteArray)\b[^)]*;"
-                                                r"[^)]*:\s*(?:Integer|Longint|Cardinal|LongWord|DWORD|Int64)\b[^)]*\)(?![^;]*;[^;]*\bexternal\b)", everywhere, re.I)}
+    takers = {m[1].lower() for m in re.finditer(r"\b(?:function|procedure)\s+(?:\w+\s*\.\s*)?(\w+)\s*\([^()]*:\s*(?:Pointer|PByte|PByteArray)\b[^()]*;"
+                                                r"[^()]*:\s*(?:Integer|Longint|Cardinal|LongWord|DWORD|Int64)\b[^()]*\)(?![^;]*;[^;]*\bexternal\b)", everywhere, re.I)}
     knows = re.search(r"\bvarInt64\b|\bVarIsNumeric\b|\bVarIsOrdinal\b", everywhere, re.I)
     for match in () if knows else re.finditer(r"\b(?:function|procedure)\s+(?:\w+\s*\.\s*)?(\w+)\s*\(([^)]*:\s*Variant\b[^)]*)\)", everywhere, re.I):
         spread = [part for part in match[2].split(";") for _ in part.split(":")[0].split(",")]
@@ -857,7 +857,8 @@ def library_across(codes, uses, shared, found):
     for full, code in codes.items():
         types = None
         for match, parts in calls(code, r"\b(?:" + "|".join(map(re.escape, takers)) + ")") if takers else ():
-            if len(parts) > 1 and not re.search(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)|\*\s*2\b", ",".join(parts), re.I):
+            sizes = [*parts, *(v for p in parts if re.fullmatch(r"[A-Za-z_]\w*", p) for v in re.findall(rf"\b{p}\s*:=([^;]*);", code, re.I))]
+            if len(parts) > 1 and not re.search(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)|\*\s*2\b", ",".join(sizes), re.I):
                 types = types or Types(code, INT32, shared.part(code))
                 if any(re.fullmatch(r"(?:Pointer|PByte)\s*\([^()]*\)|@\s*\w+\s*\[\s*1\s*\]", p, re.I)
                        and types.root(p, match.start()) == "text" for p in parts):

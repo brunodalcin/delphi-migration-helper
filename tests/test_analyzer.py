@@ -193,6 +193,8 @@ class NewerTrapsTest(unittest.TestCase):
          CRC + "var S: AnsiString; begin N := CrcOf(Pointer(S), Length(S)); end;"),
         ("string-bytes", CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S)); end;",
          CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S) * SizeOf(Char)); MessageBox(0, Pointer(S), nil, 0); end;"),
+        ("string-bytes", CRC + "var S: string; begin N := Length(S); X := CrcOf(Pointer(S), N); end;",
+         CRC + "var S: string; begin N := Length(S) * SizeOf(Char); X := CrcOf(Pointer(S), N); end;"),
         ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
          "type TSlot = record\n  case Kind: TKind of\n    kCode: (Code: Integer);\n    kItem: (Item: TObject);\nend;"),
         ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
@@ -251,6 +253,12 @@ class NewerTrapsTest(unittest.TestCase):
             f"  TInfo{n} = record\n    Name, Text: PWideChar;\n    Size, Flags, Owner, Kind: Integer;\n  end;\n" for n in range(1500))
         begin = time.time()
         analyze(unit + "implementation\nend.\n")
+        self.assertLess(time.time() - begin, 10)
+
+    def test_headings_that_never_close(self):
+        text = "unit U;\ninterface\n" + "procedure Foo(P: Pointer; A: Integer; B: string\n" * 120 + "implementation\nend."
+        begin = time.time()
+        across_units({Path("U.pas"): text})
         self.assertLess(time.time() - begin, 10)
 
     def test_every_rule_has_a_correction(self):
