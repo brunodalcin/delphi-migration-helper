@@ -33,7 +33,8 @@ RUN_SECONDS = 60
 BM_CLICK = 0xF5
 BUILT = ("Delphi built it. This shows that the code compiles, not that it works: wrong text, sizes and file formats "
          "give no message. Read warnings and risks_left, and build a console test program with run true.")
-RAN = "Delphi built it and the programs ended with exit code 0. Only what these programs check was tested."
+RAN = ("Delphi built it and the programs ended with exit code 0. Only what these programs check was tested: a public routine "
+       "that they do not call, or call only with easy values, may still fail.")
 FAILED = "Delphi built it, but a program did not end with exit code 0. Read its output, correct the code and build again."
 REFUSED = ("Delphi refused this code. The first message is usually the cause and the next ones may follow from it. "
            "Correct it, look for the same mistake in other places, and build again.")

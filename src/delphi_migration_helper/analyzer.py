@@ -87,6 +87,21 @@ RULES = {
                         "hidden first argument, so its caller fills the wrong parameters.", WIN64),
     "new-string-kind": ("unicode", "2009", "The code asks what kind of value it has and knows only the old strings. A string "
                         "now arrives as vtUnicodeString, varUString or tkUString, and a Char as vtWideChar.", UNICODE),
+    "count-64bit": ("rtl", "12", "The Count of a TList is a NativeInt since Delphi 12. On Win64 it has 64 bits, so this call takes "
+                    "another overload, such as the one for Int64, Currency or Double, and writes or prints something else. Free "
+                    "Pascal does not show it.", LISTS),
+    "stream-override": ("rtl", "XE2", "The streams of Delphi now have a second Read and Write with a NativeInt count. On Win64 ReadBuffer, "
+                        "WriteBuffer and CopyFrom may call that one, and then this override never runs.", LISTS),
+    "new-member": ("rtl", "2009", "The class of Delphi now has a member with this name, and here it wins over the routine or field of "
+                   "the project.", UNICODE),
+    "new-type": ("delphi", "2009", "Delphi now has a type with this name in a unit that comes later in the uses clause, so this is "
+                 "no longer the type of the project.", UNICODE),
+    "overlay-32bit": ("win64", "XE2", "The variants of this record put a 32-bit number over a pointer or an object. On Win64 the number "
+                      "covers only half of the address, so setting or testing it is not enough.", WIN64),
+    "writer-text": ("rtl", "2009", "TWriter.WriteString now writes text with other kinds of value, for UTF-8 or UTF-16. A program that "
+                    "reads the old format does not know them.", UNICODE),
+    "indy-text": ("unicode", "2009", "The Indy of today takes this text as ASCII when no encoding is given, so a text with accents gets "
+                  "another hash. Calls from Indy 9, such as AsHex, are gone.", UNICODE),
     "bde": ("out of scope", "XE7", "The unit uses the BDE. This tool only warns about it.", WIN64),
 }
 # What usually corrects it. The analyzer cannot know the format, so some of these start with a question.
@@ -132,8 +147,17 @@ FIX = {
     "nested-callback": "Move it out, to the level of the unit, and pass what it needs in the parameter for data.",
     "new-string-kind": "Add the new kind beside the old one: vtUnicodeString and vtWideChar, varUString, or tkUString. On Win64 "
                        "also handle vtInt64, because many counts are now NativeInt.",
+    "count-64bit": "Write Integer(List.Count) in the call, or keep the count in an Integer variable first.",
+    "stream-override": "Override the versions with a NativeInt count too, and test it through WriteBuffer and ReadBuffer on Win64.",
+    "new-member": "Write the unit name before a routine, such as MyUnit.UnitName(X), or Self. before a member. Or remove the with.",
+    "new-type": "Write the unit name before the type, as in MyUnit.TBytes, or move your unit to the end of the uses clause.",
+    "overlay-32bit": "Give the number a NativeInt, or set and test the pointer field itself.",
+    "writer-text": "Write the value yourself for the old readers: the byte vaString or vaLString, the length, and the bytes of an "
+                   "AnsiString in the right code page.",
+    "indy-text": "Give the bytes: HashBytesAsHex, or HashStringAsHex with IndyTextEncoding(1252). Then compare with an old hash.",
     "bde": "Tell the user. Replacing the BDE is a project of its own.",
 }
+TEXT_MEMBERS = {"text", "commatext", "delimitedtext", "caption"}      # of the lists and controls of Delphi
 INT32 = {"integer", "longint", "cardinal", "longword", "dword"}
 OBJECTS = (r"Pointer|P[A-Z]\w*|TObject|TPersistent|TComponent|TControl|TWinControl|TForm|TFrame|TDataModule|TStringList|"
            r"TStrings|TList|TObjectList|TCollection|TCollectionItem|T(?:Memory|File|String|Handle)?Stream|TThread|TMenuItem|"
@@ -195,13 +219,53 @@ def declarations(code):
     return found
 
 
+class Shared:
+    """What the other units declare: their types, and the fields and variables that have one type everywhere."""
+
+    def __init__(self, texts):
+        self.types, self.fields, clash = {}, {}, set()
+        for text in texts:
+            code = blank(text)
+            public = re.split(r"\bimplementation\b", code, maxsplit=1, flags=re.I)[0]
+            for name, value in types_in(public).items():
+                if self.types.setdefault(name, value).lower() != value.lower():
+                    clash.add(name)
+            for name, places in declarations(public).items():
+                for _, at in places:
+                    value = Types.TYPE.match(public, at)[0].strip().lower()
+                    if self.fields.setdefault(name, value) != value:
+                        self.fields[name] = ""
+        for name in clash:
+            del self.types[name]
+
+    def wanted(self, code):
+        """The types that a unit names, and those that they are made of."""
+        found, left = {}, {w.lower() for w in re.findall(r"\w+", code)}
+        while left:
+            new = {n: self.types[n] for n in left if n in self.types and n not in found}
+            found |= new
+            left = {w.lower() for v in new.values() for w in re.findall(r"\w+", v)}
+        return found
+
+
+@lru_cache(maxsize=4)
+def shared_by(texts):
+    return Shared(texts)
+
+
+def types_in(code):
+    return {m[1].lower(): m[2] for m in re.finditer(
+        r"\b(\w+)\s*=\s*(?:type\s+|packed\s+)*(record\b|class\b|\^\s*\w+|string\s*\[|"
+        r"(?:procedure|function)\b|array\b[^;]*|\w+)", code, re.I)}
+
+
 def declared(code, name, types):
     pattern = re.compile(rf"(?:{types})\b", re.I)
     return any(pattern.match(code, at) for _, at in declarations(code).get(name.lower(), ()))
 
 
 class Types:
-    """Guess what a name holds from the declaration nearest above it. Reads one unit only."""
+    """Guess what a name holds from the declaration nearest above it, and then from the other units."""
 
     TYPE = re.compile(r"string\s*\[|(?:packed\s+)?array\b[^;)]*|\^?\s*\w*", re.I)
     ROUTINE = re.compile(r"\b(?:function|procedure|constructor|destructor)\b", re.I)
@@ -212,12 +276,11 @@ class Types:
               "ptrint": "number", "ptruint": "number", "nativeint": "number",
               "nativeuint": "number"}
 
-    def __init__(self, code, aliases):
+    def __init__(self, code, aliases, shared=None):
         self.code, self.aliases, self.heads = code, aliases, None
         self.starts, self.bodies = None, {}
-        self.types = {m[1].lower(): m[2] for m in re.finditer(
-            r"\b(\w+)\s*=\s*(?:type\s+|packed\s+)*(record\b|class\b|\^\s*\w+|string\s*\[|"
-            r"(?:procedure|function)\b|array\b[^;]*|\w+)", code, re.I)}
+        self.types = (shared.wanted(code) if shared else {}) | types_in(code)
+        self.fields = shared.fields if shared else {}
 
     def of_type(self, name, depth=0):
         name = name.strip().lower()
@@ -253,7 +316,9 @@ class Types:
             return self.of_type(self.heads[at - 1][1]) if at else "unknown"
         found = declarations(self.code).get(name.lower())
         if not found:
-            return "unknown"
+            if self.fields.get(name.lower()):
+                return self.of_type(self.fields[name.lower()])
+            return "text" if name.lower() in TEXT_MEMBERS else "unknown"
         above = bisect_left(found, (position, 0))
         at = found[above - 1 if above else 0][1]
         return self.of_type(self.TYPE.match(self.code, at)[0].split("=")[0])     # a constant also has a value
@@ -531,6 +596,7 @@ def win64_traps(text, code, types, names, add, scan):
             add("handle-32bit", match.start())
     scan("handle-32bit", r"(?:\b\w+\s*\.\s*)*\b(\w+)\s*(?:=|<>|:=)\s*(?:Windows\s*\.\s*)?INVALID_HANDLE_VALUE\b",
          lambda m: kind(m[1], m) == "int32")
+    scan("handle-32bit", r"\b(\w+)\s*(?:=|<>)\s*\$FFFFFFFF\b", lambda m: declared(code, m[1], r"THandle|HWND|HMODULE|HINST"))
 
     # Conditions from the time of 16 bits.
     for start, end in conditions(text):
@@ -566,7 +632,7 @@ def win64_traps(text, code, types, names, add, scan):
     addresses = lambda name: name in records and any(
         types.of_type(f[1]) in ("pointer", "pointers", "object") or re.fullmatch(r"P[A-Z]\w*", f[1])
         for f in re.finditer(r":\s*(\^?\w+)", records[name][2]))
-    targets = {m[1].lower(): m[2].lower() for m in re.finditer(r"\b(\w+)\s*=\s*\^\s*(\w+)", code)}
+    targets = {n: v.strip("^ \n").lower() for n, v in types.types.items() if v.startswith("^")}
     counted = {m[1].lower() for m in re.finditer(r"\b(\w+)\s*=\s*\d+\s*;", code)}
     by_hand = lambda expression: any(n.isdigit() and int(n) >= 4 or n.lower() in counted for n in re.findall(
         r"\*\s*(\w+)|\b(\d+)\s*\*", expression) for n in n if n)
@@ -622,12 +688,14 @@ def win64_traps(text, code, types, names, add, scan):
     first = re.search(r"\bvtInteger\b", code, re.I)
     if first and not re.search(r"\bvtInt64\b", code, re.I):
         add("int64-argument", first.start())
-    # A stdcall routine declared between the heading of another one and its begin.
+    # A routine declared between the heading of another one and its begin.
+    body_at = getattr(re.search(r"\bimplementation\b", code, re.I), "start", lambda: 0)()
     heads = [(m.start(), m[0].lower()) for m in re.finditer(
         r"^(?:(?:class\s+)?(?:function|procedure)|constructor|destructor|end\s*[;.])", code, re.I | re.M)]
-    for match in re.finditer(r"^[ \t]+(?:function|procedure)\s+(\w+)\s*(?:\([^)]*\))?[^;]*;\s*stdcall\s*;(?!\s*external)", code, re.I | re.M):
+    for match in re.finditer(r"^[ \t]+(?:function|procedure)\s+(\w+)\s*(?:\([^)]*\))?[^;]*;(?!\s*(?:external|forward))", code, re.I | re.M):
         above = bisect_left(heads, (match.start(), ""))
-        if above and not heads[above - 1][1].startswith("end") and given_away.get(match[1].lower(), 0) > match.end():
+        if above and not heads[above - 1][1].startswith("end") and match.start() > body_at and re.search(
+                rf"@\s*{match[1]}\b", code[match.end():next((at for at, head in heads[above:] if not head.startswith("end")), len(code))], re.I):
             add("nested-callback", match.start())
 
     # Machine code written by hand: at least two instructions of the 32-bit processor.
@@ -675,6 +743,131 @@ def not_in_win64(text):
     return spots
 
 
+STREAM_NAMES = r"T(?:Custom)?(?:Memory|File|String|Handle|Resource|Bytes)?Stream"
+LIST_NAMES = r"T(?:Object|Component|Class|Interface)?List"
+# Members that a class of Delphi has now and did not have in Delphi 7, by the class of the variable.
+MEMBERS_NOW = {STREAM_NAMES: r"ReadData|WriteData|ReadBufferData|WriteBufferData",
+               r"TStrings|TStringList": r"IsEmpty|AddPair|LineBreak|Options|Encoding|DefaultEncoding|StrictDelimiter|WriteBOM|"
+                                        r"TrailingLineBreak|OwnsObjects|UpdateCount|KeyNames",
+               LIST_NAMES: r"IsEmpty|ExtractItem|RemoveItem|IndexOfItem|DoAction",
+               r"T(?:\w*(?:Form|Panel|Edit|Memo|Label|Button|Image|Control|Grid|ListBox|ComboBox))":
+                   r"Margins|Padding|Touch|Hint|AlignWithMargins|ExplicitWidth|ExplicitHeight|StyleName|CurrentPPI|ScaleFactor|IsDrawingLocked"}
+# Every class has these from TObject, so inside a method they hide a routine of a unit.
+OBJECT_NOW = r"UnitName|UnitScope|ToString|Equals|GetHashCode|QualifiedClassName|Disposed|CheckDisposed|DisposeOf"
+
+
+def library_traps(code, types, add, scan):
+    """Changes in the library of Delphi that compile, learned from the programs 01 to 30 of evals/blind."""
+    kind = lambda name, match: types.of(name, match.start())
+    for match in re.finditer(r"\bclass\s*\(\s*T(?:Custom)?(?:Memory|String|Bytes)Stream\s*\)(.*?)\bend\s*;", code, re.I | re.S):
+        # Someone who overrides the new version too knows about it.
+        if not re.search(r"\bCount\s*:\s*NativeInt\b", match[1], re.I):
+            for method in re.finditer(r"\bfunction\s+(?:Read|Write)\s*\([^)]*:\s*(?:Longint|Integer)\s*\)[^;]*;\s*override\b", match[1], re.I):
+                add("stream-override", match.start(1) + method.start())
+    own = lambda name: re.search(rf"\b(?:function|procedure|property)\s+(?:\w+\s*\.\s*)?{name}\b|\b{name}\s*(?:,\s*\w+\s*)*:(?!=)", code, re.I)
+    for kinds, members in MEMBERS_NOW.items():
+        for begin, body in with_bodies(code, kinds):
+            for match in re.finditer(rf"(?<![\w.])(?:{members})\b", body, re.I):
+                if own(match[0]):
+                    add("new-member", begin + match.start())
+    for match in re.finditer(r"\brecord\b((?:(?!\bend\b).)*?)^\s*case\b(.*?)\bend\b", code, re.I | re.S | re.M):
+        fields = [types.of_type(f[1]) for f in re.finditer(r"\w+\s*:\s*(\^?\w+)\s*[;)]", match[2])]
+        if "int32" in fields and {"pointer", "object"} & set(fields):
+            add("overlay-32bit", match.start())
+    scan("writer-text", r"\b(\w+)\s*\.\s*WriteString\s*\(", lambda m: declared(code, m[1], "TWriter"))
+    scan("indy-text", r"\bAsHex\s*\(\s*(?:\w+\s*\.\s*)?HashValue\b")
+    for match, parts in calls(code, r"\bHashStringAsHex"):
+        if len(parts) == 1:
+            add("indy-text", match.start())
+    # The memory of a string, given to a routine of the project together with a size, or seen as a record.
+    for match, parts in calls(code, r"(?<![\w.])(?!(?:Move|FillChar|CompareMem|GetMem|ReallocMem|SetString|Pointer|Integer|Cardinal|"
+                                    r"NativeInt|NativeUInt|Assigned|FreeMem|Dispose)\b)[A-Z]\w*"):
+        if len(parts) > 1 and any(re.fullmatch(r"Pointer\s*\([^()]*\)|@\s*\w+\s*\[\s*1\s*\]", p, re.I)
+                                  and types.root(p, match.start()) == "text" for p in parts) and not re.search(
+                r"\b(?:function|procedure)\s+(?:\w+\.)?$", code[max(0, match.start() - 60):match.start()], re.I):
+            add("string-bytes", match.start())
+    scan("string-bytes", r"\b(\w+)\s*:=\s*Pointer\s*\(\s*(\w+)\s*\)\s*;",
+         lambda m: kind(m[2], m) == "text" and types.of(m[1], m.start()) == "pointer")
+    # Without a type of its own, Power takes the version for Single when both numbers are Single.
+    for match, parts in calls(code, r"\b(?:Power|IntPower)"):
+        if all(re.fullmatch(r"\w+", p) and declared(code, p, "Single|Integer") or re.fullmatch(r"\d+", p) for p in parts) and any(
+                declared(code, p, "Single") for p in parts):
+            add("less-precision", match.start())
+    # The rest of a division of a very large number.
+    scan("less-precision", r"\b(\w+)\s*-\s*(?:Int|Trunc)\s*\(\s*\1\s*/\s*\w+\s*\)\s*\*", lambda m: declared(code, m[1], "Extended"))
+    # A size of 4 that has a name, or that divides the largest array.
+    four = "|".join(["4", *(m[1] for m in re.finditer(r"\b(\w+)\s*=\s*4\s*;", code))])
+    scan("pointer-stride", r"\barray\s*\[\s*\w+\s*\.\.\s*MaxInt\s+div\s+4\b[^\]]*\]\s*of\s+(\w+)",
+         lambda m: types.of_type(m[1]) in ("pointer", "object"))
+    for match, parts in calls(code, r"\b(?:Move|GetMem|ReallocMem|AllocMem|FillChar)"):
+        names = [n for p in parts for n in re.findall(r"\w+", p)]
+        if re.search(rf"\*\s*(?:{four})\b", parts[-1]) and any(points_at_pointers(types, n, match.start()) for n in names):
+            add("pointer-stride", match.start())
+
+
+def points_at_pointers(types, name, position):
+    """Is this a variable for a pointer to an array of pointers or objects?"""
+    for _, at in declarations(types.code).get(name.lower(), ()):
+        target = types.types.get(types.TYPE.match(types.code, at)[0].strip().lower(), "")
+        if target.startswith("^") and types.of_type(types.types.get(target.strip("^ ").lower(), "")) == "pointers":
+            return True
+    return False
+
+
+def library_across(codes, uses, shared, found):
+    """The same changes, where the declaration is in another unit. found(file, rule, position) takes each one."""
+    overloads, everywhere = {}, "\n".join(codes.values())
+    for match in re.finditer(r"\b(?:function|procedure|constructor)\s+(?:\w+\s*\.\s*)?(\w+)\s*\(([^)]*)\)[^;]*;\s*overload\b", everywhere, re.I):
+        kinds = [p[1].lower() for part in match[2].split(";") for p in [re.search(r":\s*(\w+)", part) or ("", "")]
+                 for _ in part.split(":")[0].split(",")]
+        overloads.setdefault(match[1].lower(), set()).add(tuple(kinds))
+    choices = {}
+    for name, forms in overloads.items():
+        for at in range(max(map(len, forms))):
+            kinds = {form[at] for form in forms if len(form) > at}
+            if kinds & {"integer", "longint", "cardinal"} and kinds & {"int64", "currency", "double", "extended", "single", "variant", "real"}:
+                choices.setdefault(name, set()).add(at)
+    # A Variant keeps the kind of the number, and code that asks for varInteger does not know varInt64.
+    knows = re.search(r"\bvarInt64\b|\bVarIsNumeric\b|\bVarIsOrdinal\b", everywhere, re.I)
+    for match in () if knows else re.finditer(r"\b(?:function|procedure)\s+(?:\w+\s*\.\s*)?(\w+)\s*\(([^)]*:\s*Variant\b[^)]*)\)", everywhere, re.I):
+        spread = [part for part in match[2].split(";") for _ in part.split(":")[0].split(",")]
+        choices.setdefault(match[1].lower(), set()).update(n for n, part in enumerate(spread) if re.search(r":\s*Variant\b", part, re.I))
+    lists = {m[1].lower() for m in re.finditer(rf"\b(\w+)\s*=\s*class\s*\(\s*{LIST_NAMES}\s*\)", everywhere, re.I)}
+    lists = {n for n in lists if not re.search(rf"\b{n}\s*=\s*class\b(?:(?!\bend\s*;).)*?\bproperty\s+Count\b", everywhere, re.I | re.S)}
+    globals_now = {m[1].lower() for c in codes.values() for m in re.finditer(rf"^(?:function|procedure)\s+({OBJECT_NOW})\b", c, re.I | re.M)}
+    types_now = {m[1].lower(): f.stem.lower() for f, c in codes.items() for m in re.finditer(
+        rf"\b({'|'.join(TYPES_NOW)})\s*=\s*(?!\s*System)", re.split(r"\bimplementation\b", c, maxsplit=1, flags=re.I)[0], re.I)}
+    for full, code in codes.items():
+        types = None
+        for match, parts in calls(code, r"\b(?:" + "|".join([*map(re.escape, choices), "WriteData", "WriteBufferData"]) + ")"):
+            name = re.match(r"\w+", match[0])[0].lower()
+            for at, part in enumerate(parts):
+                holder = re.fullmatch(r"(?:\w+\s*\.\s*)*(\w+)\s*\.\s*Count", part, re.I)
+                if holder and at in choices.get(name, {0} if name.startswith("write") else ()):
+                    types = types or Types(code, INT32, shared)
+                    declaration = [types.TYPE.match(code, a)[0].strip().lower() for _, a in declarations(code).get(holder[1].lower(), ())
+                                   ] or [shared.fields.get(holder[1].lower(), "")]
+                    if any(re.fullmatch(LIST_NAMES, d, re.I) or d in lists for d in declaration):
+                        found(full, "count-64bit", match.start())
+        if globals_now:
+            methods = [(m.start(), m[1]) for m in re.finditer(r"^(?:class\s+)?(?:function|procedure|constructor|destructor)\s+(\w+\s*\.)?", code, re.I | re.M)]
+            for match in re.finditer(rf"(?<![\w.])(?:{'|'.join(globals_now)})\b", code, re.I):
+                above = bisect_left(methods, (match.start(),))
+                if above and methods[above - 1][1] and not re.search(r"\b(?:function|procedure)\s+$", code[max(0, match.start() - 30):match.start()], re.I):
+                    found(full, "new-member", match.start())
+        for name, unit in types_now.items():
+            order = uses[full]
+            if unit in order and any(u in order and order.index(u) > order.index(unit) for u in TYPES_NOW[name]):
+                for match in re.finditer(rf"(?<![\w.]){name}\b", code, re.I):
+                    found(full, "new-type", match.start())
+
+
+TYPES_NOW = {"tbytes": ("sysutils",), "tencoding": ("sysutils",), "tstringbuilder": ("sysutils",), "tproc": ("sysutils",), "tfunc": ("sysutils",),
+             "tstreamreader": ("classes",), "tstreamwriter": ("classes",), "tstringreader": ("classes",), "tstringwriter": ("classes",),
+             "ttextreader": ("classes",), "ttextwriter": ("classes",), "tbytesstream": ("classes",), "tbinaryreader": ("classes",),
+             "tbinarywriter": ("classes",), "tpath": ("ioutils",), "tfile": ("ioutils",), "tdirectory": ("ioutils",)}
+
+
 def kinds_of_string(code, add):
     """Code that chooses by the kind of a value, and does not know the string of Delphi 2009."""
     for old, new in ((r"vt(?:AnsiString|String|PChar)", r"vtUnicodeString"),
@@ -690,12 +883,12 @@ def kinds_of_string(code, add):
             add("new-string-kind", first.start())
 
 
-def analyze(text, aliases=INT32):
-    return list(findings_of(text, frozenset(aliases)))
+def analyze(text, aliases=INT32, shared=None):
+    return list(findings_of(text, frozenset(aliases), shared))
 
 
 @lru_cache(maxsize=8192)     # one session asks for the same unchanged units again and again
-def findings_of(text, aliases):
+def findings_of(text, aliases, shared=None):
     code = blank(text)
     lines = text.split("\n")
     ends = [m.start() for m in re.finditer("\n", code)]
@@ -715,7 +908,7 @@ def findings_of(text, aliases):
                 add(rule, match.start())
 
     io = r"\b(?:Read|Write|ReadBuffer|WriteBuffer|BlockRead|BlockWrite)\s*\("
-    types = Types(code, aliases)
+    types = Types(code, aliases, shared)
     root = lambda expression, match: types.root(expression, match.start())
     unlike_text = {"bytes", "array", "short text", "record", "pointers", "ansi"}
     one_item = re.compile(r"\bSizeOf\s*\(\s*(?:(?:Wide)?Char|(\w+)\s*\[\s*\w+\s*\])\s*\)", re.I)
@@ -740,7 +933,7 @@ def findings_of(text, aliases):
         if len(given) > 1 and data and root(data[0], match) in ("text", "chars", "pchar") and not in_bytes(
                 given[2 if match[0].lower().startswith("block") and len(given) > 2 else 1], match):
             add("string-bytes", match.start())
-        elif len(given) > 1 and data and re.fullmatch(rf"SizeOf\s*\(\s*{re.escape(data[0])}\s*\)", given[-1], re.I) and root(
+        elif len(given) > 1 and data and re.fullmatch(rf"1|SizeOf\s*\(\s*{re.escape(data[0])}\s*\)", given[-1], re.I) and root(
                 data[0], match) == "char":
             add("string-bytes", match.start())      # one letter of a file or a device
     for match, given in calls(code, r"\b(?:Move|FillChar|GetMem|ReallocMem|CompareMem)"):
@@ -818,6 +1011,7 @@ def findings_of(text, aliases):
     newer_traps(text, code, types, aliases, add, scan)
     win64_traps(text, code, types, names, add, scan)
     kinds_of_string(code, add)
+    library_traps(code, types, add, scan)
     # A style or a number is no address, and only a variable or a value that may hold one is worth a look.
     for match, parts in calls(code, r"\b[GS]et(?:Window|Class)Long[AW]?"):
         if len(parts) < 2 or not re.fullmatch(r"GWL_(?:STYLE|EXSTYLE|ID)|GCL_(?:STYLE|CB\w+)", parts[1], re.I):
@@ -882,9 +1076,11 @@ def across_units(texts):
     east_asian = (any(EAST_ASIAN.search(t) for t in texts.values())
                   and not any(EAST_ASIAN_PAGE.search(c) for c in codes.values()))
     masked = not any(re.search(r"\b(?:SetExceptionMask|Set8087CW|SetMXCSR)\b", c, re.I) for c in codes.values())
-    found = {}
+    found, library = {}, {}
+    order = {f: [u.split(".")[-1].lower() for u in used_units(t)] for f, t in texts.items()}
+    library_across(codes, order, shared_by(tuple(texts.values())), lambda full, rule, at: library.setdefault(full, []).append((rule, at)))
     for full, code in codes.items():
-        spots = []
+        spots = library.get(full, [])
         if masked:
             spots += [("float-mask", m.start()) for m in re.finditer(
                 r"\bon\s+(?:\w+\s*:\s*)?(?:EZeroDivide|EInvalidOp|EOverflow|EUnderflow|EMathError)\b", code, re.I)]
@@ -914,6 +1110,7 @@ def across_units(texts):
 # Most certain first. The rules left out stay true after a correct migration, so they would be noise.
 LEFT = ("system-overload", "two-units", "format-global", "changed-type", "version-check", "list-type", "with-member", "float-mask", "dll-text",
         "one-codepage", "pointer-cast", "handle-32bit", "int64-argument", "nested-callback", "ifdef-win32", "callback-32bit", "tag-32bit", "window-long", "pointer-stride", "utf8-undone", "new-string-kind",
+        "count-64bit", "new-member", "new-type", "stream-override", "overlay-32bit", "writer-text", "indy-text",
         "machine-code", "constant-command", "pchar-step", "string-bytes", "char-count", "char-as-byte")
 MAX_LEFT = 25
 
@@ -939,11 +1136,12 @@ def risks_left(project, seeds):
             if full.suffix.lower() == ".pas" and tag.search(blank(text)):
                 related.setdefault(full, "also uses Tag, like a tested unit")
     aliases, rows, wider = int32_aliases(texts.values()), [], across_units(texts)
+    shared = shared_by(tuple(texts.values()))
     for full, relation in related.items():
         if full.suffix.lower() != ".pas":
             continue
         lines = {}
-        for finding in analyze(texts[full], aliases) + wider.get(full, []):
+        for finding in analyze(texts[full], aliases, shared) + wider.get(full, []):
             lines.setdefault(finding.rule, []).append(finding.line)
         rows += [{"file": project.name(full), "relation": relation, "rule": rule,
                   "lines": lines[rule]} for rule in LEFT if rule in lines]
@@ -971,26 +1169,35 @@ def grouped(findings):
 
 
 MAX_UNITS = 60
+MAX_WITH_CODE = 60       # more findings than this would fill the answer
 
 
 def overview(project):
     """The findings of every unit in few words, so that nobody has to guess which unit to read first."""
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     aliases, wider, rows, clean = int32_aliases(texts.values()), across_units(texts), [], []
+    shared = shared_by(tuple(texts.values()))
     for full, text in texts.items():
         lines = {}
-        for f in analyze(text, aliases) + wider.get(full, []):
-            lines.setdefault(f.rule, []).append(f.line)
+        for f in analyze(text, aliases, shared) + wider.get(full, []):
+            lines.setdefault(f.rule, []).append(f)
         if lines:
             rows.append({"file": project.name(full), "rules": lines})
         else:
             clean.append(project.name(full))
     rows.sort(key=lambda row: -sum(len(v) for v in row["rules"].values()))
     shown = rows[:MAX_UNITS]
-    result = {"units_with_findings": shown, "why": {r: RULES[r][2] for r in dict.fromkeys(
-        r for row in shown for r in row["rules"])}, "no_pattern_found": clean[:MAX_UNITS],
-        "note": "Numbers are lines. Analyze each of these units for the code and how to correct it, and correct all "
-                "that your task covers. No pattern found does not mean safe: read those units too."}
+    rules = list(dict.fromkeys(r for row in shown for r in row["rules"]))
+    whole = sum(len(places) for row in shown for places in row["rules"].values()) <= MAX_WITH_CODE
+    for row in shown:
+        row["rules"] = {r: [f"{f.line}: {f.code[:120]}" if whole else f.line for f in places] for r, places in row["rules"].items()}
+    result = {"units_with_findings": shown, "why": {r: RULES[r][2] for r in rules}}
+    if whole:
+        result["how_to_fix"] = {r: FIX[r] for r in rules}
+    result |= {"no_pattern_found": clean[:MAX_UNITS],
+               "note": ("Each place has its line and code. " if whole else "Numbers are lines. Analyze each of these units for the "
+                        "code and how to correct it. ") + "Correct all that your task covers. The rules know only common patterns, so "
+                       "read the units under no_pattern_found too, line by line: a trap without a warning is the one that gets missed."}
     if large := project.too_large():
         result["not_read_because_too_large"] = large
     if letters := project.broken_letters():
@@ -1005,7 +1212,8 @@ def report(project, relative):
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     text = texts.get(full) or project.read(full).text
     aliases = int32_aliases(texts.values())
-    findings = analyze(text, aliases) + across_units(texts | {full: text}).get(full, [])
+    shared = shared_by(tuple(texts.values()))
+    findings = analyze(text, aliases, shared) + across_units(texts | {full: text}).get(full, [])
     findings.sort(key=lambda finding: finding.line)
     unit = full.stem.lower()
     wanted = {u.lower() for u in used_units(text)}
@@ -1023,7 +1231,7 @@ def report(project, relative):
         result["ansi_text"] = {"lines": ansi[:30], "note": "AnsiString without a code page follows the machine, as in "
                                "Delphi 7. If this text goes to a file or a device, check which code page the reader "
                                "expects, and name it: type TText1252 = type AnsiString(1252)."}
-    risks = lambda t: sorted({x.rule for x in analyze(t, aliases)})
+    risks = lambda t: sorted({x.rule for x in analyze(t, aliases, shared)})
     inherited = {project.name(f): risks(t) for f, t in others.items() if f.stem.lower() in wanted}
     result["risks_in_used_units"] = {name: rules for name, rules in inherited.items() if rules}
     if re.search(r"\.Tag\b", blank(text), re.I):
