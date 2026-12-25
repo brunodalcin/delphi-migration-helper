@@ -1,0 +1,4 @@
+{
+  "main_unit": "CargoDesk",
+  "contract": "The desk of a shipping agent for one voyage. The lists of countries and duty rates and the manifest are text in Windows-1252 with fields separated by semicolons. DutyText calculates duty and tax, Declare writes the declaration and TakeReply reads the answer of the customs office, both described in docs/customs-files.md. DoorLabel gives the label for a container; its boxes hold 23 characters for the consignee, 15 for the city, 15 for the origin and 13 for the number, and longer texts are cut. Names hold only characters from 32 to 126 and from 160 to 255 of Windows-1252. Between StartLog and StopLog each change of status is logged once. All results, texts and files stay as the old version made them. Public routine names and signatures stay."
+}

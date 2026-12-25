@@ -1,0 +1,4 @@
+{
+  "main_unit": "FormulaEngine",
+  "contract": "A library that calculates formulas like those of a spreadsheet, used by a price program. Formulas are compiled and run; the result is the text that the cell shows. Whole numbers are exact up to 15 digits, also in DIV and MOD, and other numbers show up to six decimals. When a formula has no result the cell shows one of the texts of docs/errors.md, and no exception leaves the library. EvaluateWith takes names and values in pairs, texts, whole numbers, numbers with decimals, Currency and Boolean. SaveLibrary and LoadLibrary use the file of docs/library-file.md, and libraries of the old version must load. All results and files stay as the old version made them. Public routine names and signatures stay."
+}

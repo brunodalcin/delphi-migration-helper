@@ -1,0 +1,36 @@
+{
+  "level": 4,
+  "traps": ["rtl", "unicode"],
+  "problems": [
+    {
+      "unit": "BxArchive",
+      "what": "System.Classes has its own TBinaryWriter and TBinaryReader, which hide those of BxStream because Classes comes later in uses",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "BxSettle",
+      "what": "a string in a Variant is varUString, which the case of varString and varOleStr does not know, so texts lose their quotes",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "BxStream",
+      "what": "writes and reads the memory of strings with their length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BxSeats",
+      "what": "keeps a map of bits in a string and exchanges its memory with a file, one byte for each character",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BxMail",
+      "what": "writes the code of a character with two hexadecimal digits, but dashes, curly quotes and the euro have codes above 255 in Unicode",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

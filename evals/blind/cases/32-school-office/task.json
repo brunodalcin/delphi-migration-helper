@@ -1,0 +1,4 @@
+{
+  "main_unit": "SchoolOffice",
+  "contract": "The office of a school at the end of the year. The lists of pupils, subjects, marks and absences are text in Windows-1252 with fields separated by semicolons. The program calculates marks, places and results, prints report cards and class lists, and writes the letter to the parents as an RTF document (pure ASCII, characters outside ASCII written as \\'hh with their code in Windows-1252). ArchiveYear adds to the archive, whose layout is in docs/archive-file.md, and archives from the old version must be readable. Diploma numbers follow docs/diploma-number.md and the old ones must stay valid. All results, texts and files stay as the old version made them. Public routine names and signatures stay."
+}

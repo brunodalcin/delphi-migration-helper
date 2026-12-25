@@ -1,0 +1,4 @@
+{
+  "main_unit": "FilePacker",
+  "contract": "A library that packs files and short texts into one archive, with an optional password. The format is in docs/archive-format.md: archives from the old version must open, and the same input gives the same bytes as before. Texts go into the archive in Windows-1252, one byte for each character, and names and passwords may hold any character of Windows-1252. EntryList gives one line for each entry: name (24 columns), size and packed size (8 each), two spaces, method (6) and day. DamagedCount tests all entries. Public routine names and signatures stay."
+}

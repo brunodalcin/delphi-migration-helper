@@ -1,0 +1,36 @@
+{
+  "level": 4,
+  "traps": ["unicode", "win64"],
+  "problems": [
+    {
+      "unit": "PxTree",
+      "what": "gives a record with two pointers 16 bytes in a block of memory, but on Win64 it has 24",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PxPairs",
+      "what": "collects bytes in an array of Char and writes it with the number of characters as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PxCipher",
+      "what": "copies a key from the memory of the password with the number of characters as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PxDirectory",
+      "what": "an array of Char in the record of the directory doubles in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PxText",
+      "what": "writes and reads the memory of a string with its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

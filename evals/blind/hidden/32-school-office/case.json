@@ -1,0 +1,42 @@
+{
+  "level": 4,
+  "traps": ["rtl", "unicode", "win64"],
+  "problems": [
+    {
+      "unit": "ScPupils",
+      "what": "Include puts a Char, which is now a WideChar, into a TSysCharSet, a set of AnsiChar",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "ScSort",
+      "what": "moves in memory with PChar and a distance in bytes, which now counts twice",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ScRank",
+      "what": "gives the place of a field in a record as the number 4, but on Win64 the object before it has 8 bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ScArchive",
+      "what": "arrays of Char in the record of a typed file double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ScDiploma",
+      "what": "calculates a check value over the memory of a string: half of the text, in UTF-16",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ScLetters",
+      "what": "writes the code of a character with two hexadecimal digits, but dashes and the euro have codes above 255 in Unicode",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

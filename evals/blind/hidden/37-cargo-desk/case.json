@@ -1,0 +1,36 @@
+{
+  "level": 4,
+  "traps": ["unicode", "win64"],
+  "problems": [
+    {
+      "unit": "CgCountries",
+      "what": "takes two letters as one number of 16 bits from the memory of a string, which now is only the first letter",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CgNotify",
+      "what": "compares two method pointers through a cast to Int64, but on Win64 they have 16 bytes",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CgDeclare",
+      "what": "writes the memory of a string to the file with the number of characters as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CgReply",
+      "what": "sees the bytes of a file in memory through PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CgLabel",
+      "what": "gives SizeOf of an array of Char as the number of characters, so long texts run into the next field",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

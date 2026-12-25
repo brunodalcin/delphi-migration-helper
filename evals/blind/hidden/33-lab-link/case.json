@@ -1,0 +1,36 @@
+{
+  "level": 4,
+  "traps": ["unicode", "win64"],
+  "problems": [
+    {
+      "unit": "LbQueue",
+      "what": "sends an object in a message through a cast to Integer, which loses the high half of the address on Win64",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "LbCapture",
+      "what": "reads the bytes of a file as a file of Char, which now takes two bytes for each character",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LbFrame",
+      "what": "check digits from the codes of the characters, which for some letters are not the bytes of Windows-1252 any more",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LbSend",
+      "what": "a buffer of bytes seen through PChar: text is moved with its length as the number of bytes, and the place in the buffer counts twice",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LbHl7",
+      "what": "keeps the result of AnsiToUtf8 in a string, which turns it back, and writes half of the memory of that string",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}
