@@ -1,4 +1,4 @@
-"""Build and run project tests with Free Pascal, as an approximation of Delphi 12."""
+"""Build and run project tests with Free Pascal, as an approximation of Delphi."""
 import os
 import re
 import shutil
@@ -13,7 +13,7 @@ from . import analyzer
 from .project import Project, ToolError
 
 TARGETS = {"win32": "i386", "win64": "x86_64"}
-WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi 12."
+WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi."
 
 
 # A source can switch Free Pascal back to one-byte strings, and then a pass proves nothing.
@@ -55,15 +55,31 @@ def run(command, folder, timeout):
         return -1, str(error)
 
 
-def build(project, fpc, full, target, execute, timeout=60):
-    folders = sorted({str(f.parent) for f in project.files({".pas", ".inc"})})
+def defines_for(project, program, target):
+    """The defines of a program, or for a test without its own settings, those that all other programs agree on."""
+    own = project.settings(program, target)[1]
+    if own or any(program.with_suffix(kind).is_file() for kind in (".dproj", ".bdsproj", ".dof", ".cfg")):
+        return own
+    others = {tuple(d) for f in project.files({".dpr"}) if (d := project.settings(f, target)[1])}
+    return list(others.pop()) if len(others) == 1 else []
+
+
+def build(project, fpc, full, target, execute, units=(), timeout=60):
+    paths, defines = project.settings(full, target)[0], defines_for(project, full, target)
+    folders = project.folders([full, *(u for u in units if u != full and u.suffix.lower() == ".pas")], paths)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as out:
         command = [fpc, f"-P{TARGETS[target]}", f"-T{target}", "-Mdelphiunicode", "-Rintel",
                    "-l-", "-vew", f"-FE{out}", f"-FU{out}"]
         for folder in folders:
             command += [f"-Fu{folder}", f"-Fi{folder}"]
+        # The configurations of Delphi set these two themselves, and they say nothing about the code.
+        command += [f"-d{d}" for d in defines if d.upper() not in ("DEBUG", "RELEASE")]
+        if project.codepage:
+            command.append(f"-Fccp{project.codepage}")
         code, output = run(command + [str(full)], out, timeout)
         result = {"file": project.name(full), "target": target, "warnings": find_warnings(output)}
+        if defines:
+            result["defines"] = defines
         if code:
             return result | {"status": "compile error", "output": first_errors(output)}
         if not execute:
@@ -97,7 +113,7 @@ def old_copy(project, changes, commit, folder):
         if not copy.exists():
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(full, copy)
-    return Project(old)
+    return Project(old, project.codepage)
 
 
 def count(results, target, names):
@@ -143,12 +159,13 @@ def test(project, fpc, units=(), tests=(), changes=None):
     # A program given as a unit is only compiled, because running it was not asked for.
     jobs = [(project.find(u, {".pas", ".dpr"}), False) for u in units]
     jobs += [(project.find(t, {".dpr"}), True) for t in tests]
+    given = [full for full, _ in jobs]
     fpc = find_fpc(fpc)
     work = [(full, target, execute) for full, execute in jobs for target in TARGETS]
     commit = changes.before() if changes else None
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
             ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
-        running = pool.map(lambda job: build(project, fpc, *job), work)
+        running = pool.map(lambda job: build(project, fpc, *job, given), work)
         before = None
         try:
             old = commit and old_copy(project, changes, commit, Path(folder).resolve())
@@ -156,7 +173,7 @@ def test(project, fpc, units=(), tests=(), changes=None):
             old = None      # the comparison is extra; the test itself must still run
         if old:
             before = list(pool.map(lambda job: build(
-                old, fpc, old.root / project.name(job[0]), job[1], False), work))
+                old, fpc, old.root / project.name(job[0]), job[1], False, [old.root / project.name(f) for f in given]), work))
         results = list(running)
     warnings = compare_warnings(project, results, before, commit)
     for result in results:
@@ -173,13 +190,15 @@ def test(project, fpc, units=(), tests=(), changes=None):
     note = WARNING if tests else WARNING + " It compiles, but no behaviour was tested."
     if old_strings:
         note += (" These files turn Unicode strings off for Free Pascal, so this run does not show "
-                 f"what Delphi 12 does: {', '.join(old_strings[:10])}")
+                 f"what Delphi does: {', '.join(old_strings[:10])}")
     if left["places"]:
         note += (" risks_left lists code that still matches a known trap, in the tested units and in "
                  "units related to them. Read each place, then fix it or tell the user why it is safe.")
     if hidden:
         note += (" Some of these traps never show in Free Pascal: Delphi changed the type, or refuses the "
-                 "call as ambiguous (E2251). This run does not show what Delphi 12 does with: "
+                 "call as ambiguous (E2251). This run does not show what Delphi does with: "
                  f"{', '.join(hidden[:10])}")
-    return {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings,
-            "note": note}
+    answer = {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings, "note": note}
+    if letters := project.broken_letters():
+        answer["broken_letters"] = letters
+    return answer

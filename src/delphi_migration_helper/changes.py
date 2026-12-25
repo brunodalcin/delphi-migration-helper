@@ -38,11 +38,17 @@ class Changes:
                 originals[full] = (full.read_bytes(), self.project.read(full))
                 new[full] = originals[full][1].text
             old = edit["old_text"].replace("\r\n", "\n")
-            times = new[full].count(old) if old else 0
+            found = [m for m in re.finditer(re.escape(old), new[full])] if old else []
+            if not found and "\r\n" in new[full]:      # a file with both kinds of line end
+                found = [m for m in re.finditer(r"\r?\n".join(map(re.escape, old.split("\n"))), new[full])] if old else []
+            times = len(found)
             if times != 1:
                 raise ToolError(f"{edit['file']}: old_text must occur exactly once, "
                                 f"but it occurs {times} times")
-            new[full] = new[full].replace(old, edit["new_text"].replace("\r\n", "\n"))
+            fresh = edit["new_text"].replace("\r\n", "\n")
+            if "\r\n" in found[0][0]:
+                fresh = fresh.replace("\n", "\r\n")
+            new[full] = new[full][:found[0].start()] + fresh + new[full][found[0].end():]
         files, diff = {}, []
         for full, (raw, file) in originals.items():
             data = file.encode(new[full])
@@ -83,10 +89,21 @@ class Changes:
     def apply(self, key):
         summary, files, _ = self.get(key)
         self.check_ready(files)
-        if self.git("branch", "--show-current").stdout.strip() != BRANCH:
-            exists = self.git("rev-parse", "--verify", f"refs/heads/{BRANCH}", check=False)
-            self.git("switch", *([BRANCH] if exists.returncode == 0 else ["-c", BRANCH]))
-            self.check_ready(files)     # an existing branch may hold other contents
+        here = self.git("branch", "--show-current").stdout.strip()
+        if here != BRANCH:
+            exists = self.git("rev-parse", "--verify", f"refs/heads/{BRANCH}", check=False).returncode == 0
+            if exists and self.git("merge-base", "--is-ancestor", "HEAD", BRANCH, check=False).returncode:
+                raise ToolError(f"The branch {BRANCH} already exists and does not have the newest commits of "
+                                f"{here or 'the current commit'}. Working there would hide them. Nothing was changed. The user "
+                                f"can merge these commits into {BRANCH}, or rename or delete that branch.")
+            back = [here] if here else ["--detach", self.git("rev-parse", "HEAD").stdout.strip()]
+            self.git("switch", *([BRANCH] if exists else ["-c", BRANCH]))
+            try:
+                self.check_ready(files)     # an existing branch may hold other contents
+            except ToolError as error:
+                self.git("switch", *back)
+                raise ToolError(f"{error} This is about the branch {BRANCH}, which has other contents than "
+                                f"{here or 'the current commit'}. You are still on {here or 'the same commit'}.") from None
         names = [self.project.name(full) for full in files]
         try:
             for full, (_, data) in files.items():

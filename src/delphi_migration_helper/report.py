@@ -34,7 +34,10 @@ class Builder:
     def __init__(self, project, fpc, target, mode, out):
         self.fpc, self.cpu, self.out = fpc, f"-P{TARGETS[target]}", Path(out)
         self.out.mkdir()
-        folders = sorted({f.parent for f in project.files({".pas", ".inc"})})
+        try:
+            folders = project.folders([f for f in project.files({".dpr"})])
+        except ToolError:       # two files for one unit; make_report says so
+            folders = sorted({f.parent for f in project.files({".pas", ".inc"})})
         options = [f"-T{target}", f"-M{mode}", "-Rintel", "-l-", "-ve",
                    f"-FE{self.out}", f"-FU{self.out}"]
         options += [f"-{kind}{folder}" for folder in folders for kind in ("Fu", "Fi")]
@@ -177,7 +180,7 @@ def examine(project, fpc, modules, tests, texts, target, folder, run_tests):
     return states, outcomes
 
 
-def screen_problems(full, text):
+def screen_problems(full, text, ansi="cp1252"):
     """Check a form against its unit without a compiler. Return None when there is no form."""
     form = full.with_suffix(".dfm")
     if not form.is_file():
@@ -185,7 +188,7 @@ def screen_problems(full, text):
     data = form.read_bytes()
     if data[:1] == b"\xff" or data[:4] == b"TPF0":
         return ["the form is stored as binary; save it as text in Delphi to have it checked"]
-    form_text = decode(data).text
+    form_text = decode(data, ansi).text
     code = blank(text)
     if re.match(r"\s*(?:inherited|inline)\b", form_text, re.I):
         return []       # its parts may be declared in the parent form
@@ -225,7 +228,7 @@ def make_report(project, fpc=None, run_tests=True):
     for full in modules:
         per_target = {t: done[i][0][full] for i, t in enumerate(TARGETS)}
         state = min((s for s, _ in per_target.values()), key=WORST.index)
-        screen = screen_problems(full, texts[full]) if full.suffix.lower() == ".pas" else None
+        screen = screen_problems(full, texts[full], project.ansi) if full.suffix.lower() == ".pas" else None
         reasons = [f"{t}: {r}" for t, (s, r) in per_target.items() if s == state and r]
         same = len({r for s, r in per_target.values()}) == 1
         reason = per_target["win32"][1] if same else "; ".join(reasons)

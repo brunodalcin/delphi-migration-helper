@@ -13,7 +13,7 @@ def tokens(text):
     text = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", text)
     plain = unicodedata.normalize("NFD", text.lower())
     plain = "".join(c for c in plain if not unicodedata.combining(c))
-    return [w[:6] for w in re.findall(r"[a-z0-9]+", plain) if w not in STOP and len(w) > 1]
+    return [w[:6] for w in re.findall(r"[^\W_]+", plain) if w not in STOP and len(w) > 1]
 
 
 def search(project, query, limit=8):
