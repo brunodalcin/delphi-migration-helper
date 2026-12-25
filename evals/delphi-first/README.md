@@ -40,6 +40,7 @@ If it solves fewer, `main` keeps the old server and only this page is added.
 ## For all
 
 1. The server is frozen in a commit before the first migration, and each measure runs once.
+   **Frozen at `1e0c102`,** after a separate code review with one blocking finding, which was corrected.
 2. A run is repeated only after a usage, network or machine error.
 3. A wrong test is corrected for every arm, and the correction is listed here.
 4. Everything is published, whatever the result.
