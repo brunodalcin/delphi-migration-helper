@@ -1,5 +1,6 @@
 """Safe access to the files of one Delphi project."""
 import os
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -64,6 +65,17 @@ class Project:
         if not full.is_file():
             raise ToolError(f"File not found: {relative}")
         return full
+
+    def find(self, given, kinds=SOURCE):
+        """Like path, but also takes a name alone, such as Orders, when only one file has it."""
+        if not re.search(r"[\\/]", given) and not (self.root / given).is_file():
+            found = [f for f in self.files(kinds) if given.lower() in (f.name.lower(), f.stem.lower())]
+            if len(found) == 1:
+                return found[0]
+            if found:
+                raise ToolError(f"{given} is more than one file. Give one of: "
+                                f"{', '.join(self.name(f) for f in found[:10])}")
+        return self.path(given, kinds)
 
     def name(self, full):
         return full.relative_to(self.root).as_posix()

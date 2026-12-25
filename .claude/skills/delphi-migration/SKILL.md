@@ -16,7 +16,7 @@ Delphi replaces Docker. The differences are in the steps below.
 
 - Pin the exact commit of the original and of the current version. Check the licence.
 - List the units in scope and keep the list until the end. Stopping early is a common failure.
-- Run `analyze` on every unit. Choose units that read or write bytes: files, mail, formats, pointers, asm.
+- Run `analyze` with no file: it lists the lines at risk in every unit. Choose units that read or write bytes: files, mail, formats, pointers, asm.
 - "Already updated" libraries count too. An update may compile and still write UTF-16 into a byte format.
 - Keep one healthy part as a control. A migration must leave it alone.
 
@@ -34,7 +34,8 @@ Delphi replaces Docker. The differences are in the steps below.
 
 ## 3. Change one unit at a time, with the server
 
-`analyze` → `search` (file formats, conventions, every caller) → `propose` → `apply` → `test` → `undo` if it fails.
+`analyze` with the unit (why it breaks, how to correct it) → `search` (file formats, conventions) → `analyze` with a routine
+(every caller) → `propose` → `apply` → `test` → `undo` if it fails.
 
 - Start with the units others depend on.
 - Read each place under `risks_left`, when `test` returns it, and fix it or say why it is safe.
@@ -43,9 +44,16 @@ Delphi replaces Docker. The differences are in the steps below.
 
 ## 4. Judge in Delphi
 
-Free Pascal is a quick filter. Delphi decides. Call `build` with the main `.dpr`, correct what Delphi refuses, and look
-for the same mistake in other places. It also works in the Community Edition. To run the judge you need the `.exe`, and
-`build` does not keep it: use `evals/delphi_build.py`, or **Project > Build All Projects** in the IDE. Confirm that each `.exe` is newer than the last change, then judge it.
+Free Pascal is a quick filter. Delphi decides. It also works in the Community Edition.
+
+1. Call `build` with the main `.dpr`. It builds for Win32 and Win64; give `target` when the program depends on 32-bit DLLs.
+   Correct what Delphi refuses, and look for the same mistake in other places.
+2. Call `build` with `run` true on the console judge (`{$APPTYPE CONSOLE}`, exit code 0 when all is right). It runs in an empty
+   folder and returns the output. This finds what no compiler reports.
+3. Read `risks_left` in the answer: the known traps that remain in code that builds.
+
+`build` does not keep the `.exe`. For a program with windows, or a judge that needs files, use `evals/delphi_build.py`, or
+**Project > Build All Projects** in the IDE, and confirm that each `.exe` is newer than the last change.
 
 When a check fails, suspect in this order: the check, the adaptation for Free Pascal, then the library.
 Real false alarms from this repository:

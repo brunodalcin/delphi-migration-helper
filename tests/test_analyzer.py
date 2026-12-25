@@ -2,12 +2,13 @@
 import contextlib
 import io
 import sys
+import time
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals/stress"))
 import stress     # noqa: E402
-from delphi_migration_helper.analyzer import across_units     # noqa: E402
+from delphi_migration_helper.analyzer import FIX, RULES, across_units, analyze     # noqa: E402
 
 
 class StressTest(unittest.TestCase):
@@ -18,13 +19,19 @@ class StressTest(unittest.TestCase):
         self.assertLessEqual(result["false_alarms"], alarms)
 
     def test_snippets(self):
-        self.check("snippets", 28, 3)
+        self.check("snippets", 28, 0)
 
     def test_holdout(self):
-        self.check("holdout", 10, 3)
+        self.check("holdout", 14, 0)
 
     def test_lists(self):
-        self.check("lists", 6, 1)
+        self.check("lists", 6, 0)
+
+    def test_blind(self):
+        self.check("blind", 35, 0)
+
+    def test_second_blind(self):
+        self.check("blind2", 49, 9)     # as measured, and not corrected since
 
 
 class AcrossUnitsTest(unittest.TestCase):
@@ -65,6 +72,85 @@ class AcrossUnitsTest(unittest.TestCase):
         self.assertEqual(self.rules(Fonts=fonts.format(""), Text=text), {("Text", "one-codepage", 5)})
         self.assertEqual(self.rules(Fonts=fonts.format(" Page = 932;"), Text=text), set())
         self.assertEqual(self.rules(Text=text), set())
+
+
+class NewerTrapsTest(unittest.TestCase):
+    """The broken lines and their correct look-alikes in docs/research/delphi-traps.md."""
+
+    DECLARED = ("S, T: string; A: AnsiString; U: UTF8String; C: Char; B: Byte; N: Integer; P: Pointer; Bytes: array[0..9] of Byte;"
+                " Buf: array[0..255] of Char; R: TRect; Nid: TNotifyIconData; Box: TStringStream; List: array[0..9] of Pointer;"
+                " Panel1: TPanel; Size: DWORD;")
+    CASES = (
+        ("string-bytes", "Md5Update(Ctx, PChar(S)^, Length(S));", "Md5Update(Ctx, PAnsiChar(A)^, Length(A));"),
+        ("string-bytes", "Update(S[1], Length(S));", "Update(S[1], Length(S) * SizeOf(Char));"),
+        ("string-bytes", "Send(PAnsiChar(S));", "Send(PAnsiChar(A));"),
+        ("string-bytes", "Image.SaveToStream(Box); T := Box.DataString;", "Memo1.Lines.SaveToStream(Box); T := Box.DataString;"),
+        ("char-as-byte", "B := Byte(S[N]);", "B := Byte(N);"),
+        ("char-as-byte", "B := Ord(C);", "N := Ord(C) - Ord('0');"),
+        ("char-as-byte", "N := N xor Ord(C);", "N := N + Ord(C) - Ord('0');"),
+        ("char-as-byte", "T := T + Chr(Bytes[N]);", "T := T + Chr(48 + N);"),
+        ("char-count", "GetWindowText(H, Buf, SizeOf(Buf));", "GetWindowText(H, Buf, SizeOf(Buf) div SizeOf(Char));"),
+        ("char-count", "Size := SizeOf(Buf); GetUserName(Buf, Size);", "Size := Length(Buf); GetUserName(Buf, Size);"),
+        ("char-count", "D.cbData := Length(S) + 1;", "D.cbData := (Length(S) + 1) * SizeOf(Char);"),
+        ("char-count", "D.cbData := StrLen(Buf);", "D.cbData := Length(A) + 1;"),
+        ("utf8-undone", "S := UTF8Encode(S);", "U := UTF8Encode(S);"),
+        ("constant-command", "CreateProcess(nil, PChar('notepad.exe'), nil);", "CreateProcess('notepad.exe', nil, nil);"),
+        ("pointer-cast", "SendMessage(H, WM_SETTEXT, 0, Integer(PChar(S)));", "SendMessage(H, WM_SETTEXT, 0, LPARAM(PChar(S)));"),
+        ("pointer-cast", "N := Integer(Node.Data);", "N := Integer(PChar(S)^);"),
+        ("pointer-cast", "PInteger(@P)^ := 0;", "PInteger(@N)^ := 0;"),
+        ("pointer-layout", "Stream.Write(P, 4);", "Stream.Write(N, 4);"),
+        ("pointer-stride", "Move(List[1], List[0], N * SizeOf(Integer));", "Move(Bytes[1], Bytes[0], N * SizeOf(Integer));"),
+        ("pointer-cast", "N := Integer(Pointer(P));", "L.Add(Pointer(N)); N := Integer(L.Items[0]);"),
+        ("float-mask", "try F := Ln(X); except F := 0; end;", "try F := StrToFloat(S) / 100; except F := 0; end;"),
+        ("with-member", "with R do Left := (Width - 100) div 2;", "with R do Left := Right - 100;"),
+        ("with-member", "with R do begin Left := 1; N := Height; end;", "with Panel1 do N := Width;"),
+        ("with-member", "with Nid do cbSize := SizeOf(Nid);", "with Nid do cbSize := System.SizeOf(Nid);"),
+        ("format-global", "DecimalSeparator := '.';", "FormatSettings.DecimalSeparator := '.';"),
+        ("format-global", "T := ShortDateFormat;", "with FormatSettings do T := ShortDateFormat;"),
+        ("float-mask", "try F := X / Y; except F := 0; end;", "try F := X div Y; except F := 0; end;"),
+        ("float-mask", "try X; except on EZeroDivide do F := 0; end;", "try X; except on EDivByZero do F := 0; end;"),
+    )
+    HEADS = (
+        ("dll-text", "function Check(P: PChar): Integer; stdcall; external 'c.dll';",
+         "function Lower(P: PChar): PChar; stdcall; external user32 name 'CharLowerW';"),
+        ("dll-text", "function Check(P: PChar): Integer; stdcall; external 'c.dll';",
+         "function Check(P: PAnsiChar): Integer; stdcall; external 'c.dll';"),
+        ("dll-text", "type TF = function(P: PChar): Integer; stdcall; begin F := GetProcAddress(H, 'x'); end;",
+         "type TF = function(P: PChar): Integer; stdcall;"),
+        ("callback-32bit", "function Each(W: HWND; L: Integer): BOOL; stdcall; begin end; begin EnumWindows(@Each, 0); end;",
+         "function Each(W: HWND; L: LPARAM): BOOL; stdcall; begin end; begin EnumWindows(@Each, 0); end;"),
+        ("version-check", "{$IFDEF VER150}\nvar A: Integer;\n{$ENDIF}", "{$IF CompilerVersion >= 15}\nvar A: Integer;\n{$IFEND}"),
+        ("changed-type", "var B: TBookmarkStr;", "var B: TBookmark;"),
+        ("changed-type", "function GetRecord(Buffer: PChar; Go: Boolean): Integer; override;",
+         "function GetRecord(Buffer: TRecBuf; Go: Boolean): Integer; override;"),
+    )
+
+    def rules(self, text):
+        file = Path("U.pas")
+        return {f.rule for f in analyze(text)} | {f.rule for f in across_units({file: text}).get(file, [])}
+
+    def test_pairs(self):
+        unit = "unit U;\ninterface\nimplementation\n"
+        body = f"procedure Go;\nvar {self.DECLARED}\nbegin\n  "
+        for rule, broken, safe in [(r, body + b + "\nend;", body + s + "\nend;") for r, b, s in self.CASES] + list(self.HEADS):
+            with self.subTest(rule=rule, broken=broken[-90:]):
+                self.assertIn(rule, self.rules(unit + broken + "\nend."))
+                self.assertNotIn(rule, self.rules(unit + safe + "\nend."))
+
+    def test_mask_set_somewhere(self):
+        texts = {Path("A.pas"): "begin try X; except on EZeroDivide do; end; end.", Path("B.dpr"): "begin SetExceptionMask([]); end."}
+        self.assertEqual({}, across_units(texts))
+
+    def test_large_unit_is_quick(self):
+        # Windows units declare hundreds of records. A rule that reads the whole unit for each one never ends.
+        unit = "unit U;\ninterface\ntype\n" + "".join(
+            f"  TInfo{n} = record\n    Name, Text: PWideChar;\n    Size, Flags, Owner, Kind: Integer;\n  end;\n" for n in range(1500))
+        begin = time.time()
+        analyze(unit + "implementation\nend.\n")
+        self.assertLess(time.time() - begin, 10)
+
+    def test_every_rule_has_a_correction(self):
+        self.assertEqual(RULES.keys(), FIX.keys())
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ The Community Edition has no command line compiler, but its IDE builds what it i
 IDE, answers the questions that may stop it, reads its messages and closes it. A Delphi that was already open is left
 alone. Everything is written in a temporary folder and not in the project.
 """
+import contextlib
 import ctypes
 import functools
 import html
@@ -16,6 +17,7 @@ import uuid
 from ctypes import wintypes
 from pathlib import Path
 
+from . import analyzer
 from .project import ToolError
 
 PLATFORMS = {"win32": "Win32", "win64": "Win64"}
@@ -27,9 +29,12 @@ MESSAGE = re.compile(r"\[\w+ ((?:Fatal )?Error|Warning)\] (.+?)\((\d+)\): (\w\d+
 STRINGS = {"W1044", "W1050", "W1057", "W1058", "W1059", "W1060", "W1062", "W1068", "W1071", "W1072"}
 MAX_MESSAGES = 30
 MINUTES = 10
+RUN_SECONDS = 60
 BM_CLICK = 0xF5
 BUILT = ("Delphi built it. This shows that the code compiles, not that it works: wrong text, sizes and file formats "
-         "give no message. Read the warnings, run the tests, and have the program used.")
+         "give no message. Read warnings and risks_left, and build a console test program with run true.")
+RAN = "Delphi built it and the programs ended with exit code 0. Only what these programs check was tested."
+FAILED = "Delphi built it, but a program did not end with exit code 0. Read its output, correct the code and build again."
 REFUSED = ("Delphi refused this code. The first message is usually the cause and the next ones may follow from it. "
            "Correct it, look for the same mistake in other places, and build again.")
 
@@ -183,6 +188,36 @@ def press_ok(pid):
     user.EnumWindows(visit(window), 0)
 
 
+@contextlib.contextmanager
+def one_at_a_time(seconds):
+    """Wait until no other server is building, because two sessions of the IDE may write the same settings.
+
+    Windows releases the lock when its owner ends, also when it crashes.
+    """
+    import msvcrt
+    with (Path(tempfile.gettempdir()) / "delphi-migration-helper.lock").open("a+b") as file:
+        end = time.time() + seconds
+        while True:
+            try:
+                file.seek(0)
+                msvcrt.locking(file.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                if time.time() > end:
+                    raise ToolError("Another migration has been using Delphi for a long time. Try again later.") from None
+                time.sleep(0.5)
+        try:
+            yield
+        finally:
+            file.seek(0)
+            msvcrt.locking(file.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def run_ide_alone(ide, group, seconds):
+    with one_at_a_time(3 * MINUTES * 60):
+        return run_ide(ide, group, seconds)
+
+
 def run_ide(ide, group, seconds):
     """Build one group and return the log of the IDE."""
     log = group.with_suffix(".err")
@@ -279,7 +314,9 @@ def write_project(project, folder, name, program, units, target):
     base = program.parent if program else units[0].parent
     paths, defines, namespaces = settings(program) if program else ([], [], [])
     if program:
-        text = absolute(project.read(program).text, base)
+        # The IDE wants the name of the program to be the name of its file.
+        text = re.sub(r"(?im)^(\s*(?:program|library)\s+)[\w.]+", rf"\g<1>{name}", absolute(
+            project.read(program).text, base), count=1)
         if program.with_suffix(".res").is_file():
             shutil.copy(program.with_suffix(".res"), folder / f"{name}.res")
     else:
@@ -332,41 +369,73 @@ def read_messages(project, log, sources):
     return errors, warnings
 
 
-def build(project, files, target="win32", ide=None, seconds=MINUTES * 60):
-    """Build programs, and units together in an empty program, for one target. The programs are not run."""
+def execute(program):
+    """Run a console program that was just built, away from the project, as the tool test does."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as empty:
+        try:
+            done = subprocess.run([str(program)], cwd=empty, capture_output=True, text=True, errors="replace",
+                                  stdin=subprocess.DEVNULL, timeout=RUN_SECONDS)
+        except subprocess.TimeoutExpired:
+            return {"status": "failed", "output": f"stopped after {RUN_SECONDS} seconds"}
+        except OSError as error:
+            return {"status": "failed", "output": str(error)}
+    # A crash of Windows itself, such as 0xC0000005, has a code but no text.
+    code = done.returncode & 0xFFFFFFFF
+    text = (done.stdout + done.stderr).strip()[-3000:]
+    return {"status": "failed" if code else "passed", "exit_code": hex(code) if code > 0xFFFF else code, "output": text}
+
+
+def build(project, files, target="both", ide=None, seconds=MINUTES * 60, run=False):
+    """Build programs, and units together in an empty program. Programs are only run when that is asked for."""
     if not files:
         raise ToolError("Give at least one .dpr program or .pas unit")
-    if target not in PLATFORMS:
-        raise ToolError(f"target must be {' or '.join(PLATFORMS)}")
-    given = list(dict.fromkeys(project.path(f, {".pas", ".dpr"}) for f in files))
+    if target not in (*PLATFORMS, "both"):
+        raise ToolError(f"target must be {', '.join(PLATFORMS)} or both")
+    given = list(dict.fromkeys(project.find(f, {".pas", ".dpr"}) for f in files))
     if len({f.stem.lower() for f in given}) < len(given):
         raise ToolError("Two of these files have the same name. Build them in separate calls.")
-    if not callable(ide):
-        ide = functools.partial(run_ide, find_ide(ide))
     units = [f for f in given if f.suffix.lower() == ".pas"]
-    jobs = {f.stem: (f, [f]) for f in given if f not in units}
+    if run:
+        for file in given:
+            if file not in units and not re.search(r"\{\$APPTYPE\s+CONSOLE\}", project.read(file).text, re.I):
+                raise ToolError(f"{project.name(file)} has no {{$APPTYPE CONSOLE}}. Only console programs are run here, "
+                                "because nobody can answer a window. Build it with run false.")
+        if len(units) == len(given):
+            raise ToolError("run needs a console program: give a .dpr that uses these units and checks them")
+    if not callable(ide):
+        ide = functools.partial(run_ide_alone, find_ide(ide))
+    programs = {f.stem: (f, [f]) for f in given if f not in units}
     if units:
-        jobs["UnitsOnly"] = (None, units)
+        programs["UnitsOnly"] = (None, units)
+    targets = list(PLATFORMS) if target == "both" else [target]
+    jobs = {name if t == targets[0] else f"{name}_64": (t, *job) for t in targets for name, job in programs.items()}
+    results, warnings = [], []
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         folder = Path(temp).resolve()
-        for name, (program, found) in jobs.items():
-            write_project(project, folder, name, program, found, target)
+        for name, (platform, program, found) in jobs.items():
+            write_project(project, folder, name, program, found, platform)
         write_group(folder, list(jobs))
         logs = build_group(folder, seconds, ide)
-    results, warnings = [], []
-    for name, (program, found) in jobs.items():
-        good, log = logs[name]
-        errors, noticed = read_messages(project, log, {f"{name}.dpr".lower(): program} if program else {})
-        result = {"files": [project.name(f) for f in found], "target": target, "status": "built" if good else "refused"}
-        if not good:
-            result["errors"] = errors[:MAX_MESSAGES] or failures(log)[:MAX_MESSAGES]
-        results.append(result)
-        warnings += [w for w in noticed if w not in warnings]
+        for name, (platform, program, found) in jobs.items():
+            good, log = logs[name]
+            errors, noticed = read_messages(project, log, {f"{n}.dpr".lower(): j[1] for n, j in jobs.items() if j[1]})
+            result = {"files": [project.name(f) for f in found], "target": platform,
+                      "status": "built" if good else "refused"}
+            if not good:
+                result["errors"] = errors[:MAX_MESSAGES] or failures(log)[:MAX_MESSAGES]
+            elif run and program:
+                result |= execute(next(folder.glob(f"out/{name}/*/{name}.exe")))
+            results.append(result)
+            warnings += [w for w in noticed if w not in warnings]
     near = tuple({project.name(f.parent) for f in given} - {"."})
     warnings.sort(key=lambda w: (w["message"].split()[0] not in STRINGS, bool(near) and not w["file"].startswith(near)))
-    built = all(r["status"] == "built" for r in results)
-    answer = {"verdict": "built" if built else "refused", "results": results, "warnings": warnings[:MAX_MESSAGES],
-              "note": BUILT if built else REFUSED}
+    states = {r["status"] for r in results}
+    verdict = ("refused" if "refused" in states else "failed" if "failed" in states else
+               "passed" if run else "built")
+    answer = {"verdict": verdict, "results": results, "warnings": warnings[:MAX_MESSAGES],
+              "note": {"refused": REFUSED, "failed": FAILED, "passed": RAN, "built": BUILT}[verdict]}
     if len(warnings) > MAX_MESSAGES:
         answer["warnings_not_listed"] = len(warnings) - MAX_MESSAGES
+    if verdict != "refused":        # first what Delphi says, then what it does not say
+        answer["risks_left"] = analyzer.risks_left(project, given)[0]
     return answer

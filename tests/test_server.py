@@ -100,14 +100,26 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(client.info["result"]["protocolVersion"], "2025-06-18")
         names = [t["name"] for t in client.request("tools/list")["result"]["tools"]]
         self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "build", "undo"])
-        self.assertIn("build on the main program", client.info["result"]["instructions"])
+        self.assertIn("call build on the main program", client.info["result"]["instructions"])
         self.assertIn("error", client.request("nope"))
         self.assertTrue(client.tool("search")[0])
         self.assertEqual(client.request("ping")["result"], {})
         client = self.client(extra=("--delphi", "off"))
         self.assertNotIn("build", [t["name"] for t in client.request("tools/list")["result"]["tools"]])
-        self.assertNotIn("build on the main program", client.info["result"]["instructions"])
+        self.assertNotIn("call build on the main program", client.info["result"]["instructions"])
         self.assertIn("turned off", client.tool("build", files=["src/Despachante.pas"])[1])
+
+    def test_overview_and_names_alone(self):
+        client = self.client()
+        failed, answer = client.tool("analyze")
+        self.assertFalse(failed, answer)
+        found = {row["file"]: row["rules"] for row in answer["units_with_findings"]}
+        self.assertIn("pointer-cast", found["src/MenuAcoes.pas"])
+        self.assertIn("inline-asm", found["src/SomaAsm.pas"])
+        self.assertIn("src/CadBanco.pas", answer["no_pattern_found"])
+        self.assertEqual("src/MenuAcoes.pas", client.tool("analyze", file="MenuAcoes")[1]["file"])
+        self.assertTrue(client.tool("analyze", routine="Abrir")[0])
+        self.assertIn("run must be of type boolean", client.tool("build", files=["MenuAcoes"], run="yes")[1])
 
     @unittest.skipUnless(HAS_FPC, "needs Free Pascal")
     def test_whole_flow(self):

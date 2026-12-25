@@ -7,6 +7,7 @@ from .project import decode
 
 HEADING = re.compile(r"\b(?:function|procedure|constructor|destructor)\s+(\w+(?:\.\w+)*)", re.I)
 SHOWN = 3       # places listed for each routine and kind in the report of a whole unit
+SHOWN_ROUTINES = 40     # a unit of a large library may declare hundreds
 SHOWN_ONE = 200
 NOTE = ("Matched by name, so another routine with the same name may be included. "
         "'more' counts places that are not listed; give the routine's name to see them. A routine "
@@ -94,6 +95,14 @@ def find_uses(project, full, texts, routine=None):
         if hidden:
             uses[name]["more"] = hidden
     result = {"uses": uses, "no_use_found": unused, "uses_note": NOTE}
+    if len(uses) > SHOWN_ROUTINES or len(unused) > SHOWN_ROUTINES:
+        # Those used by other units matter most when a routine changes.
+        others = lambda name: sum(not place.startswith(project.name(full) + ":")
+                                  for kind in uses[name] if kind != "more" for place in uses[name][kind])
+        keep = sorted(uses, key=others, reverse=True)[:SHOWN_ROUTINES]
+        result["routines_not_listed"] = len(uses) - len(keep) + max(0, len(unused) - SHOWN_ROUTINES)
+        result["uses"] = {name: uses[name] for name in uses if name in keep}
+        result["no_use_found"] = unused[:SHOWN_ROUTINES]
     if unreadable:
         result["binary_forms_not_read"] = unreadable
     return result

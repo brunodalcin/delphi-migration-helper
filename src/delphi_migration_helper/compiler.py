@@ -65,11 +65,17 @@ def build(project, fpc, full, target, execute, timeout=60):
         code, output = run(command + [str(full)], out, timeout)
         result = {"file": project.name(full), "target": target, "warnings": find_warnings(output)}
         if code:
-            return result | {"status": "compile error", "output": output[-3000:]}
+            return result | {"status": "compile error", "output": first_errors(output)}
         if not execute:
             return result | {"status": "compiled"}
         code, output = run([str(Path(out) / (full.stem + ".exe"))], out, timeout)
         return result | {"status": "failed" if code else "passed", "output": output[-3000:]}
+
+
+def first_errors(output):
+    """The errors come between many warnings, and the first one is usually the cause of the others."""
+    errors = re.findall(r"^.*\b(?:Error|Fatal): .*$", output, re.M)
+    return "\n".join(re.sub(r"^.*[\\/](?=[^\\/]+\(\d+)", "", e) for e in errors[:15]) or output[-3000:]
 
 
 def find_warnings(output):
@@ -134,8 +140,9 @@ def test(project, fpc, units=(), tests=(), changes=None):
     """Verdict is passed only when behaviour was tested, never for a clean compile alone."""
     if not units and not tests:
         raise ToolError("Give units to compile, test programs to run, or both")
-    jobs = [(project.path(u, {".pas"}), False) for u in units]
-    jobs += [(project.path(t, {".dpr"}), True) for t in tests]
+    # A program given as a unit is only compiled, because running it was not asked for.
+    jobs = [(project.find(u, {".pas", ".dpr"}), False) for u in units]
+    jobs += [(project.find(t, {".dpr"}), True) for t in tests]
     fpc = find_fpc(fpc)
     work = [(full, target, execute) for full, execute in jobs for target in TARGETS]
     commit = changes.before() if changes else None

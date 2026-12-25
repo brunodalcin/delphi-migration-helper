@@ -1,5 +1,7 @@
 """The build in Delphi, with a stand-in for the IDE that reads the project and writes the log. Delphi is not opened."""
 import re
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -87,11 +89,48 @@ class IdeTest(unittest.TestCase):
 
     def test_one_refusal_does_not_hide_the_other_programs(self):
         fake = FakeIde({"Shop": REFUSAL})
-        answer = ide.build(self.project, ["app/Shop.dpr", "app/Tool.dpr", "lib/Tray.pas", "lib/Other.pas"], ide=fake)
+        answer = ide.build(self.project, ["app/Shop.dpr", "app/Tool.dpr", "lib/Tray.pas", "lib/Other.pas"],
+                           "win32", fake)
         self.assertEqual(["refused", "built", "built"], [r["status"] for r in answer["results"]])
         self.assertEqual(["lib/Tray.pas", "lib/Other.pas"], answer["results"][2]["files"])
         self.assertEqual("refused", answer["verdict"])
         self.assertEqual(2, fake.calls)
+
+    def test_both_targets_and_names_alone(self):
+        fake = FakeIde({"Shop_64": REFUSAL})
+        answer = ide.build(self.project, ["Shop"], ide=fake)
+        self.assertEqual([("win32", "built"), ("win64", "refused")], [(r["target"], r["status"]) for r in answer["results"]])
+        self.assertEqual("app/Shop.dpr", answer["results"][1]["errors"][1]["file"])
+        self.assertNotIn("risks_left", answer)
+        self.assertIn("program Shop_64;", fake.files["Shop_64.dpr"])
+        self.assertIn("$(Platform)'==''\">Win64<", fake.files["Shop_64.dproj"])
+
+    def test_run(self):
+        (self.root / "app/Try.dpr").write_text("program Try;\n{$APPTYPE CONSOLE}\nuses Tray;\nbegin\nend.\n")
+        outcomes = iter([{"status": "passed", "exit_code": 0, "output": "OK"},
+                         {"status": "failed", "exit_code": "0xc0000005", "output": ""}])
+        real, ide.execute = ide.execute, lambda program: next(outcomes)
+        self.addCleanup(setattr, ide, "execute", real)
+        answer = ide.build(self.project, ["Try"], ide=FakeIde(), run=True)
+        self.assertEqual(("failed", "0xc0000005"), (answer["verdict"], answer["results"][1]["exit_code"]))
+        for files in (["Shop"], ["Tray"]):      # a program with windows, and a unit
+            with self.assertRaisesRegex(ToolError, "console"):
+                ide.build(self.project, files, ide=FakeIde(), run=True)
+
+    def test_execute(self):
+        # Two small programs that every Windows with Git has: git alone ends with 1, hostname with 0.
+        self.assertEqual(("failed", 1), tuple(ide.execute(shutil.which("git"))[k] for k in ("status", "exit_code")))
+        self.assertEqual("passed", ide.execute(Path(shutil.which("hostname")))["status"])
+        self.assertEqual("failed", ide.execute(self.root / "none.exe")["status"])
+
+    def test_one_at_a_time(self):
+        with ide.one_at_a_time(1):
+            code = (f"import sys; sys.path.insert(0, {str(ROOT / 'src')!r})\nfrom delphi_migration_helper import ide\n"
+                    "with ide.one_at_a_time(0.1): pass")
+            done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+            self.assertIn("Another migration has been using Delphi", done.stderr)
+        with ide.one_at_a_time(0.1):
+            pass
 
     def test_settings_of_a_newer_project(self):
         (self.root / "app/Shop.dproj").write_text(
@@ -107,7 +146,7 @@ class IdeTest(unittest.TestCase):
 
     def test_guards(self):
         for files, target, fake, words in (([], "win32", FakeIde(), "at least one"),
-                                           (["app/Shop.dpr"], "linux", FakeIde(), "win32 or win64"),
+                                           (["app/Shop.dpr"], "linux", FakeIde(), "win32, win64 or both"),
                                            (["../x.pas"], "win32", FakeIde(), "outside"),
                                            (["app/Shop.dpr"], "win32", FakeIde(silent=True), "without saying why"),
                                            (["app/Shop.dpr"], "win32", "off", "turned off"),
