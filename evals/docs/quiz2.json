@@ -1,0 +1,604 @@
+{
+ "questions": [
+  {
+   "id": "developer-1",
+   "persona": "developer",
+   "question": "Your program was written in Delphi 2006 and you want it to run in Delphi 13. Is this tool made for that?",
+   "options": [
+    "No, it only covers Delphi 7 itself",
+    "No, it only covers code from Delphi 2009 and later",
+    "Yes, it covers code from Delphi 7 to 2007",
+    "Yes, but you must move to Delphi XE2 first",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "The source range is Delphi 7 to 2007 and the target is Delphi 12 or 13.",
+   "where": "pyproject.toml"
+  },
+  {
+   "id": "developer-2",
+   "persona": "developer",
+   "question": "You want a program that converts a whole folder by itself, with no AI. Does this tool do that?",
+   "options": [
+    "No. An AI writes the changes, and the tool gives it facts and control",
+    "Yes, but only for units that have no screens and no database access in them",
+    "No. It only makes a list of problems, and you must write every change by hand",
+    "Yes. It rewrites each unit with fixed rules, and the AI only explains them",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "Claude understands the code and writes the fix. The server provides information and control.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "developer-3",
+   "persona": "developer",
+   "question": "Your old system reads Paradox tables through the BDE. What can you expect from the tool on that part?",
+   "options": [
+    "A refusal to open any unit that uses the BDE",
+    "An automatic change from the BDE to FireDAC",
+    "A copy of the tables in an SQLite database",
+    "A warning only; it does not replace the BDE",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The BDE is out of scope and only gives a warning.",
+   "where": "src/delphi_migration_helper/analyzer.py"
+  },
+  {
+   "id": "developer-4",
+   "persona": "developer",
+   "question": "A colleague says: 'Our old code compiles in Delphi 13 with no errors, so the migration is done.' What is the best reply?",
+   "options": [
+    "That is right, because Delphi 13 refuses code that is not safe",
+    "It may still write wrong bytes or cut addresses while it runs",
+    "It is right for Win64, but Win32 needs a second check by hand",
+    "It is right if the project has no compiler warnings left either",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "Old code often compiles without errors or warnings and gives wrong results.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "developer-5",
+   "persona": "developer",
+   "question": "You have only the free Community Edition of Delphi 13. Can the tool still build your program in Delphi?",
+   "options": [
+    "Yes, but only for programs without any forms",
+    "Yes, it opens the Delphi IDE and builds there",
+    "No, the free edition blocks every outside tool",
+    "No, it needs the paid command line compiler",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The Community Edition has no command line compiler, but its IDE builds what it is given.",
+   "where": "src/delphi_migration_helper/ide.py"
+  },
+  {
+   "id": "developer-6",
+   "persona": "developer",
+   "question": "Your computer has Free Pascal but no Delphi. What can you do with the tool there?",
+   "options": [
+    "Only read the code, because changes are locked until Delphi is found",
+    "Nothing, because the server does not start when it cannot find Delphi",
+    "Everything, because a Free Pascal pass is accepted as a Delphi build",
+    "Analyze, change and test code, but the check in Delphi is still missing",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "Free Pascal runs the tests; Delphi is needed only for the build in Delphi, and its absence must be reported.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "developer-7",
+   "persona": "developer",
+   "question": "Your company wants to use and modify the tool inside a paid migration project. What does its licence say?",
+   "options": [
+    "Allowed, if the licence and copyright notice stay in copies",
+    "Allowed, but all code you migrate must become open source",
+    "Not allowed without buying a licence for commercial work",
+    "Allowed for use, but you may not modify the tool's code",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "The project uses the MIT License.",
+   "where": "LICENSE"
+  },
+  {
+   "id": "developer-8",
+   "persona": "developer",
+   "question": "Your documents say 'shipping note' where the code says 'Romaneio'. How can the tool's search find the right document?",
+   "options": [
+    "You must first train a search model on all of your own documents",
+    "It cannot, because the search reads code and not documents",
+    "The AI must also search for other words with the same meaning",
+    "Search compares meanings, so any one of the words is enough",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "Search matches words, not meaning, so the AI gives synonyms and business terms.",
+   "where": "src/delphi_migration_helper/search.py"
+  },
+  {
+   "id": "developer-9",
+   "persona": "developer",
+   "question": "Most of your system is VCL forms. Which part of the checking can Free Pascal not do for you?",
+   "options": [
+    "Read units with accents, so they must be converted",
+    "Compile for Win64, so you only see results for Win32",
+    "Run test programs, so it can only compile the units",
+    "Compile the units with screens, so they need Delphi",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "Free Pascal has no VCL, so screens can only be checked in Delphi.",
+   "where": "src/delphi_migration_helper/report.py"
+  },
+  {
+   "id": "developer-10",
+   "persona": "developer",
+   "question": "You use Claude Code. How does this tool connect to it?",
+   "options": [
+    "As a web service, with your code uploaded to it",
+    "As an MCP server that runs on your own computer",
+    "As a plug-in that you install in the Delphi IDE",
+    "As a new AI model that you select in the settings",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "It is an MCP server over standard input and output, started locally.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "developer-11",
+   "persona": "developer",
+   "question": "Your program will stay 32-bit for ever. Do the risks that this tool looks for still matter to you?",
+   "options": [
+    "No, because a 32-bit program keeps the old strings of one byte per letter",
+    "Yes, because Delphi 13 can no longer build programs for 32-bit Windows",
+    "Yes, because the change to Unicode strings also breaks 32-bit programs",
+    "No, because all of the risks come from the larger pointers of Win64",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "string became Unicode in Delphi 2009 on every target. Old cases also fail in Win32.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "developer-12",
+   "persona": "developer",
+   "question": "You use an open-source library that its authors already updated for new Delphi versions. Is it worth checking?",
+   "options": [
+    "Yes, some updated libraries here compiled and still gave wrong results",
+    "Yes, because the updated libraries tested here did not compile at all",
+    "No, all the updated libraries tested here passed every check unchanged",
+    "No, the tool refuses libraries that already compile in the new Delphi",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "Current SysTools and PowerPDF compile and fail many checks; LockBox3 was healthy.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "developer-13",
+   "persona": "developer",
+   "question": "Your manager wants a list with the state of every module: passed, failed, untested and so on. What does the project offer?",
+   "options": [
+    "A separate command that makes a report by module",
+    "A web page that updates itself after each change",
+    "Nothing; you must ask the AI about each unit",
+    "A report window that is added to the Delphi IDE",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "delphi-migration-report gives one state for each module, also as JSON or Markdown.",
+   "where": "src/delphi_migration_helper/report.py"
+  },
+  {
+   "id": "first-use-1",
+   "persona": "first-use",
+   "question": "Your computer has Python 3.8. What do you need to run the server?",
+   "options": [
+    "Python 3.10 or newer, with an embeddings package",
+    "Python 3.13 exactly, and no other Python packages",
+    "Python 3.10 or newer, and no other Python packages",
+    "Python 3.8 is enough, with the MCP package from pip",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "requires-python is >=3.10 and dependencies is empty.",
+   "where": "pyproject.toml"
+  },
+  {
+   "id": "first-use-2",
+   "persona": "first-use",
+   "question": "You ask for a test and get 'Free Pascal not found', but it is installed in an unusual folder. What do you do?",
+   "options": [
+    "Write the path of the compiler in the project's .dproj file",
+    "Start the server with --fpc and the path of the compiler",
+    "Copy the compiler into the folder of your Delphi project",
+    "Start the server with --delphi and the path of Free Pascal",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The server takes --fpc PATH.",
+   "where": "src/delphi_migration_helper/compiler.py"
+  },
+  {
+   "id": "first-use-3",
+   "persona": "first-use",
+   "question": "You approved three changes through the tool. Where do you find them?",
+   "options": [
+    "As one commit on the branch that you were working on",
+    "As three patch files next to the units they change",
+    "As changed files that you must still commit by yourself",
+    "As three commits on a branch called delphi-migration",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "apply commits each proposal on the delphi-migration branch.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "first-use-4",
+   "persona": "first-use",
+   "question": "You edited a unit by hand and did not commit it. Then you approve a change from the tool. What happens?",
+   "options": [
+    "Your edit is stashed, and comes back after the change",
+    "The change is applied and your own edit is thrown away",
+    "It is refused until you commit or stash your edit",
+    "Your edit is put in the same commit as the change",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "apply stops when tracked files have uncommitted changes.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "first-use-5",
+   "persona": "first-use",
+   "question": "Your test program prints '3 totals are wrong' but then ends normally, with exit code 0. How does the tool count it?",
+   "options": [
+    "As passed, because only the exit code decides",
+    "As a warning, because the text and code differ",
+    "As failed, because it reads the word 'wrong'",
+    "As not run, because it expects no printed text",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "Test programs must exit with 0 on success; the output is only shown.",
+   "where": "src/delphi_migration_helper/compiler.py"
+  },
+  {
+   "id": "first-use-6",
+   "persona": "first-use",
+   "question": "You give the test tool two units and no test program. Both compile with no errors. What is the verdict?",
+   "options": [
+    "Passed, because both of the units did compile",
+    "Failed, because every unit must have its own test",
+    "Built, because the units were accepted by Delphi",
+    "Review by hand, because no behaviour was tested",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The verdict is passed only when behaviour was tested.",
+   "where": "src/delphi_migration_helper/compiler.py"
+  },
+  {
+   "id": "first-use-7",
+   "persona": "first-use",
+   "question": "The tool should ask you before each change, but your app never shows the question. What is the documented way out?",
+   "options": [
+    "Approve the change by making an empty commit on the delphi-migration branch",
+    "Restart it with --approval client, so your app's own permission prompt decides",
+    "Wait for some minutes, because the change is applied when nobody has answered",
+    "Restart it with --approval off, so that changes no longer need any permission",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "--approval client relies on the client's permission prompt for apply.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "first-use-8",
+   "persona": "first-use",
+   "question": "You do not want the tool to open Delphi windows on your computer. What do you do?",
+   "options": [
+    "Keep Delphi open while it works",
+    "Start the server with --delphi off",
+    "Uninstall Delphi from the computer",
+    "Start the server with --fpc only",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "--delphi off means that Delphi is never opened.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "first-use-9",
+   "persona": "first-use",
+   "question": "Five changes were applied and they do not depend on each other. Only the second is wrong. What does undo do?",
+   "options": [
+    "It takes back the second and also the three after it",
+    "It deletes the branch, so you start all over again",
+    "It removes the second commit from the Git history",
+    "It takes back only the second, with a new commit",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "undo reverts one applied change with a new commit.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "first-use-10",
+   "persona": "first-use",
+   "question": "Your project folder was never put in Git. Which part of the work will be refused?",
+   "options": [
+    "Applying a proposed change",
+    "Searching the documents",
+    "Testing with Free Pascal",
+    "Analyzing one of the units",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "apply needs a Git repository with at least one commit. The other tools only read or compile.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "first-use-11",
+   "persona": "first-use",
+   "question": "The tool built your program in Delphi with success. You look for the new .exe in your project folder. What do you find?",
+   "options": [
+    "Nothing new, because it only checks the syntax and makes no .exe at all",
+    "The new .exe, in the usual Win32 or Win64 folder of your Delphi project",
+    "Nothing new, because it builds in a temporary folder and leaves no .exe",
+    "The new .exe, on the delphi-migration branch as part of the last commit",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "build writes everything in a temporary folder, nothing in the project.",
+   "where": "src/delphi_migration_helper/ide.py"
+  },
+  {
+   "id": "first-use-12",
+   "persona": "first-use",
+   "question": "How does the server know which Delphi project it should work on?",
+   "options": [
+    "It looks for .dproj files on all the disks when the computer starts",
+    "It uses the project that is open in the Delphi IDE at that moment",
+    "You give the address of a Git repository and it makes its own copy",
+    "You give the folder when you start it, or it uses the current folder",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The command takes the project folder, with the current folder as default.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "first-use-13",
+   "persona": "first-use",
+   "question": "All your tests pass, but the answer has a risks_left list. It names a unit that you never changed. What should you do?",
+   "options": [
+    "Undo your last change, because it caused the new risks",
+    "Read each place, then fix it or explain why it is safe",
+    "Run the test again, because the list should become empty",
+    "Ignore it, because only the units you changed matter",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "Related units may hold the same trap, so each place must be read.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "first-use-14",
+   "persona": "first-use",
+   "question": "Before you change any code, you run your new checks on the original program, and one of them fails. What does the project's method advise?",
+   "options": [
+    "Change the code until the check passes, and say nothing",
+    "Go on, because the migration should repair that check",
+    "Correct the check, or write down that the bug is old",
+    "Remove the original, because it can no longer be trusted",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "The original must pass everything. If not, the check is wrong or the bug is old.",
+   "where": ".claude/skills/delphi-migration/SKILL.md"
+  },
+  {
+   "id": "sceptic-1",
+   "persona": "sceptic",
+   "question": "In 100 runs with Claude Sonnet, 47 of 50 worked at the first Delphi build with the server and 46 of 50 without it. What follows?",
+   "options": [
+    "For Sonnet, these runs show no real gain in success",
+    "For Sonnet, the server clearly raises the success rate",
+    "For Sonnet, the server makes the migrations fail more",
+    "For Sonnet, a migration without the server never works",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "The results were almost the same in both arms.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "sceptic-2",
+   "persona": "sceptic",
+   "question": "Every test passes in Free Pascal. How sure can you be that the code works in Delphi?",
+   "options": [
+    "Not sure: most runs that failed in Delphi had passed in Free Pascal",
+    "Quite sure: only programs with screens gave another result in Delphi",
+    "Not sure: Free Pascal cannot build for Win64, where the traps are",
+    "Quite sure: no run that passed in Free Pascal later failed in Delphi",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "Of the 7 Sonnet runs that failed in Delphi 13, 6 had passed everything in Free Pascal.",
+   "where": "evals/results/README.md"
+  },
+  {
+   "id": "sceptic-3",
+   "persona": "sceptic",
+   "question": "The tool analyzes a unit and finds nothing. What may you conclude?",
+   "options": [
+    "The unit was not read, because each old unit gives at least one finding",
+    "The unit is safe for Win32, but Win64 needs one more analysis of its own",
+    "The unit may still have traps, because it only looks for known patterns",
+    "The unit is safe, because the rules cover every change since Delphi 2007",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "Pattern matching only. No findings does not mean safe.",
+   "where": "src/delphi_migration_helper/analyzer.py"
+  },
+  {
+   "id": "sceptic-4",
+   "persona": "sceptic",
+   "question": "Delphi 13 builds your migrated program with no errors, and nobody has run it yet. What has been shown?",
+   "options": [
+    "That the file formats are kept",
+    "Only that the code compiles",
+    "That it is safe on Win64 as well",
+    "That it behaves like the original",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "Wrong text, sizes and file formats give no compiler message.",
+   "where": "src/delphi_migration_helper/ide.py"
+  },
+  {
+   "id": "sceptic-5",
+   "persona": "sceptic",
+   "question": "You start the server with --approval client and tell your app to always allow the apply tool. What is the risk?",
+   "options": [
+    "Changes can then no longer be undone one at a time",
+    "Changes are then made without any commit in Git",
+    "Changes are then written directly to your main branch",
+    "Changes are then committed without anyone confirming them",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "In that mode an 'always allow' rule removes the confirmation.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "sceptic-6",
+   "persona": "sceptic",
+   "question": "Your system has 500 forms and a large database. What does the published evidence say about systems like that?",
+   "options": [
+    "They were tested only with the free Delphi edition",
+    "A gain from the server has not been proved for them",
+    "They work as well as the small ones that were tested",
+    "They were tested, and most of the migrations failed",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The report says that nothing is proved yet for large systems with many screens and a database.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "sceptic-7",
+   "persona": "sceptic",
+   "question": "You plan to move to Delphi 12 and not 13. What should you know about the published results?",
+   "options": [
+    "They come from Delphi 12; version 13 was not tested",
+    "Both versions were tested, with the same results",
+    "Both versions were tested, and 12 had more failures",
+    "They come from Delphi 13; version 12 was not tested",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "Only Delphi 13 was used in the validation.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "sceptic-8",
+   "persona": "sceptic",
+   "question": "Why should you be careful with the high scores on the project's own small test cases?",
+   "options": [
+    "One Claude model wrote the cases and another one solved them",
+    "The cases were changed after each run until all of them passed",
+    "The model could read the hidden tests while it did the work",
+    "The cases were taken from customer systems that nobody can see",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "The cases are synthetic and small, created by one Claude model and solved by another.",
+   "where": "docs/report.md"
+  },
+  {
+   "id": "sceptic-9",
+   "persona": "sceptic",
+   "question": "Nine migrations of the Abbrevia library by the smaller model Haiku passed all checks in Free Pascal. What happened to them in Delphi 13?",
+   "options": [
+    "They were never built there",
+    "All of the nine passed",
+    "None of the nine passed",
+    "About half of them passed",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "Eight did not build for at least one target, and the ninth passed 12 of 22.",
+   "where": "evals/results/README.md"
+  },
+  {
+   "id": "sceptic-10",
+   "persona": "sceptic",
+   "question": "Your tests pass, but the code still uses a library type that Delphi has changed and Free Pascal has not. What verdict should you get?",
+   "options": [
+    "Passed, because the verdict depends only on the test programs",
+    "Failed, because Free Pascal stops when it finds the old type",
+    "Review by hand, because Free Pascal cannot show this problem",
+    "Passed, because the type is replaced while the test is running",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "With such a trap left, the verdict is review by hand even when every test passes.",
+   "where": "src/delphi_migration_helper/compiler.py"
+  },
+  {
+   "id": "sceptic-11",
+   "persona": "sceptic",
+   "question": "Claude changed a unit with its normal editing tools and did not use the server's apply. Can the server's undo take it back?",
+   "options": [
+    "No, undo only knows the changes that were made with apply",
+    "Yes, but only while the changed unit is not yet committed",
+    "Yes, if you give undo the name of the unit that was changed",
+    "Yes, undo takes back all changes since the server started",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "undo looks for the commit that apply made. Direct edits leave no such trail.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "sceptic-12",
+   "persona": "sceptic",
+   "question": "One of your test programs deletes files in a fixed folder, C:\\Data. You ask the tool to test it. What can happen?",
+   "options": [
+    "The tool stops the program, because it looks for delete commands first",
+    "The files are really deleted, because the program runs on your computer",
+    "Nothing, because test programs are only compiled and are never really run",
+    "Nothing, because the program runs in a sandbox without your disk",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "test runs the .exe as a normal process. It starts in a temporary folder, but that is not a sandbox.",
+   "where": "src/delphi_migration_helper/compiler.py"
+  },
+  {
+   "id": "sceptic-13",
+   "persona": "sceptic",
+   "question": "The demo shop with screens went from 3 of 24 to 24 of 24 checks after one migration with the server. What does that prove?",
+   "options": [
+    "That the server is better than Claude alone for all such systems",
+    "That systems with screens need no more checks in Delphi",
+    "That the server works for any system of the same size",
+    "That such a migration can be done, not that the server helped",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "One run shows that it is feasible. It does not compare with and without the server.",
+   "where": "demo/README.md"
+  }
+ ]
+}

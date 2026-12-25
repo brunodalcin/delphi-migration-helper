@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parents[1] / "src"), str(HERE.parent)]
-from delphi_migration_helper.analyzer import RULES, analyze     # noqa: E402
+from delphi_migration_helper.analyzer import RULES, across_units, analyze     # noqa: E402
 from delphi_migration_helper.compiler import find_fpc, run     # noqa: E402
 from delphi_migration_helper.project import Project     # noqa: E402
 from delphi_migration_helper.report import make_report     # noqa: E402
@@ -97,16 +97,20 @@ def analyze_all(name):
     findings in Check, which is test code, do not count."""
     rows = []
     for s in load(name):
-        seen = []
+        seen, needs = [], re.match(r"\s*//uses:\s*([\w., ]+)", s["code"])
+        uses = "SysUtils, Classes" + (f", {needs[1].strip()}" if needs else "")
         for seed in range(5):       # other names and other code around it
-            unit = make_unit("Module", s["code"], random.Random(f"{s['name']}{seed}"))
+            unit = make_unit("Module", s["code"], random.Random(f"{s['name']}{seed}"), uses)
             last = unit[:unit.rindex("function Check")].count("\n")
             first = unit[:unit.index("$ENDIF")].count("\n") + 1
-            seen.append(sorted({f.rule for f in analyze(unit) if first < f.line <= last}))
+            seen.append(sorted({f.rule for f in [
+                *analyze(unit), *across_units({Path("Module.pas"): unit}).get(Path("Module.pas"), [])] if first < f.line <= last}))
         assert all(x == seen[0] for x in seen), f"{s['name']} depends on names: {seen}"
-        kinds = {RULES[r][0] for r in seen[0]}
+        # "delphi" in a set means every change that is neither of text nor of 64 bits.
+        same = lambda kind: "delphi" if kind == "rtl" else kind
+        kinds = {same(RULES[r][0]) for r in seen[0]}
         rows.append({"name": s["name"], "kind": s["kind"], "breaks": s["breaks"],
-                     "rules": seen[0], "right": s["breaks"] in kinds if s["kind"] == "trap"
+                     "rules": seen[0], "right": same(s["breaks"]) in kinds if s["kind"] == "trap"
                      else not seen[0]})
     traps, safe = ([r for r in rows if r["kind"] == k] for k in ("trap", "safe"))
     result = {"traps": len(traps), "found": sum(r["right"] for r in traps), "safe": len(safe),
@@ -164,7 +168,7 @@ def report_large(size=300):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=["validate", "analyze", "report"])
-    parser.add_argument("--set", choices=["snippets", "holdout", "lists"], default="snippets")
+    parser.add_argument("--set", choices=["snippets", "holdout", "lists", "blind", "blind2"], default="snippets")
     parser.add_argument("--json", metavar="FILE")
     args = parser.parse_args()
     if args.action == "validate":

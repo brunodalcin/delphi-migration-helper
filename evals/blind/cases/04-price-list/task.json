@@ -1,0 +1,4 @@
+{
+  "main_unit": "PriceList",
+  "contract": "Imports product prices from a Windows-1252 text file (barcode|description|price|valid from, Brazilian numbers and dates), whatever the regional settings of the machine. ShelfTag gives the text of a shelf tag: description in upper case with at most 20 characters, price such as R$ 1.234,50 and date dd/mm/yyyy. The cache is a binary file read by the old version too: its bytes must not change, and old caches must load. Public routine names and signatures stay."
+}

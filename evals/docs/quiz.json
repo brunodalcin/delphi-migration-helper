@@ -1,0 +1,364 @@
+{
+ "questions": [
+  {
+   "id": "developer-1",
+   "persona": "developer",
+   "question": "What is the main danger in old Delphi code that this project is about?",
+   "options": [
+    "Code that the new Delphi compiles but runs much more slowly",
+    "Code whose original source files were lost, so it must be written again",
+    "Code that compiles in the new Delphi but quietly does the wrong thing",
+    "Code that no compiler accepts until somebody rewrites its screens",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "One-byte assumptions about strings and changed types can break logins, files and data with no compiler message.",
+   "where": "evals/registration/README.md"
+  },
+  {
+   "id": "developer-2",
+   "persona": "developer",
+   "question": "What is this project, in practical terms?",
+   "options": [
+    "Tools that an AI coding agent calls while it migrates your code, plus tests of the results",
+    "A converter that rewrites a whole Delphi project in one step, with no AI agent involved in it",
+    "A paid plug-in for the Delphi IDE that adds a chat window and corrects build errors",
+    "A runtime library that you link into old programs so that they behave as in Delphi 7",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "server.py is an MCP server: it offers tools to a client such as Claude Code and does not migrate by itself.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "developer-3",
+   "persona": "developer",
+   "question": "Your program uses the BDE and some third-party components. What does the tool do about those?",
+   "options": [
+    "It replaces them with modern equivalents after you approve",
+    "It refuses to open any project that contains them",
+    "It converts the BDE, but leaves out the other components",
+    "It points them out, and replacing them is left to you",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The rule for the BDE is marked out of scope and only warns.",
+   "where": "src/delphi_migration_helper/analyzer.py"
+  },
+  {
+   "id": "developer-4",
+   "persona": "developer",
+   "question": "All tests of a migrated unit pass with Free Pascal. What does that tell you about Delphi?",
+   "options": [
+    "The unit works in Delphi too, because Free Pascal was run in its Delphi Unicode mode",
+    "It is a useful early check, but Delphi can still refuse the code or run it wrongly",
+    "The unit will build in Delphi, and only the look of the screens is left to check",
+    "Nothing at all, because Free Pascal is unable to compile code written for Delphi",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "Most failed runs in Delphi 13 had passed everything in Free Pascal. The test tool itself says that it was not checked with Delphi.",
+   "where": "evals/results/README.md"
+  },
+  {
+   "id": "developer-5",
+   "persona": "developer",
+   "question": "You only have the free Community Edition of Delphi. Can the server build your project with it?",
+   "options": [
+    "Yes, it does the build by opening the Delphi IDE",
+    "No, it needs the command-line compiler of a paid edition",
+    "No, with that edition it can only build with Free Pascal",
+    "Yes, but only after you press the build button each time",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "That edition only builds inside the IDE, and the build tool drives the IDE without clicks.",
+   "where": "evals/results/README.md; src/delphi_migration_helper/ide.py"
+  },
+  {
+   "id": "developer-6",
+   "persona": "developer",
+   "question": "What share of large private business systems, with hundreds of thousands of lines, has been migrated successfully with this tool?",
+   "options": [
+    "Nearly all of them, after one round of compiler messages",
+    "About half of them, mostly those without a database",
+    "None of them, because every attempt so far has failed",
+    "The same share as for the small test cases",
+    "The text does not say"
+   ],
+   "answer": 4,
+   "why": "The measurements cover small cases, public libraries, a demo shop and one small public program. No such share was measured.",
+   "where": "evals/results/README.md; evals/registration/README.md"
+  },
+  {
+   "id": "developer-7",
+   "persona": "developer",
+   "question": "A coding agent can already edit files without this server. What do the server's tools add?",
+   "options": [
+    "A guarantee that every migrated unit behaves exactly as it did in Delphi 7",
+    "A special AI model, trained on Delphi code, that takes the place of the agent's own",
+    "Warnings on known traps, changes you can approve and undo, and builds in Delphi",
+    "An online service that keeps your code and migrates it while you are away",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "These are the jobs of analyze, propose/apply/undo and build.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "developer-8",
+   "persona": "developer",
+   "question": "Can you use the server in commercial work without paying for a licence?",
+   "options": [
+    "No, it is free for personal use and for open-source projects only",
+    "Yes, but every program that you migrate must then become open source",
+    "No, a licence comes only with a paid subscription to Delphi",
+    "Yes, it is under the MIT licence, and only some patch files differ",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The project is MIT. The PowerPDF patch is LGPL and the SysTools patch is MPL.",
+   "where": "LICENSE; README.md"
+  },
+  {
+   "id": "first-use-1",
+   "persona": "first-use",
+   "question": "What must be in place before the server can apply changes and run its tests on your project?",
+   "options": [
+    "Python, Delphi 7, and a backup copy of the project in a zip file",
+    "Python, Free Pascal, and a Git repository with no uncommitted changes",
+    "Python, Docker, and a GitHub account that is allowed to open pull requests",
+    "Free Pascal, Delphi 7, and a project folder that is not under Git",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The server is Python, test needs Free Pascal, and apply checks for a commit and a clean working copy.",
+   "where": "src/delphi_migration_helper/changes.py; src/delphi_migration_helper/compiler.py; pyproject.toml"
+  },
+  {
+   "id": "first-use-2",
+   "persona": "first-use",
+   "question": "Claude has called `propose` and shows you a change. What is the state of your files?",
+   "options": [
+    "Nothing was touched; `apply` would write the change and commit it on a separate branch",
+    "The change was already saved; `apply` would only add a message to the commit",
+    "The change was already committed; `undo` is the way to refuse it if you disagree",
+    "Nothing was touched; `test` would write the change once your test programs pass",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "propose returns a diff and says that nothing was changed. apply writes and commits on delphi-migration.",
+   "where": "src/delphi_migration_helper/changes.py"
+  },
+  {
+   "id": "first-use-3",
+   "persona": "first-use",
+   "question": "Claude changes a file with its ordinary editing tools and never calls `apply`. What is the result?",
+   "options": [
+    "The file stays as it was, because only `apply` is able to change project files",
+    "The file is changed, and the server commits it by itself at the next call of `test`",
+    "The server notices the edit and restores the file until you have approved it",
+    "The file is changed, but the server has no commit of it that `undo` could take back",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The server does not guard the files. undo only finds commits that apply made with its own id.",
+   "where": "src/delphi_migration_helper/changes.py; evals/models/README.md"
+  },
+  {
+   "id": "first-use-4",
+   "persona": "first-use",
+   "question": "`analyze` returns no warnings for a unit. How should you read that?",
+   "options": [
+    "The unit is safe to use in Delphi 13 without any more work",
+    "The unit was already migrated, so the tool passed over it",
+    "No known pattern was found, so the unit still has to be tested",
+    "The unit is safe for 32 bits, and only 64 bits needs a test",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "analyze looks for known patterns and misses others.",
+   "where": "src/delphi_migration_helper/analyzer.py; README.md"
+  },
+  {
+   "id": "first-use-5",
+   "persona": "first-use",
+   "question": "`apply` refuses because your client never shows the approval question. What is the documented way forward?",
+   "options": [
+    "Tell Claude in the chat that you approve the change, and it can then answer the question in your place",
+    "Start the server so that it relies on the client's own permission prompt, and keep that prompt on",
+    "Set the client to always allow `apply`, which makes the server's question unnecessary",
+    "Commit all open changes first, because the question is only shown for a clean repository",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The option is --approval client. With it the server does not ask, so an always-allow rule would remove all approval.",
+   "where": "src/delphi_migration_helper/server.py; README.md"
+  },
+  {
+   "id": "first-use-6",
+   "persona": "first-use",
+   "question": "You want the report on the state of your project, but you do not fully trust its test programs. What should you know?",
+   "options": [
+    "The report normally builds and runs them, and an option makes it skip running them",
+    "The report only reads the source text, so nothing in the project is ever executed",
+    "The report runs them in an isolated virtual machine, so they cannot reach your own files",
+    "The report always has to run them, so it cannot be used on a project like this one",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "report.py runs the test programs unless --no-run is given.",
+   "where": "src/delphi_migration_helper/report.py"
+  },
+  {
+   "id": "first-use-7",
+   "persona": "first-use",
+   "question": "You do not want the server to open Delphi on your machine at all. What can you do?",
+   "options": [
+    "Uninstall Delphi, because the server opens it every time that it starts",
+    "Nothing, because each one of the tools needs Delphi to be open while it runs",
+    "Start it with the setting that turns Delphi off; the other tools still work",
+    "Use `test` with its Win64 target only, since Win32 is what opens Delphi",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "--delphi off removes the build tool from the list. The others do not use Delphi.",
+   "where": "src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "first-use-8",
+   "persona": "first-use",
+   "question": "The migrated program now builds in Delphi without errors. What should you do next?",
+   "options": [
+    "Release it, since Delphi's compiler has the final word",
+    "Build it with Free Pascal, whose verdict counts for more",
+    "Run `analyze` again, and release it if the list is empty",
+    "Run it and check its behaviour, using your own data",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "Some migrations built without an error and gave wrong results. build runs no program.",
+   "where": "evals/results/README.md; src/delphi_migration_helper/server.py"
+  },
+  {
+   "id": "sceptic-1",
+   "persona": "sceptic",
+   "question": "In some comparisons, the migrations with the server took fewer minutes than those without it. What may you conclude?",
+   "options": [
+    "The server makes migrations faster, whatever the size of the project",
+    "It is a hint at most: there were few runs, and the times vary a lot",
+    "The server is faster because it uses a smaller model than the other group",
+    "The server gives better code, since less time means fewer mistakes",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The rules say that a difference with few runs per project is not evidence. The overall gap came mainly from two libraries.",
+   "where": "docs/report-by-system.md; evals/results/README.md"
+  },
+  {
+   "id": "sceptic-2",
+   "persona": "sceptic",
+   "question": "In the main results, when does a migration count as having worked?",
+   "options": [
+    "When Delphi 13 builds the migrated code with no error and no warning",
+    "When Claude reports that it has finished and its own tests have passed",
+    "When a second AI model reads all of the new code and finds no mistake in it",
+    "When the migrated code, built in Delphi 13, passes checks of what it does",
+    "The text does not say"
+   ],
+   "answer": 3,
+   "why": "The hidden checks compare files, data and screens of the running code.",
+   "where": "evals/results/README.md; evals/registration/README.md"
+  },
+  {
+   "id": "sceptic-3",
+   "persona": "sceptic",
+   "question": "Could Claude have written its migrations just to satisfy the project's checks?",
+   "options": [
+    "That was guarded against: it was never shown the checks used to judge it",
+    "Yes, because it was given the checks and told to make them pass",
+    "Yes, because it wrote the checks itself at the end of each migration",
+    "That could not matter, because people judged each result by reading the code",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "Each run had its own folder without the checks, the solutions or the patches.",
+   "where": "evals/results/README.md"
+  },
+  {
+   "id": "sceptic-4",
+   "persona": "sceptic",
+   "question": "What was done to avoid choosing the measure of success after seeing the results?",
+   "options": [
+    "An outside laboratory chose the rules and kept them until the end",
+    "Only runs that agreed with each other were kept in the final tables",
+    "The rules were written before the runs, and later additions are marked",
+    "The rules were changed after each round until both groups were equal",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "The results pages state the rules and label those added later. The second chance is shown apart.",
+   "where": "evals/results/README.md; evals/registration/README.md"
+  },
+  {
+   "id": "sceptic-5",
+   "persona": "sceptic",
+   "question": "In the large comparison made before the server could build in Delphi, how did its success compare with working without it?",
+   "options": [
+    "It was clearly higher, which proved that the warnings prevent mistakes",
+    "It was about the same, so those tools were not shown to raise success",
+    "It was clearly lower, because the extra tools distracted the model",
+    "It was not compared, because every one of those runs had the server",
+    "The text does not say"
+   ],
+   "answer": 1,
+   "why": "The two groups of 50 runs were one success apart.",
+   "where": "evals/results/README.md; evals/results/delphi13.json"
+  },
+  {
+   "id": "sceptic-6",
+   "persona": "sceptic",
+   "question": "In the first comparison of runs with and without the `build` tool, the runs with it did better. Which caveat matters most?",
+   "options": [
+    "The task was chosen knowing that it held an error which Delphi reports",
+    "The runs with `build` were also given the hidden checks to work with",
+    "The runs without `build` had to use a smaller and much cheaper AI model",
+    "The result came from Free Pascal, and Delphi was never used to judge",
+    "The text does not say"
+   ],
+   "answer": 0,
+   "why": "The rules say in advance that the task favours the tool. There were also few runs and one program.",
+   "where": "evals/registration/README.md"
+  },
+  {
+   "id": "sceptic-7",
+   "persona": "sceptic",
+   "question": "Several test projects are public code. Why could that make the results look better than they would be on your own code?",
+   "options": [
+    "Public code never contains the string problems that private code has",
+    "Public code is always smaller than any program that a company uses",
+    "The AI model may have seen that code, or later versions of it, in its training",
+    "The authors of that code helped Claude all the time while it was doing the migrations",
+    "The text does not say"
+   ],
+   "answer": 2,
+   "why": "Public code may be remembered by the model, which is listed as a limit.",
+   "where": "README.md"
+  },
+  {
+   "id": "sceptic-8",
+   "persona": "sceptic",
+   "question": "How much less time does a migration with this tool take than one done by an experienced Delphi developer by hand?",
+   "options": [
+    "About half the time, on average over all projects",
+    "Less time for libraries, but more for programs with screens",
+    "About the same time, but with fewer mistakes at the end",
+    "Minutes in place of weeks, measured on the same programs",
+    "The text does not say"
+   ],
+   "answer": 4,
+   "why": "All comparisons are between AI runs with and without the server. No developer was timed.",
+   "where": "evals/results/README.md; docs/report-by-system.md"
+  }
+ ]
+}

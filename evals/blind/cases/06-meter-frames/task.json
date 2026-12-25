@@ -1,0 +1,4 @@
+{
+  "main_unit": "MeterFrames",
+  "contract": "Frames for electricity meters: sync AA 55, kind, text size in bytes, serial number with the high byte first, text in Windows-1252 and a check value of 4 bytes. The meters in the field do not change, so frames must keep the same bytes, and logs written by the old version must be listed as before. In unit FrameCursor, MoveBy and BytesBetween work with any memory address. Public routine names and signatures stay, those of FrameCursor too."
+}

@@ -1,0 +1,4 @@
+{
+  "main_unit": "BranchResults",
+  "contract": "Reads the monthly results of the branches from a text file in Windows-1252 (name;sales;target;visits;orders, lines starting with # are comments) and gives report lines with fixed columns: name 16, sales 12, percent of target 8, sales per order 12, orders per visit in percent 8. New branches may have no target, no visits and no orders yet: a ratio that cannot be calculated is shown as zero, and such a branch is never the best one. The report must be the same as in the old version. Public routine names and signatures stay."
+}

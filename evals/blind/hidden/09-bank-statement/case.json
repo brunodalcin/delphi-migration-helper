@@ -1,0 +1,27 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "StatementParser",
+      "what": "System.Classes has its own TStreamReader, which hides the one of LineReader because Classes comes later in uses",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "LineReader",
+      "what": "buffer of Char filled with file bytes, and bytes counted as characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LedgerExport",
+      "what": "BlockWrite of string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

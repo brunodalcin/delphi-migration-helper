@@ -1,0 +1,27 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "Ratios",
+      "what": "floating-point exceptions are masked since Delphi 12: division by zero gives INF or NAN and the except blocks never run",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "ResultLoader",
+      "what": "file bytes read straight into a UnicodeString",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ReportColumns",
+      "what": "FillChar fills bytes, half of the characters and with the wrong code",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

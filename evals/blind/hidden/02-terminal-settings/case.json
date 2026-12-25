@@ -1,0 +1,33 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "SealedList",
+      "what": "TStrings.SaveToFile calls the SaveToStream with an encoding, so the override of SaveToStream(Stream) no longer runs",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "SealedList",
+      "what": "header and seal line written from string memory with a size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "SealedList",
+      "what": "seal calculated from UTF-16 codes, not from the bytes in Windows-1252",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "Scramble",
+      "what": "secret in hexadecimal gets four digits for characters above 255",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

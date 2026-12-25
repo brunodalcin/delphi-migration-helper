@@ -1,0 +1,4 @@
+{
+  "main_unit": "TerminalSettings",
+  "contract": "Settings of a shop terminal, saved to a sealed text file described in docs/settings-file.md. Old and new versions exchange these files, so the saved bytes must be the same as before, files from the old version must load, and a file changed by hand must be refused with ESettingsError. Values, secret ones too, may have any Windows-1252 character. Public routine names and signatures stay."
+}

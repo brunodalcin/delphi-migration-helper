@@ -2,7 +2,10 @@
 
 A smaller model leaves more room for the server to help. The rules below were written before the first run that counts.
 
-**Result: no clear gain from the server.** Sonnet solved everything with and without it. Haiku failed a few
+**These runs used older versions of the server.** For the current one, see [evals/improvement](../improvement/README.md):
+Haiku gets 58 of 60 right with it, and 33 of 60 without a server.
+
+**Result here: no clear gain from the server.** Sonnet solved everything with and without it. Haiku failed a few
 cases in both arms. In Abbrevia, Haiku left a trap in the code that Free Pascal cannot show.
 
 ## Results, 23 December 2026

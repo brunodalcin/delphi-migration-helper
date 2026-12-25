@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import time
+import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -15,9 +16,9 @@ CHECKS = """
 evals/validate.py --set hard
 evals/stress/stress.py validate
 evals/stress/stress.py validate --set holdout
+evals/stress/stress.py validate --set blind
 evals/validate.py
 evals/stress/stress.py validate --set lists
--m unittest tests/test_server.py
 evals/stress/stress.py report
 -m unittest tests/test_report.py tests/test_analyzer.py tests/test_ide.py
 delphi/generate.py --check
@@ -26,6 +27,13 @@ evals/charts.py --check
 demo/checks/judge.py logic demo/legacy/src --old
 demo/checks/judge.py logic demo/migrated/src
 """.strip().splitlines()
+
+
+def server_tests(parts=4):
+    """The tests of the server wait for compilers, so they run in parts that do not depend on each other."""
+    names = [t.id() for group in unittest.TestLoader().discover(str(ROOT / "tests"), "test_server.py") for case in group
+             for t in case]
+    return ["-m unittest " + " ".join(f"tests.{n}" for n in names[i::parts]) for i in range(parts)]
 
 
 def run(check):
@@ -39,14 +47,15 @@ def run(check):
 def main():
     # Without the compiler some tests are skipped, and that must not look like success.
     print("Free Pascal:", compiler.find_fpc(), flush=True)
-    failed = 0
-    with ThreadPoolExecutor(4) as pool:
-        for check, code, output, seconds in pool.map(run, CHECKS):
-            print(f"{'FAIL' if code else 'ok':5}{seconds:4.0f}s  {check}", flush=True)
+    failed, checks = 0, server_tests() + CHECKS
+    # Half of the processors, so that the machine stays usable.
+    with ThreadPoolExecutor(max(4, (os.cpu_count() or 4) // 2)) as pool:
+        for check, code, output, seconds in pool.map(run, checks):
+            print(f"{'FAIL' if code else 'ok':5}{seconds:4.0f}s  {check[:110]}", flush=True)
             if code:
                 failed += 1
                 print(output)
-    print(f"{len(CHECKS) - failed} of {len(CHECKS)} checks passed")
+    print(f"{len(checks) - failed} of {len(checks)} checks passed")
     sys.exit(bool(failed))
 
 

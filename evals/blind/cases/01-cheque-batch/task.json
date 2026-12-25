@@ -1,0 +1,4 @@
+{
+  "main_unit": "ChequeBatch",
+  "contract": "A batch holds the cheques to print. ChequeWords gives the amount in words, first letter in upper case, filled up with asterisks to 90 characters, exactly as the old version printed it. The batch file goes to the bank: 48 bytes per cheque, text in Windows-1252, and a check value in each record. Files must be byte for byte the same as the old version wrote, and files from the old version must load. Public routine names and signatures stay."
+}
