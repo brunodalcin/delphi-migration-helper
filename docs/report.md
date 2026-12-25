@@ -92,6 +92,8 @@ document among 3,000 others. The table shows how many times it was among the fir
 | Both combined | 14/20 | 1/20 |
 | **By words, with Claude's synonyms** | **20/20** | **11/20** |
 
+![Search in 3,000 documents](charts/search.svg)
+
 The criterion was written before the measurement: semantic search would only go in if it found at least 4
 more documents in the second column, without losing more than 1 in the first. **It met neither
 of the two conditions.**

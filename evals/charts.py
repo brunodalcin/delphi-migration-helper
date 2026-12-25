@@ -5,7 +5,6 @@ python evals/charts.py --check    fail when a chart is out of date
 """
 import json
 import sys
-from base64 import b64encode
 from html import escape
 from pathlib import Path
 
@@ -13,9 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/charts"
 WIDTH, LEFT, RIGHT = 860, 230, 60
 INK, SOFT, TRACK, BLUE, GRAY = "#1f1f1e", "#5b5a57", "#eeedea", "#2a78d6", "#8a8984"
-STATES = {"passed": ("#0b8a20", "\u2713"), "failed": ("#dc3c3d", "\u2717"),
-          "compile error": ("#8f1d1e", "!"), "blocked": ("#fbb315", "\u25a0"),
-          "check in Delphi": (BLUE, "D"), "untested": ("#c9c8c4", "?")}
 
 
 def text(x, y, value, size=15, color=INK, weight=400, anchor="start"):
@@ -50,54 +46,6 @@ def bars(title, subtitle, groups, total, note=""):
             y += 32
         y += 22
     return page(title, subtitle, body, y + (24 if note else 0), note)
-
-
-def modules():
-    data = [(label, json.loads((ROOT / f"evals/reports/{name}.json").read_text("utf-8"))["summary"])
-            for label, name in (("Before migration", "before"), ("After migration", "after"))]
-    total = sum(data[0][1].values())
-    scale, body, y = (WIDTH - LEFT - 28) / total, [], 90
-    for label, summary in data:
-        body.append(text(28, y + 22, label))
-        x = LEFT
-        for state, (color, _) in STATES.items():
-            count = summary[state]
-            if count:
-                body.append(f'<rect x="{x:g}" y="{y}" width="{count * scale - 2:g}" height="32" '
-                            f'rx="3" fill="{color}"/>')
-                dark = state in ("untested", "blocked")
-                body.append(text(x + count * scale / 2 - 1, y + 21, count, 14 if count > 1 else 12,
-                                 INK if dark else "#ffffff", 600, "middle"))
-                x += count * scale
-        y += 50
-    x, y = 28, y + 12
-    for state in (s for s in STATES if any(d[s] for _, d in data)):
-        color, mark = STATES[state]
-        body += [f'<rect x="{x}" y="{y}" width="18" height="18" rx="3" fill="{color}"/>',
-                 text(x + 9, y + 14, mark, 13, INK if state in ("untested", "blocked")
-                      else "#ffffff", 700, "middle"), text(x + 25, y + 14, state, 14)]
-        x += 48 + len(state) * 8
-    after = data[1][1]
-    title = (f"After migration, {after['passed']} of {total} modules pass and "
-             f"{after['failed'] or 'none'} fail")
-    return page(title, f"Module report on the {total}-module sample system, reference solutions, "
-                "Free Pascal, Win32 and Win64", body, y + 72,
-                f"{after['untested']} modules still have no test, so the report does not call "
-                "them done.")
-
-
-def delphi():
-    groups = []
-    for bits in ("Win32", "Win64"):
-        rows = []
-        for name, label in (("Migrated", "Migrated"), ("Legacy", "Old code, unchanged")):
-            lines = (ROOT / f"delphi/results/{name}-{bits}.txt").read_text().splitlines()
-            rows.append((label, sum(x.startswith("PASS ") for x in lines), name == "Migrated"))
-        groups.append((bits, rows))
-    return bars("The migrated cases work in Delphi 13", "Cases that pass, out of 20. "
-                "Reference solutions, Delphi 13 Community Edition", groups, 20,
-                "On Win64, one old case does not compile. The others compile without warnings "
-                "and still fail.")
 
 
 def retrieval():
@@ -271,74 +219,6 @@ def risks():
                 "The warning was designed after seeing this failure. It is not a general score.")
 
 
-PLAIN = (("Mercadinho", "mercadinho", "Shop: login, products and sales"),
-         ("Register", "registration", "Login, people and SQLite, by others"),
-         ("Abbrevia", "abbrevia", "Creates and opens zip files"),
-         ("PowerPDF", "powerpdf", "Writes PDF documents"),
-         ("SysTools", "systools", "E-mail attachments and text search"),
-         ("LockBox3", "lockbox3", "Encrypts data. Worked already"))
-
-
-def overview():
-    """Sonnet in Delphi 13 in plain words: what each project does and how its four runs ended."""
-    rows = lambda name: json.loads((ROOT / f"evals/results/{name}.json").read_text("utf-8"))["runs"]
-    good = lambda row: all(isinstance(c, dict) and all(s == "pass" for s in c.values())
-                           for c in row["checks"].values())
-    key = lambda row: (row["task"], row["arm"], row["round"])
-    first, small = {}, []
-    for row in rows("delphi13"):
-        if row["group"] in ("pilot", "hard"):
-            small.append(good(row))
-        else:
-            first[key(row)] = good(row)
-    fixed = {key(row) for row in rows("delphi13-second-chance") if good(row)}
-    people = json.loads((ROOT / "evals/registration/results/sonnet.json").read_text("utf-8"))["runs"]
-    first |= {key(row): good(row) for row in people if row["stage"] == "first"}
-    fixed |= {key(row) for row in people if row["stage"] == "second" and good(row)}
-    looks = {"once": ("#0b8a20", "#ffffff", "\u2713", "Works at the first build"),
-             "later": ("#cdebd2", INK, "\u2713", "Works after reading Delphi's error"),
-             "no": ("#dc3c3d", "#ffffff", "\u2717", "Wrong results")}
-    body, y, x0 = [], 96, 540
-    for name, task, what in PLAIN:
-        body += [text(28, y + 25, name, 17, weight=600), text(160, y + 25, what, 16, SOFT)]
-        for i, run in enumerate(sorted(k for k in first if k[0] == task)):
-            state = "once" if first[run] else "later" if run in fixed else "no"
-            fill, ink, mark, _ = looks[state]
-            body += [f'<rect x="{x0 + i * 74}" y="{y}" width="66" height="38" rx="6" fill="{fill}"/>',
-                     text(x0 + i * 74 + 33, y + 26, mark, 20, ink, 700, "middle")]
-        y += 50
-    x, y = 28, y + 12
-    for fill, ink, mark, label in looks.values():
-        body += [f'<rect x="{x}" y="{y}" width="20" height="20" rx="4" fill="{fill}"/>',
-                 text(x + 10, y + 15, mark, 13, ink, 700, "middle"), text(x + 28, y + 15, label, 14)]
-        x += 60 + len(label) * 7.2
-    once, total = sum(first.values()), len(first)
-    later = sum(ok or run in fixed for run, ok in first.items())
-    return page(f"{once} of {total} migrations worked at the first build, {later} of {total} after one retry",
-                "Each project was migrated four times by Claude Sonnet 5.6 and tested in Delphi 13",
-                body, y + 64, f"Win32 and Win64, but Register only Win32. Not shown: 20 small cases, where {sum(small)} of "
-                f"{len(small)} runs worked at the first build.")
-
-
-def story():
-    """The demo shop before and after, from the screenshots of the real screens."""
-    def picture(name, x, y, width):
-        data = (ROOT / f"docs/images/{name}.png").read_bytes()
-        height = width * int.from_bytes(data[20:24], "big") / int.from_bytes(data[16:20], "big")
-        return (f'<image x="{x}" y="{y}" width="{width}" height="{height:g}" '
-                f'href="data:image/png;base64,{b64encode(data).decode()}"/>'
-                f'<rect x="{x}" y="{y}" width="{width}" height="{height:g}" fill="none" stroke="#c9c8c4"/>')
-    body = [text(28, 104, "\u2717 Before", 17, "#b3261e", 600),
-            text(28, 128, "It builds. The right password is refused.", 14, SOFT),
-            picture("mercadinho-before", 28, 146, 280),
-            text(350, 262, "\u2192", 40, SOFT, 600, "middle"),
-            text(392, 104, "\u2713 After", 17, "#0b8a20", 600),
-            text(392, 128, "Login, product list and sales work.", 14, SOFT),
-            picture("mercadinho-list", 392, 146, 440)]
-    return page("Same program, before and after the migration", "Real screens of the demo shop, built in Delphi 13",
-                body, 500)
-
-
 def improvement():
     runs = json.loads((ROOT / "evals/improvement/migrations.json").read_text("utf-8"))["runs"]
     rows = [(label, sum(r["solved"] for r in runs if r["arm"] == arm), arm == "new") for label, arm in (
@@ -350,7 +230,8 @@ def improvement():
                 "The gain over the server before comes from 2 of the 10 programs. Data: evals/improvement.")
 
 
-CHARTS = {"improvement": improvement, "overview": overview, "story": story, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+CHARTS = {"improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),
+          "stress": stress, "search": retrieval}
 
 
 def outdated():

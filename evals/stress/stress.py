@@ -168,7 +168,7 @@ def report_large(size=300):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("action", choices=["validate", "analyze", "report"])
-    parser.add_argument("--set", choices=["snippets", "holdout", "lists", "blind", "blind2"], default="snippets")
+    parser.add_argument("--set", choices=["snippets", "holdout", "lists", "blind", "blind2", "blind3"], default="snippets")
     parser.add_argument("--json", metavar="FILE")
     args = parser.parse_args()
     if args.action == "validate":

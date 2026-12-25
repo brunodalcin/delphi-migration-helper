@@ -1,4 +1,4 @@
-"""Migrate the blind cases with Claude, with no server, the old one and the new one, and judge them in Delphi 13.
+"""Migrate the blind cases with Claude, with no server, only Delphi, the old server and the new one, and judge them in Delphi 13.
 
 python evals/improvement/migrate.py run DIR --old OLD_SRC --arms without old --rounds 1 2 3 4
 python evals/improvement/migrate.py build DIR          build every result in Delphi, in one go
@@ -31,7 +31,21 @@ from delphi_migration_helper.compiler import find_fpc, without_unicode     # noq
 from validate import NEW, build_and_run     # noqa: E402
 
 BLIND = EVALS / "blind"
-ARMS = ("without", "old", "new")
+ARMS = ("without", "delphi", "old", "new")
+# The arm "delphi" has the same server with only the tool build, and without its analysis, to see what access to Delphi alone gives.
+ONLY_BUILD = '''from . import ide, server
+
+_, schema, notes = server.TOOLS["build"]
+server.TOOLS = {"build": (
+    "Build with the installed Delphi and return its errors and warnings, each with its line. With run true it also runs the "
+    "console programs that you give and returns their output. It takes from some seconds to some minutes, opens a Delphi window "
+    "and writes nothing in the project. Example: {\\"files\\": [\\"tests/OrdersTest.dpr\\"], \\"run\\": true}.", schema, notes)}
+server.INSTRUCTIONS = "This server builds and runs Delphi code with the Delphi installed here."
+ide.BUILT = "Delphi built it. This shows that the code compiles, not that it works."
+whole = ide.build
+ide.build = lambda *a, **k: {key: value for key, value in whole(*a, **k).items() if key != "risks_left"}
+server.main()
+'''
 TASK = """# Task
 
 This folder holds part of a Delphi 7 system: code in `src`{docs}. Migrate it to Delphi 13, for Win32 and Win64.
@@ -80,12 +94,14 @@ def run_all(args):
     if base.is_relative_to(REPO) or not claude:
         sys.exit("DIR must be outside this repository, and CLAUDE must point to Claude Code")
     base.mkdir(parents=True, exist_ok=True)
-    sources = {"old": args.old, "new": REPO / "src"}
+    sources = {"old": args.old, "new": REPO / "src", "delphi": REPO / "src"}
     for arm in set(args.arms) - {"without"}:
         # Each arm has its own copy, frozen at the first run. Its path does not say which version it is.
         place = base / f"tools-{arm}"
         if not place.exists():
             shutil.copytree(sources[arm], place / "server", ignore=shutil.ignore_patterns("__pycache__", "*.egg-info"))
+            if arm == "delphi":
+                (place / "server/delphi_migration_helper/__main__.py").write_text(ONLY_BUILD, "utf-8")
     fpc = find_fpc(None)
 
     def one(job):
