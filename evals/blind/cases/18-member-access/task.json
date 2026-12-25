@@ -1,0 +1,4 @@
+{
+  "main_unit": "MemberAccess",
+  "contract": "Members of a sports club enter with their number and a password. Passwords set with the old version must keep working, also those with accents, and three wrong ones block the member. The member file must be byte for byte the same as the old version wrote, and files from the old version must load. docs/member-file.md describes the file. Public routine names and signatures stay."
+}

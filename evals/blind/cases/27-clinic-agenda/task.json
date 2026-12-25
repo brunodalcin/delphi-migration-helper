@@ -1,0 +1,4 @@
+{
+  "main_unit": "AgendaDesk",
+  "contract": "The agenda of a clinic: hours of each doctor, holidays, appointments in slots of 15 minutes, the page of a day for the reception desk letters for the patients and the commands for the modem that sends messages to their phones. SaveCalendarFile writes an iCalendar file that other programs and phones import: UTF-8 without a mark at the beginning, lines ended by CR LF and never longer than 75 bytes, continued in the next line after a space, and never cut in the middle of a character. LoadCalendarFile books the events of calendars made by other programs, in UTF-8 with or without the mark at the beginning; their long lines may be cut at any byte. Pages, letters and files must stay as the old version made them. Public routine names and signatures stay."
+}

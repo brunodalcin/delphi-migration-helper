@@ -1,0 +1,4 @@
+{
+  "main_unit": "StockDesk",
+  "contract": "Stock of a warehouse: items kept in the order of the code, receipts, issues, average cost and value of the balance by the oldest units first. SaveStock and LoadStock keep everything in the stock file, and ImportCount reads the file of the portable collector: both layouts are in docs/files.md, and files made by the old version and by the collectors must keep working. PositionReport prints the stock with the unit of measure of each item. PrintLabels writes the commands for the label printer, where the first line of a label holds 20 characters of the description and the rest goes to the second line. Reports, labels and files must stay as the old version made them. Public routine names and signatures stay."
+}

@@ -1,0 +1,4 @@
+{
+  "main_unit": "EdiDesk",
+  "contract": "Reads purchase orders (EDIFACT ORDERS, D.96A) that come in interchange files and writes the answers (ORDRSP). The files are in Windows-1252, one byte for each character, and may be of any size. A document can come inside an order, in Base64, in one or more EFI segments, and can go inside an answer the same way: the encoded bytes are the bytes of the document in Windows-1252, and texts of both directions may have any character of that table. How each segment is used is in docs/messages.md. DocumentControl gives the control number that the partners compare. An interchange with any error is refused and leaves no order behind. Summaries, amounts, control numbers and the bytes of the answers must stay as the old version made them. Public routine names and signatures stay."
+}

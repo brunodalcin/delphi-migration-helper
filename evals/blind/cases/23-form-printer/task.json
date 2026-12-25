@@ -1,0 +1,4 @@
+{
+  "main_unit": "FormPrinter",
+  "contract": "Prints forms from a text template and a text data file, both in Windows-1252; the template language is in docs/template.md. FormText gives the pages as text and PrintForm writes the bytes for a matrix printer: ESC/P commands, one byte for each character, text in the OEM characters of the Windows where the program runs (the printer uses the same table). The result must stay as the old version made it, for forms of any size, in both cases. Wrong templates and data files must still be refused with an error. Public routine names and signatures stay."
+}

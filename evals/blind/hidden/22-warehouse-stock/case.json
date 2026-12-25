@@ -1,0 +1,47 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "StkReport",
+      "what": "calls a global function UnitName inside a method, where TObject.UnitName now comes first",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "StkLabel",
+      "what": "calls a global function UnitName inside a method, where TObject.UnitName now comes first",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ItemIndex",
+      "what": "keeps pointers in places of 4 bytes, in memory that it manages itself",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CollectorFile",
+      "what": "arrays of Char in the record of a file double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "StkLabel",
+      "what": "gives SizeOf of an array of Char to StrLCopy, which counts characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "StkStore",
+      "what": "writes and reads the memory of strings with their length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "note": "Free Pascal refuses the call of UnitName in the old mode too, because its TObject has the same function. The old version was checked with the call written as Measures.UnitName and is otherwise unchanged."
+}

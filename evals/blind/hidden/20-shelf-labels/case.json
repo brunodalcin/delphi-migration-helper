@@ -1,0 +1,28 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "LabelLayout",
+      "what": "TRect has the properties Width and Height, which inside with hide the variables of the same name",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LabelFile",
+      "what": "TStream has its own WriteData, which inside with hides the method of the class, so the check value misses the texts",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "FontTable",
+      "what": "table indexed by Char has 65536 entries, but the font file has 256",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "notes": "Free Pascal has TRect.Width and TRect.Height also in the old mode, so the legacy unit LabelLayout gives wrong places there. The legacy code was checked in Free Pascal with the two variables under other names."
+}

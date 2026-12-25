@@ -1,0 +1,28 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "PasswordSeal",
+      "what": "HashValue with a text and AsHex are from Indy 9: the MD5 class of the Indy in Delphi 13 no longer has them",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PasswordSeal",
+      "what": "HashStringAsHex of Indy 10 takes the text as ASCII unless an encoding is given, so passwords with accents get another seal",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "Veil",
+      "what": "mixed bytes from 128 to 159 become characters that Windows-1252 cannot write, and come back as other characters when the file is read",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "notes": "PasswordSeal cannot be built in Free Pascal, which has no Indy, nor with the original Delphi 7. The other units were checked in Free Pascal with a PasswordSeal that uses its md5 unit."
+}

@@ -1,0 +1,40 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "PayCalendar",
+      "what": "writes the global variable LongMonthNames, which is now a field of FormatSettings",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "PayTimesheet",
+      "what": "makes a string with SetString over the bytes of a TMemoryStream through PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PaySlipText",
+      "what": "copies text into a line with Move and a size counted in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PayBank",
+      "what": "writes the memory of a string to the bank file, one byte for each character",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PayHistory",
+      "what": "keeps Extended in the record of a file: 10 bytes in Win32 and 8 in Win64",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

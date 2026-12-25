@@ -1,0 +1,4 @@
+{
+  "main_unit": "Replication",
+  "contract": "The head office turns changes of customers, phones and discounts into SQL commands and sends them to the branches in a script file. The commands must be the same as the old version made, with texts and dates between quotes. Script files must be byte for byte the same as the old version wrote, files from the old version must load, and a file that was changed on the way must be refused. docs/script-file.md describes the file. Public routine names and signatures stay."
+}

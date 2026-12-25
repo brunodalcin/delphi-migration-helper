@@ -1,0 +1,41 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "IcsText",
+      "what": "keeps the result of UTF8Encode in a string, which turns it back, and cuts lines by characters",
+      "delphi": "warns",
+      "fpc": "shows"
+    },
+    {
+      "unit": "IcsText",
+      "what": "loads a UTF-8 file with TStringList and decodes the lines, which were decoded already or cut inside a character",
+      "delphi": "warns",
+      "fpc": "shows"
+    },
+    {
+      "unit": "AgGrid",
+      "what": "a record with variants puts an Integer over an object: clearing it leaves half of the address in Win64",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "AgPage",
+      "what": "inside with TStringList, IsEmpty is now the property of the list and not the method of the page",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "AgSms",
+      "what": "gives PChar to MultiByteToWideChar where the bytes come from",
+      "delphi": "refuses",
+      "fpc": "shows"
+    }
+  ],
+  "note": "Free Pascal 3.2 already has strings with a code page and finds the mark of UTF-8 in LoadFromFile, so the old version was checked with these two calls written by hand as Delphi 7 has them. The rest of the code is unchanged."
+}

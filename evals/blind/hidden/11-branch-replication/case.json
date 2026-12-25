@@ -1,0 +1,27 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "SqlText",
+      "what": "a string in a Variant is varUString in Delphi 13, which the case of varString and varOleStr does not know, so texts lose their quotes",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "ScriptFile",
+      "what": "the text of the list is written from string memory with the size in characters: half of the text, in UTF-16",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "ScriptFile",
+      "what": "CRC-32 over string memory: half of the text, in UTF-16",
+      "delphi": "silent",
+      "fpc": "hidden"
+    }
+  ]
+}

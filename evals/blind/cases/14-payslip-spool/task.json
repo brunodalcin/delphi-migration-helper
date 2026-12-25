@@ -1,0 +1,4 @@
+{
+  "main_unit": "PaySlips",
+  "contract": "Prints pay slips on a matrix printer through a spool file. The spool file must be byte for byte the same as the old version wrote. NetText and SlipMonthText show on the screen the same money and month texts as the slip, also on a computer with other regional settings. docs/spool-file.md describes the file and the formats. Public routine names and signatures stay."
+}

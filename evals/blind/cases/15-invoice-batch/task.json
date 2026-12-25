@@ -1,0 +1,4 @@
+{
+  "main_unit": "InvoiceBatch",
+  "contract": "Collects the invoices of the day and writes them in a batch file for the tax office. The batch file must be byte for byte the same as the old version wrote, and SaveBatch returns the Adler-32 of the batch as 8 hexadecimal digits. Batch files from the old version must load. docs/batch-file.md describes the file. Public routine names and signatures stay."
+}

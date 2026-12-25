@@ -1,0 +1,4 @@
+{
+  "main_unit": "RecipeBook",
+  "contract": "Keeps the recipes of a chain of restaurants and gives the shopping line of each ingredient for any number of portions. The recipe file must be byte for byte the same as the old version wrote, and files from the old version must load. docs/recipe-file.md describes the file and the shopping lines. Public routine names and signatures stay."
+}

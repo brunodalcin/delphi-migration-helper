@@ -1,0 +1,46 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "LogBytes",
+      "what": "functions in assembler expect the parameter in EAX, but in Win64 it comes in ECX",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LogNames",
+      "what": "the branch for programs of 16 bits, after IFDEF WIN32, is what Win64 takes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LogFrame",
+      "what": "keeps the bytes of the frames in strings and copies numbers out of their memory",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LogLine",
+      "what": "reads and writes bytes through the memory of a string",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "AlarmRun",
+      "what": "gives PChar to WinExec, which only has the version with PAnsiChar",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ColdChart",
+      "what": "fills a string with FillChar and its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

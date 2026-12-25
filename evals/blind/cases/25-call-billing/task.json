@@ -1,0 +1,4 @@
+{
+  "main_unit": "CallDesk",
+  "contract": "Bills the telephone calls of a company. LoadCalls reads the file saved from the serial port of the telephone exchange, LoadRates the text file with prefixes and prices (Windows-1252), CloseBills rates the calls and gives each one to its extension. PrintBill, PrintSummary, PrintHours and ArchiveText give texts with fixed columns: numbers of calls are whole numbers and amounts have two decimals. SaveArchive adds records to the archive, which other programs read. The layouts of the files are in docs/files.md. Texts, amounts and files must stay as the old version made them, and old archives must load. Public routine names and signatures stay."
+}

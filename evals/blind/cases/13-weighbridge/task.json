@@ -1,0 +1,4 @@
+{
+  "main_unit": "Weighbridge",
+  "contract": "Trucks are weighed when they arrive and when they leave, and the difference is what is paid. TicketValue and TicketFreight follow the rules for values in docs/scale-files.md to the cent, as on the tickets that the old version printed. The file of the day must be byte for byte the same as the old version wrote, and files from the old version must load. LoadTares returns False when the file cannot be opened, and then the tares loaded before stay in use. docs/scale-files.md describes the files too. Public routine names and signatures stay."
+}

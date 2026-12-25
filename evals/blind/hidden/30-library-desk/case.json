@@ -1,0 +1,39 @@
+{
+  "level": 4,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "LibWords",
+      "what": "a constant table indexed by Char has 256 values, and now there are 65536",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LibCodes",
+      "what": "takes the lowest byte of a character for a hash that has to stay the same",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LibSecret",
+      "what": "hides text with two hexadecimal digits for each character, whose codes are now larger than 255",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LibMarcFile",
+      "what": "sees a file in memory through PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "LibFines",
+      "what": "does whole arithmetic with 19 digits in Extended, which in Win64 is a Double",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}
