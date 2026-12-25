@@ -24,7 +24,9 @@ correct them, propose changes for your approval, and build and run the result in
 
 **It probably helps a small model, mostly because the AI can build and run its work in your real Delphi.**
 
-![Migrations that work in Delphi 13](docs/charts/haiku.svg)
+![Bar chart: 93% of migrations work with the server, 64% without it](docs/charts/haiku.svg)
+
+*Old programs moved to Delphi 13 by Claude Haiku 5.5. The AI did not see the test that decides.*
 
 - **Three studies with Claude Haiku 5.5, 46 programs:** 123 of 132 migrations work with the server, 84 of 132 without it.
 - **Not a full proof:** only the first study met, alone, the rule that we fixed before it. In the newest it was 31 against 26 of 32 (p = 0.25).

@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="One warning made the smallest model reliable on this trap" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="860" height="256" rx="10" fill="#ffffff"/>
-<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">One warning made the smallest model reliable on this trap</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Runs that solved case h04, out of 20. Claude Haiku 5.5, Free Pascal</text>
-<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">The bug spans three units, and the task names only one</text>
-<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
-<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="114" width="399" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">14</text>
-<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Server, before</text>
-<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="146" width="285" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">10</text>
-<text x="28" y="193" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Server, with risks_left</text>
-<rect x="230" y="178" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="178" width="570" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="193" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20</text>
-<text x="28" y="236" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">The warning was designed after seeing this failure. It is not a general score.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 254" width="860" height="254" role="img" aria-label="One warning solves a trap that Haiku kept missing" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="254" rx="10" fill="#ffffff"/>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">One warning solves a trap that Haiku kept missing</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Runs that solve one case, h04, in Free Pascal</text>
+<text x="28" y="104" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">One bug in three units, and the task names only one</text>
+<text x="28" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">With the warning</text>
+<rect x="230" y="118" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="118" width="480" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20 of 20</text>
+<text x="28" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Without the warning</text>
+<rect x="230" y="148" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="148" width="240" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">10 of 20</text>
+<text x="28" y="194" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Without the server</text>
+<rect x="230" y="178" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="178" width="336" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="194" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">14 of 20</text>
+<text x="28" y="234" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">We wrote the warning for this case, so this is not a general score.</text>
 </svg>

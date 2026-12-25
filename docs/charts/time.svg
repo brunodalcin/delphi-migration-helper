@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 582" width="860" height="582" role="img" aria-label="Average time of each migration, with and without the server" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 582" width="860" height="582" role="img" aria-label="Time for each migration" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="860" height="582" rx="10" fill="#ffffff"/>
-<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">Average time of each migration, with and without the server</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Claude Sonnet 5.6. Mean minutes per run, before the first Delphi build</text>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">Time for each migration</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Mean minutes, Claude Sonnet 5.6</text>
 <text x="290" y="106" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Average time</text>
 <text x="620" y="106" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="end">Runs</text>
 <text x="735" y="106" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="end">Each run, min</text>
@@ -90,6 +90,6 @@
 <text x="620" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">2</text>
 <text x="735" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">3.7 and 3.4</text>
 <text x="832" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">2 of 2</text>
-<text x="28" y="538" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">All 50 runs added: 174 min with the server, 224 without. Chance can explain it (p = 0.32).</text>
-<text x="28" y="562" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">* Passed every check in Delphi 13 at the first build. Several runs shared the machine.</text>
+<text x="28" y="538" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Total: 174 min with the server, 224 without. The gap can be chance (p = 0.32).</text>
+<text x="28" y="562" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">* Passed every check in Delphi 13 at the first build. Time is measured before that build.</text>
 </svg>
