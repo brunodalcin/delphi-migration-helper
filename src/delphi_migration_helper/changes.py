@@ -37,10 +37,12 @@ class Changes:
             if full not in originals:
                 originals[full] = (full.read_bytes(), self.project.read(full))
                 new[full] = originals[full][1].text
+                if "\ufffd" in new[full] or originals[full][1].encode(new[full]) != originals[full][0]:
+                    raise ToolError(f"{edit['file']} has bytes that cannot be written back unchanged, so this tool does not "
+                                    "change it. Edit the file directly, and keep the other bytes as they are.")
             old = edit["old_text"].replace("\r\n", "\n")
-            found = [m for m in re.finditer(re.escape(old), new[full])] if old else []
-            if not found and "\r\n" in new[full]:      # a file with both kinds of line end
-                found = [m for m in re.finditer(r"\r?\n".join(map(re.escape, old.split("\n"))), new[full])] if old else []
+            # A file may have both kinds of line end.
+            found = list(re.finditer(r"\r?\n".join(map(re.escape, old.split("\n"))), new[full])) if old else []
             times = len(found)
             if times != 1:
                 raise ToolError(f"{edit['file']}: old_text must occur exactly once, "
@@ -100,7 +102,7 @@ class Changes:
             self.git("switch", *([BRANCH] if exists else ["-c", BRANCH]))
             try:
                 self.check_ready(files)     # an existing branch may hold other contents
-            except ToolError as error:
+            except (ToolError, OSError) as error:
                 self.git("switch", *back)
                 raise ToolError(f"{error} This is about the branch {BRANCH}, which has other contents than "
                                 f"{here or 'the current commit'}. You are still on {here or 'the same commit'}.") from None
@@ -113,6 +115,8 @@ class Changes:
             for full, (raw, _) in files.items():
                 full.write_bytes(raw)
             self.git("reset", "-q", "--", *names, check=False)
+            if here != BRANCH:
+                self.git("switch", *back, check=False)
             raise
         del self.pending[key]
         commit = self.git("rev-parse", "HEAD").stdout.strip()

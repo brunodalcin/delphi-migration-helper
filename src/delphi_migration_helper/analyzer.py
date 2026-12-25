@@ -7,6 +7,7 @@ import re
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from functools import lru_cache
+from types import SimpleNamespace
 
 DOCS = "https://docwiki.embarcadero.com/RADStudio/"
 UNICODE = DOCS + "Alexandria/en/Unicode_in_RAD_Studio"
@@ -582,8 +583,8 @@ def win64_traps(text, code, types, names, add, scan):
     tables = {n for n, v in types.types.items() if types.of_type(v) == "pointers"}
     tables |= {n for n, v in targets.items() if v in tables}
     if tables:
-        holders = {n.lower() for m in re.finditer(rf"((?:\w+\s*,\s*)*\w+)\s*:\s*(?:{'|'.join(map(re.escape, tables))})\b", code, re.I)
-                   for n in re.findall(r"\w+", m[1])}
+        table = re.compile(rf"(?:{'|'.join(map(re.escape, tables))})\b", re.I)
+        holders = {n for n, places in declarations(code).items() if any(table.match(code, at) for _, at in places)}
         for match, parts in calls(code, r"\b(?:Move|FillChar|CompareMem|GetMem|ReallocMem|AllocMem)"):
             if any(last(p.rstrip("^ ")).lower() in holders for p in parts) and re.search(
                     rf"\bSizeOf\s*\(\s*(?:{names})\s*\)|(?<!\))\s*\*\s*4\b|\b4\s*\*(?!\s*SizeOf\b)|\bshl\s+2\b", ", ".join(parts), re.I):
@@ -605,8 +606,9 @@ def win64_traps(text, code, types, names, add, scan):
             add("pointer-layout", record.start())
 
     # Functions that Windows calls, and answers of Windows that hold an address.
+    given_away = {m[1].lower(): m.start() for m in re.finditer(r"@\s*(\w+)", code)}       # the last place of each
     for match in re.finditer(r"\b(?:function|procedure)\s+(\w+)\s*\(([^)]*)\)[^;]*;\s*stdcall\s*;(?!\s*external)", code, re.I):
-        if re.search(rf"@\s*{match[1]}\b", code) and any(
+        if match[1].lower() in given_away and any(
                 re.fullmatch(CARRIES_ADDRESS, n, re.I) and types.of_type(p[2]) == "int32"
                 for p in re.finditer(r"((?:\w+\s*,\s*)*\w+)\s*:\s*(\w+)", match[2]) for n in re.findall(r"\w+", p[1])):
             add("callback-32bit", match.start())
@@ -621,9 +623,11 @@ def win64_traps(text, code, types, names, add, scan):
     if first and not re.search(r"\bvtInt64\b", code, re.I):
         add("int64-argument", first.start())
     # A stdcall routine declared between the heading of another one and its begin.
+    heads = [(m.start(), m[0].lower()) for m in re.finditer(
+        r"^(?:(?:class\s+)?(?:function|procedure)|constructor|destructor|end\s*[;.])", code, re.I | re.M)]
     for match in re.finditer(r"^[ \t]+(?:function|procedure)\s+(\w+)\s*(?:\([^)]*\))?[^;]*;\s*stdcall\s*;(?!\s*external)", code, re.I | re.M):
-        outer = [m for m in re.finditer(r"^(?:(?:class\s+)?(?:function|procedure)|constructor|destructor|end\s*[;.])", code[:match.start()], re.I | re.M)]
-        if outer and not outer[-1][0].lower().startswith("end") and re.search(rf"@\s*{match[1]}\b", code[match.end():]):
+        above = bisect_left(heads, (match.start(), ""))
+        if above and not heads[above - 1][1].startswith("end") and given_away.get(match[1].lower(), 0) > match.end():
             add("nested-callback", match.start())
 
     # Machine code written by hand: at least two instructions of the 32-bit processor.
@@ -714,7 +718,9 @@ def findings_of(text, aliases):
     types = Types(code, aliases)
     root = lambda expression, match: types.root(expression, match.start())
     unlike_text = {"bytes", "array", "short text", "record", "pointers", "ansi"}
-    scaled = re.compile(r"\bSizeOf\s*\(\s*(?:(?:Wide)?Char|\w+\s*\[\s*\w+\s*\])\s*\)", re.I)
+    one_item = re.compile(r"\bSizeOf\s*\(\s*(?:(?:Wide)?Char|(\w+)\s*\[\s*\w+\s*\])\s*\)", re.I)
+    # The size of one letter, and not that of one byte.
+    scaled = SimpleNamespace(search=lambda part: any(not m[1] or types.of(m[1], len(code)) != "bytes" for m in one_item.finditer(part)))
 
     def in_bytes(expression, match):
         """Is this size already multiplied by SizeOf(Char), here or where its variable was set?"""

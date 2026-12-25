@@ -279,7 +279,8 @@ class Server:
             self.send({"id": key, "error": {"code": -32602, "message": "Invalid params"}})
             return
         if method == "initialize":
-            self.can_ask = "elicitation" in (params.get("capabilities") or {})
+            able = params.get("capabilities")
+            self.can_ask = isinstance(able, dict) and "elicitation" in able
             wanted = params.get("protocolVersion")
             result = {"protocolVersion": wanted if wanted in VERSIONS else VERSIONS[0],
                       "capabilities": {"tools": {}}, "instructions": INSTRUCTIONS.format(
@@ -292,6 +293,9 @@ class Server:
                                 | ({"_meta": {"anthropic/alwaysLoad": True}} if n in AT_START else {})
                                 for n, (d, s, a) in TOOLS.items()
                                 if n != "build" or self.delphi != "off"]}
+        elif method == "tools/call" and any(m.get("method") == "notifications/cancelled" and isinstance(m.get("params"), dict)
+                                            and m["params"].get("requestId") == key for m in self.waiting):
+            return      # cancelled while it waited for another question
         elif method == "tools/call" and params.get("name") in TOOLS:
             failed, self.current = False, key
             try:

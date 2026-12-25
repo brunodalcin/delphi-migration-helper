@@ -65,7 +65,8 @@ def decode(data, ansi="cp1252"):
             break
         if encoding == "utf-8" and data.isascii():
             encoding = ansi     # an old compiler reads new accents as ANSI
-    text = data.decode(encoding, "replace" if encoding == "utf-16" else "strict")
+    # Damaged Unicode is still shown, and broken_letters names the file.
+    text = data.decode(encoding, "replace" if encoding in ("utf-16", "utf-8-sig") else "strict")
     crlf = "\r\n" in text and text.count("\n") == text.count("\r\n")
     return TextFile(text.replace("\r\n", "\n") if crlf else text, encoding, crlf)
 
@@ -139,43 +140,93 @@ class Project:
         """Return the folders with source code, in the order in which a compiler must search them.
 
         Old projects keep copies of a unit, such as Backup/Orders.pas. Taking the wrong one would test code that nobody
-        ships. So the copy that a program names, or that lies beside the code in use, comes first. Otherwise we ask.
+        ships. The right copy is one that was given, that a program names, or that lies beside the code in use or in a
+        search path of the project. When none of this decides, or no order of the folders gives the right one, we ask.
         """
-        units = {}
-        for full in self.files({".pas"}):
-            units.setdefault(full.stem.lower(), []).append(full)
-        chosen = {f.stem.lower(): f for f in seeds if f.suffix.lower() == ".pas"}
-        first = [f.parent for f in seeds]
+        copies = {}
+        for full in self.files({".pas", ".inc"}):
+            copies.setdefault(full.name.lower(), []).append(full)
+        chosen = {f.name.lower(): f for f in seeds}
+        trusted = [f.parent for f in seeds]
         for seed in seeds:
             if seed.suffix.lower() == ".dpr":
-                for start, end, name in named_paths(self.read(seed).text):
+                for _, _, name in named_paths(self.read(seed).text):
                     full = (seed.parent / name).resolve()
                     if full.is_file():
-                        chosen.setdefault(full.stem.lower(), full)
-                        first.append(full.parent)
-        first += [p for p in map(Path, paths) if p.is_dir()]
-        seen, work, unsure = set(seeds), list(seeds), {}
+                        chosen.setdefault(full.name.lower(), full)
+        named = [f.parent for f in chosen.values()]
+        trusted += [p for p in map(Path, paths) if p.is_dir()]
+        contents = {}
+
+        def differ(one, two):
+            for f in (one, two):
+                if f not in contents:
+                    contents[f] = f.read_bytes()
+            return contents[one] != contents[two]
+
+        def ask(name):
+            raise ToolError(f"There are {len(copies[name])} different files for {copies[name][0].name}, and it is not certain "
+                            f"which one the compiler would take: {', '.join(self.name(f) for f in copies[name][:5])}. Give the "
+                            "right one together with the program, name it in the uses clause of the program with in 'path', or "
+                            "move the other copies out of the project.")
+
+        # Whether a file is one of several equal copies. Then the folder where it lies says nothing about the others.
+        work, reached, open_names, used = [(f, True) for f in chosen.values()], set(chosen.values()), {}, []
         while work:
-            user = work.pop()
-            for name in {u.split(".")[-1].lower() for u in used_units(self.read(user).text)}:
-                copies = units.get(name, [])
-                full = chosen.get(name) or next((f for p in first for f in copies if f.parent == p), None)
-                if not full and len(copies) > 1 and len({f.read_bytes() for f in copies}) > 1:
-                    unsure[name] = copies
+            user, certain = work.pop(0)
+            text = self.read(user).text
+            wanted = {f"{u.lower()}.pas" for u in used_units(text)}
+            for name in re.findall(r"\{\$I(?:NCLUDE)?\s+'?([^'}*\n]+?)'?\s*\}", text, re.I):
+                if not (user.parent / name).is_file():
+                    wanted.add(re.split(r"[\\/]", name)[-1].lower())
+            for name in sorted(wanted & copies.keys()):
+                here = copies[name]
+                beside = next((f for f in here if certain and f.parent == user.parent), None)
+                known = chosen.get(name)
+                if known:
+                    if beside and name in open_names and differ(known, beside):
+                        ask(name)       # two units would each take their own copy
                     continue
-                full = full or (copies[0] if copies else None)
-                if full and full not in seen:
-                    seen.add(full)
-                    work.append(full)
-                    if full.parent not in first and full.is_relative_to(self.root):
-                        first.append(full.parent)
-        for name, copies in unsure.items():
-            if not any(f.parent in first for f in copies):
-                raise ToolError(f"There are {len(copies)} different files for the unit {copies[0].stem}: "
-                                f"{', '.join(self.name(f) for f in copies[:5])}. Give the right one together with the program, "
-                                "or name it in the uses clause of the program with in 'path'.")
+                full = next((f for p in trusted for f in here if f.parent == p), None)
+                if not full and beside:
+                    full, open_names[name] = beside, True
+                sure = bool(full) or len(here) == 1
+                if not full and any(differ(here[0], f) for f in here[1:]):
+                    used.append(name)
+                    continue
+                chosen[name] = full = full or here[0]
+                if full not in reached:
+                    reached.add(full)
+                    work.append((full, sure))
+        for name in used:
+            if name not in chosen:
+                ask(name)
+
         others = sorted({f.parent for f in self.files({".pas", ".inc", ".dfm"})})
-        return list(dict.fromkeys([*first, *others]))
+        order = list(dict.fromkeys([*trusted, *named, *(f.parent for f in chosen.values()), *others]))
+        # A compiler searches folder by folder. So the folder of the right copy must come before those of the others.
+        after = {}
+        for name, full in chosen.items():
+            for other in copies.get(name, ()):
+                if other.parent != full.parent and differ(full, other):
+                    after.setdefault(other.parent, {})[full.parent] = name
+        sorted_folders = []
+        while order:
+            free = next((p for p in order if not any(q in order for q in after.get(p, ()))), None)
+            # The folder of the program is always searched first.
+            if free is None or not sorted_folders and free != order[0]:
+                ask(next(name for q, name in after[order[0]].items() if q in order))
+            order.remove(free)
+            sorted_folders.append(free)
+        return sorted_folders
+
+    def defines(self, program, target):
+        """The defines of a program, or for a test without its own settings, those that all other programs agree on."""
+        own = self.settings(program, target)[1]
+        if own or any(program.with_suffix(kind).is_file() for kind in (".dproj", ".bdsproj", ".dof", ".cfg")):
+            return own
+        others = {tuple(d) for f in self.files({".dpr"}) if (d := self.settings(f, target)[1])}
+        return list(others.pop()) if len(others) == 1 else []
 
     def settings(self, program, target="win32"):
         """Return the search paths, defines and namespaces of the project file beside a program, and none of its commands."""
@@ -188,7 +239,8 @@ class Project:
             return [], [], []
         clean = lambda values: list(dict.fromkeys(v for v in (v.strip().strip('"') for v in values) if v
                                                   and not v.startswith("$(DCC_") and "$" not in re.sub(r"\$\(\w+\)", "", v)))
-        paths = [p for p in clean(paths) if not re.match(r"\$\(DELPHI\)", p, re.I)]
+        # A path to another computer would make Windows sign in there.
+        paths = [p for p in clean(paths) if not re.match(r"\$\(DELPHI\)|[\\/]{2}", p, re.I)]
         return ([p if p.startswith("$") else str((program.parent / p).resolve()) for p in paths],
                 [d for d in clean(defines) if re.fullmatch(r"\w+(=\w*)?", d)], clean(namespaces))
 
@@ -199,7 +251,9 @@ def named_paths(text):
     for clause in re.finditer(r"\b(?:uses|contains)\b[^;]*;", code, re.I):
         for match in re.finditer(r"\bin\s+('[^']*')", clause[0], re.I):
             start, end = clause.start() + match.start(1), clause.start() + match.end(1)
-            yield start, end, text[start + 1:end - 1].replace("''", "'")
+            name = text[start + 1:end - 1].replace("''", "'")
+            if not re.match(r"[\\/]{2}", name):
+                yield start, end, name
 
 
 def from_dproj(text, target):
@@ -208,10 +262,19 @@ def from_dproj(text, target):
     keys = dict(re.findall(r'<BuildConfiguration\s+Include="([^"]+)">\s*<Key>(\w+)</Key>', text))
     keys = {name.lower(): key for name, key in keys.items()}
     key = keys.get(chosen[1].lower() if chosen else "debug", keys.get("debug"))
+    parents = dict(re.findall(r"<Key>(\w+)</Key>\s*<CfgParent>(\w+)</CfgParent>", text))
+    mine = {key}
+    while (above := parents.get(key)) and above not in mine:
+        mine.add(above)
+        key = above
+    older = re.search(r"<Configuration\s+Condition=\"[^\"]*\">\s*(\w+)", text)     # Delphi 2007
     kept = []
     for condition, body in re.findall(r"<PropertyGroup(?:\s+Condition=\"([^\"]*)\")?\s*>(.*?)</PropertyGroup>", text, re.S):
-        other = [k for k in re.findall(r"\$\((Cfg_\d+)(?:_\w+)?\)", condition) if key and k != key]
+        other = [k for k in re.findall(r"\$\((Cfg_\d+)(?:_\w+)?\)", condition) if key and k not in mine]
         platforms = re.findall(r"\$\((?:Base|Cfg_\d+)_(\w+)\)", condition)
+        named = re.search(r"==\s*'(\w+)\|", condition)
+        if named and named[1].lower() != (older[1].lower() if older else "debug"):
+            continue
         if not other and (not platforms or target in (p.lower() for p in platforms)):
             kept.append(body)
     values = lambda name: [v for body in kept for block in re.findall(rf"<{name}>([^<]*)</{name}>", body)
