@@ -1,0 +1,4 @@
+{
+  "main_unit": "AuHouse",
+  "contract": "The sales of an auction house. OpenSale starts a sale with its number. LoadLots reads the lots (number, title, seller, estimate, reserve, separated by tabs, text in Windows-1252) and LoadWrittenBids the bids that people left at the desk. NextLot puts a lot on the stand, Bid takes a bid from the room, and written bids answer by themselves until their limit; Knock ends the lot. While a lot is on the stand the screen of the room shows it. TotalFor and PaymentFor give what a buyer pays and what a seller gets. PrintSlip prints the slip of a buyer on a port or into a file, and SaveResults writes the results. The formats of the written bids, the screen, the slip and the results are in docs/interfaces.md, and the machines and programs on the other side are not changed. All amounts, texts and bytes must stay as the old version made them. Public routine names and signatures stay."
+}

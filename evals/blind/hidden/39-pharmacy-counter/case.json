@@ -1,0 +1,40 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "PhDates",
+      "what": "uses the global variables DateSeparator, ShortDateFormat and TwoDigitYearCenturyWindow, which are now fields of FormatSettings",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "PhSearch",
+      "what": "StrUtils, later in the uses, now has a ContainsText with the parameters in the other order",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PhLabel",
+      "what": "fills an array of Char with FillChar, which puts the same value in each byte",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PhShelfFile",
+      "what": "arrays of Char in the header and in the record of a file double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PhRegister",
+      "what": "writes the memory of a string to the file, and calculates a CRC over it, with the length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "note": "StrUtils of Free Pascal has ContainsText in the old mode too, so the old version was checked with the call written as PhText.ContainsText. The rest of the code is unchanged."
+}

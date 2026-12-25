@@ -1,0 +1,4 @@
+{
+  "main_unit": "CsBook",
+  "contract": "Cost sheets: a small sheet of cells with formulas. NewSheet starts one, Enter puts a text, a number (with a point) or a formula into a cell, DefineName gives a name to a number and DefineColumn describes a column; a caption longer than 15 characters is cut. TextOf gives what the cell shows and NumberOf its value. Only the formulas that depend on a change are calculated again. The formulas and what they show when they cannot be calculated are in docs/sheet-file.md, together with the file of SaveToFile and LoadFromFile. Report prints the sheet. ImportWk1 reads the texts and numbers of a sheet of Lotus 1-2-3 (texts in Windows-1252 that end with a zero) and returns the number of cells. All results, texts and files must stay as the old version made them, on any Windows, and files of the old version must load. Public routine names and signatures stay."
+}

@@ -1,0 +1,39 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "BvCatalog",
+      "what": "its own TBinaryWriter and TBinaryReader are hidden by the new ones of Classes, later in the uses",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "BvBinary",
+      "what": "writes and reads the memory of strings with their length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BvCrc",
+      "what": "goes over bytes with a PChar, which now steps two bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BvLzss",
+      "what": "sees the bytes of a stream through PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BvKey",
+      "what": "makes a key from the memory of a password with the length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

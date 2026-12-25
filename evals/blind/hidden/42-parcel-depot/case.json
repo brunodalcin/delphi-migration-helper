@@ -1,0 +1,39 @@
+{
+  "level": 4,
+  "traps": [
+    "compiler",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "PdText",
+      "what": "declares an array of MaxInt characters, which is now larger than 2 GB",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PdZones",
+      "what": "compares and writes the memory of a string constant with its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PdRoute",
+      "what": "gives a string to a method with versions for AnsiString and WideString, and now the one of WideString is taken",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PdSignature",
+      "what": "takes bytes out of a TStringStream as text, and the codes from 128 to 159 become other characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PdArchive",
+      "what": "calculates a hash over the memory of a string with the length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}
