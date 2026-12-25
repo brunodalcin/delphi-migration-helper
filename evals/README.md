@@ -21,7 +21,7 @@ and no person or model gives points. `python evals/check_all.py` checks all that
 | [models](models/README.md) | And smaller models? |
 | [abbrevia](abbrevia/README.md), [turbopack](turbopack/README.md) | What is broken in four real libraries, and does a patch correct it? |
 | `cases/`, `hard/`, `hidden/` | The first 20 cases and their hidden tests |
-| `retrieval/` | Is semantic search better than words? [No](../docs/report.md#the-question-about-rag) |
+| [retrieval](retrieval/README.md) | Is semantic search better than words? No |
 
 ## Tools
 

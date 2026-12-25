@@ -30,10 +30,11 @@ def page(title, subtitle, body, height, note=""):
     return "\n".join(parts + ["</svg>", ""])
 
 
-def bars(title, subtitle, groups, total, note=""):
-    """groups: [(heading, [(label, value, highlighted)])]"""
-    body, y, scale = [], 100, (WIDTH - LEFT - RIGHT) / total
-    for heading, rows in groups:
+def bars(title, subtitle, groups, total=None, note=""):
+    """groups: [(heading, [(label, value, highlighted)])], with a total for each group when they differ."""
+    body, y = [], 100
+    for heading, rows, *own in groups:
+        scale, total = (WIDTH - LEFT - RIGHT) / (own[0] if own else total), own[0] if own else total
         body.append(text(28, y, heading, 14, weight=600))
         y += 14
         for label, value, strong in rows:
@@ -226,8 +227,25 @@ def improvement():
     total = len(runs) // 3
     return bars(f"With this server, {rows[0][1]} of {total} migrations work in Delphi 13. Without it, {rows[2][1]}.",
                 "10 small programs, written by an agent that did not see the server. 6 migrations each by Claude Haiku 5.5",
-                [("Migrations that pass the hidden test at the first build, Win32 and Win64", rows)], total,
-                "The gain over the server before comes from 2 of the 10 programs. Data: evals/improvement.")
+                [("Migrations that pass the hidden test in our build, Win32 and Win64", rows)], total,
+                "Without a server, Claude could not build in Delphi. The gain over the server before comes from 2 programs.")
+
+
+def replication():
+    runs = json.loads((ROOT / "evals/replication/migrations.json").read_text("utf-8"))["runs"]
+    groups, seen = [], {}
+    for model, name in (("haiku", "Claude Haiku 5.5, a small model"), ("sonnet", "Claude Sonnet 5.6, a stronger model")):
+        mine = [r for r in runs if r["model"] == model]
+        total = len(mine) // 3
+        for arm in ("new", "delphi", "without"):
+            seen[model, arm] = sum(r["solved"] for r in mine if r["arm"] == arm)
+        groups.append((f"{name}: {total} migrations per row", [
+            ("This server", seen[model, "new"], True), ("Only access to Delphi", seen[model, "delphi"], False),
+            ("No server", seen[model, "without"], False)], total))
+    share = lambda arm: round(100 * sum(v for (_, a), v in seen.items() if a == arm) / (len(runs) / 3))
+    return bars(f"With this server, {share('new')}% of the migrations work in Delphi 13. Without it, {share('without')}%.",
+                "20 programs, written by agents that did not see the server. They pass a hidden test in Win32 and Win64",
+                groups, note="The server without its analysis, only to build in Delphi, is the middle row. Data: evals/replication.")
 
 
 CHARTS = {"improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),
