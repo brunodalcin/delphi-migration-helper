@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/charts"
-WIDTH, LEFT, RIGHT = 860, 230, 60
+WIDTH, LEFT, RIGHT = 860, 230, 150
 INK, SOFT, TRACK, BLUE, GRAY = "#1f1f1e", "#5b5a57", "#eeedea", "#2a78d6", "#8a8984"
 
 
@@ -30,23 +30,24 @@ def page(title, subtitle, body, height, note=""):
     return "\n".join(parts + ["</svg>", ""])
 
 
-def bars(title, subtitle, groups, total=None, note=""):
+def bars(title, subtitle, groups, total=None, note="", unit=""):
     """groups: [(heading, [(label, value, highlighted)])], with a total for each group when they differ."""
-    body, y = [], 100
+    body, y = [], 104
     for heading, rows, *own in groups:
-        scale, total = (WIDTH - LEFT - RIGHT) / (own[0] if own else total), own[0] if own else total
-        body.append(text(28, y, heading, 14, weight=600))
+        whole = own[0] if own else total
+        scale = (WIDTH - LEFT - RIGHT) / whole
+        body.append(text(28, y, heading, 14, SOFT, weight=600))
         y += 14
         for label, value, strong in rows:
-            body += [text(28, y + 15, label),
-                     f'<rect x="{LEFT}" y="{y}" width="{total * scale:g}" height="20" rx="4" '
+            body += [text(28, y + 16, label, weight=600 if strong else 400),
+                     f'<rect x="{LEFT}" y="{y}" width="{whole * scale:g}" height="22" rx="4" '
                      f'fill="{TRACK}"/>',
-                     f'<rect x="{LEFT}" y="{y}" width="{value * scale:g}" height="20" rx="4" '
+                     f'<rect x="{LEFT}" y="{y}" width="{value * scale:g}" height="22" rx="4" '
                      f'fill="{BLUE if strong else GRAY}"/>',
-                     text(WIDTH - RIGHT + 12, y + 15, value, weight=600)]
-            y += 32
-        y += 22
-    return page(title, subtitle, body, y + (24 if note else 0), note)
+                     text(WIDTH - RIGHT + 14, y + 16, f"{value}{unit}" if unit else f"{value} of {whole}", weight=600 if strong else 400)]
+            y += 30
+        y += 26
+    return page(title, subtitle, body, y + (20 if note else -6), note)
 
 
 def retrieval():
@@ -55,44 +56,41 @@ def retrieval():
              ("Hybrid", "hybrid", False), ("Semantic", "semantic", False))
     groups = [(heading, [(label, sum(r <= 10 for r in data[f"{key}/{kind}"].values()), strong)
                          for label, kind, strong in names])
-              for heading, key in (("Document uses the words in the code", "same"),
-                                   ("Document uses other words", "different"))]
-    return bars("Keywords chosen by Claude beat semantic search", "Searches that put the right "
-                "document in the top 10 of about 3,000, out of 20", groups, 20,
-                "One small, untuned embedding model on synthetic documents. A larger one may do "
-                "better.")
+              for heading, key in (("The document uses the words of the code", "same"),
+                                   ("The document uses other words", "different"))]
+    return bars("Keyword search finds more than semantic search",
+                "Searches with the right document in the top 10, among about 3,000", groups, 20,
+                "Synthetic documents and one small embedding model.")
 
 
 def stress():
     get = lambda name: json.loads((ROOT / f"evals/stress/{name}.json").read_text("utf-8"))
     groups = []
-    for heading, old, new in (("Set used to improve the rules", "first", "second"),
-                              ("Held-out set, measured once", "holdout-first", "holdout")):
+    for heading, old, new in (("Traps we learned from", "first", "second"),
+                              ("New traps, measured once", "holdout-first", "holdout")):
         old, new = get(old), get(new)
-        groups.append((f"{heading}: {new['traps']} traps", [
+        groups.append((f"{heading} ({new['traps']})", [
             ("Rules before", round(100 * old["found"] / old["traps"]), False),
             ("Rules after", round(100 * new["found"] / new["traps"]), True)]))
     after = get("holdout")
-    return bars("On unseen traps, the analyzer still misses some", "Traps found, in percent. "
-                "Snippets proven with Free Pascal", groups, 100,
-                f"Held-out set: {after['traps'] - after['found']} of {after['traps']} traps missed, "
-                f"{after['false_alarms']} false alarms on {after['safe']} safe snippets.")
+    return bars("analyze finds most traps, but not all", "Traps found in short pieces of code", groups, 100,
+                f"New traps: also {after['false_alarms']} false alarms in {after['safe']} safe pieces of code.", unit="%")
 
 
 WORDS = {
-    "en": {"title": "Average time of each migration, with and without the server",
-           "sub": "Claude Sonnet 5.6. Mean minutes per run, before the first Delphi build",
+    "en": {"title": "Time for each migration",
+           "sub": "Mean minutes, Claude Sonnet 5.6",
            "cols": ("Average time", "Runs", "Each run, min", "Passed*"), "with": "With server", "without": "Without",
            "range": "{} to {}", "pair": "{} and {}", "of": "{} of {}",
-           "total": "All 50 runs added: {} min with the server, {} without. Chance can explain it (p = 0.32).",
-           "note": "* Passed every check in Delphi 13 at the first build. Several runs shared the machine."},
-    "pt": {"title": "Tempo médio de cada migração, com e sem o MCP",
-           "sub": "Claude Sonnet 5.6. Média de minutos por execução, antes da primeira compilação no Delphi",
+           "total": "Total: {} min with the server, {} without. The gap can be chance (p = 0.32).",
+           "note": "* Passed every check in Delphi 13 at the first build. Time is measured before that build."},
+    "pt": {"title": "Tempo de cada migração",
+           "sub": "Média em minutos, Claude Sonnet 5.6",
            "cols": ("Tempo médio", "Execuções", "Cada uma, min", "Passaram*"), "with": "Com MCP", "without": "Sem MCP",
            "cases": "20 casos pequenos", "lockbox3": "LockBox3 (já funcionava)", "mercadinho": "Mercadinho (telas)",
            "range": "{} a {}", "pair": "{} e {}", "of": "{} de {}",
-           "total": "Soma das 50 execuções: {} min com o MCP, {} sem. O acaso pode explicar (p = 0,32).",
-           "note": "* Passaram em tudo no Delphi 13 na primeira compilação. Várias rodaram ao mesmo tempo na mesma máquina."}}
+           "total": "Total: {} min com o MCP, {} sem. A diferença pode ser acaso (p = 0,32).",
+           "note": "* Passaram em tudo na primeira compilação no Delphi 13. O tempo é medido antes dela."}}
 
 
 def time(lang="en"):
@@ -177,7 +175,7 @@ def sonnet():
     for i, (arm, number) in enumerate(runs):
         x = x0 + i * step + (14 if arm == "without" else 0)
         if number == 1:
-            body.append(text(x, 108, "With our server" if arm == "with" else "Without it", 13, weight=600))
+            body.append(text(x, 108, "With the server" if arm == "with" else "Without it", 13, weight=600))
         body.append(text(x, 128, f"run {number}", 13, SOFT))
     y, once, later = 140, 0, 0
     for label, key in PROJECTS:
@@ -195,73 +193,71 @@ def sonnet():
     y += 16
     x = 28
     for fill, label, wide in ((BLUE, "Passes at the first build", 200),
-                              ("#cfe1f8", "Passes after reading Delphi's error message", 312),
+                              ("#cfe1f8", "Passes after it reads the errors of Delphi", 312),
                               (TRACK, "Still fails some checks", 0)):
         body += [f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" fill="{fill}"/>',
                  text(x + 20, y + 12, label, 13)]
         x += wide
     everything = all(any(end[k][r][0] == max(t for _, t in end[k].values()) for r in runs) for _, k in PROJECTS)
     title = (f"Sonnet migrated all {len(PROJECTS)} projects" if everything else "Sonnet's migrations, run by run")
-    return page(title, f"Hidden checks passed in Delphi 13, Win32 and Win64. {once} of 24 passed at once, "
-                f"{later} of 24 in the end", body, y + 66, "Claude Sonnet 5.6, medium effort. Each box is one "
-                "independent run.")
+    return page(title, f"Hidden checks passed in Delphi 13. {once} of 24 runs pass at once, {later} in the end", body, y + 66, "Each box is one run of Claude Sonnet 5.6.")
 
 
 def risks():
     old, new = (json.loads((ROOT / f"evals/models/h04-{n}-server.json").read_text("utf-8"))["runs"]
                 for n in ("old", "new"))
     solved = lambda rows, arm: sum(r["solved"] for r in rows if r["arm"] == arm)
-    return bars("One warning made the smallest model reliable on this trap",
-                "Runs that solved case h04, out of 20. Claude Haiku 5.5, Free Pascal",
-                [("The bug spans three units, and the task names only one", [
-                    ("No server", solved(new, "without"), False),
-                    ("Server, before", solved(old, "with"), False),
-                    ("Server, with risks_left", solved(new, "with"), True)])], 20,
-                "The warning was designed after seeing this failure. It is not a general score.")
+    return bars("One warning solves a trap that Haiku kept missing", "Runs that solve one case, h04, in Free Pascal",
+                [("One bug in three units, and the task names only one", [
+                    ("With the warning", solved(new, "with"), True),
+                    ("Without the warning", solved(old, "with"), False),
+                    ("Without the server", solved(new, "without"), False)])], 20,
+                "We wrote the warning for this case, so this is not a general score.")
+
+
+WORKS = "Migrations that pass a hidden test in Delphi 13, by Claude Haiku 5.5"
+
+
+def solved_by(folder, model="haiku"):
+    """{arm: [solved]} of one study."""
+    found = {}
+    for run in json.loads((ROOT / f"evals/{folder}/migrations.json").read_text("utf-8"))["runs"]:
+        if run["model"] == model:
+            found.setdefault(run["arm"], []).append(run["solved"])
+    return found
+
+
+def both(solved):
+    return [("With the server", sum(solved["new"]), True), ("Without it", sum(solved["without"]), False)], len(solved["new"])
+
+
+def headline(new, without):
+    percent = lambda results: round(100 * sum(results) / len(results))
+    return f"{percent(new)}% of migrations work with the server, {percent(without)}% without it"
 
 
 def improvement():
-    runs = json.loads((ROOT / "evals/improvement/migrations.json").read_text("utf-8"))["runs"]
-    rows = [(label, sum(r["solved"] for r in runs if r["arm"] == arm), arm == "new") for label, arm in (
-        ("This server", "new"), ("The server before", "old"), ("No server", "without"))]
-    total = len(runs) // 3
-    return bars(f"With this server, {rows[0][1]} of {total} migrations work in Delphi 13. Without it, {rows[2][1]}.",
-                "10 small programs, written by an agent that did not see the server. 6 migrations each by Claude Haiku 5.5",
-                [("Migrations that pass the hidden test in our build, Win32 and Win64", rows)], total,
-                "Without a server, Claude could not build in Delphi. The gain over the server before comes from 2 programs.")
+    solved = solved_by("improvement")
+    rows, total = both(solved)
+    rows.insert(1, ("With the version before", sum(solved["old"]), False))
+    return bars(headline(solved["new"], solved["without"]), WORKS, [("10 small programs", rows)], total)
 
 
 def replication():
-    runs = json.loads((ROOT / "evals/replication/migrations.json").read_text("utf-8"))["runs"]
-    groups, seen = [], {}
-    for model, name in (("haiku", "Claude Haiku 5.5, a small model"), ("sonnet", "Claude Sonnet 5.6, a stronger model")):
-        mine = [r for r in runs if r["model"] == model]
-        total = len(mine) // 3
-        for arm in ("new", "delphi", "without"):
-            seen[model, arm] = sum(r["solved"] for r in mine if r["arm"] == arm)
-        groups.append((f"{name}: {total} migrations per row", [
-            ("This server", seen[model, "new"], True), ("Only its tool build", seen[model, "delphi"], False),
-            ("No server", seen[model, "without"], False)], total))
-    share = lambda arm: round(100 * sum(v for (_, a), v in seen.items() if a == arm) / (len(runs) / 3))
-    return bars(f"{share('new')}% of the migrations work in Delphi 13 with this server, and {share('without')}% without it",
-                "20 new programs. A migration works when it passes a hidden test in Win32 and Win64",
-                groups, note="By the rule fixed before, the gain is not proven yet (p = 0.06 and 0.50). Data: evals/replication.")
+    models = [(name, solved_by("replication", model)) for model, name in (
+        ("haiku", "Claude Haiku 5.5"), ("sonnet", "Claude Sonnet 5.6"))]
+    every = lambda arm: [r for _, solved in models for r in solved[arm]]
+    return bars(headline(every("new"), every("without")), "Migrations of 20 programs that pass a hidden test in Delphi 13",
+                [(name, *both(solved)) for name, solved in models], note="Not proven yet: the gap can be chance (p = 0.06 and 0.50).")
 
 
 def haiku():
     """The three studies in Delphi 13 with the same model, side by side."""
-    groups, sums = [], {}
-    for folder, name in (("improvement", "10 small programs"), ("replication", "20 programs"), ("delphi-first", "16 larger programs")):
-        runs = json.loads((ROOT / f"evals/{folder}/migrations.json").read_text("utf-8"))["runs"]
-        solved = {arm: [r["solved"] for r in runs if (r["model"], r["arm"]) == ("haiku", arm)] for arm in ("new", "delphi", "without")}
-        for arm, results in solved.items():
-            sums[arm] = [a + b for a, b in zip(sums.get(arm, (0, 0)), (sum(results), len(results)))]
-        rows = [(label, sum(solved[arm]), arm == "new") for arm, label in (
-            ("new", "This server"), ("delphi", "Only its tool build"), ("without", "No server")) if solved[arm]]
-        groups.append((f"{name}: {len(solved['new'])} migrations per row", rows, len(solved["new"])))
-    return bars("With this server, {} of {} migrations work in Delphi 13. Without it, {} of {}.".format(*sums["new"], *sums["without"]),
-                "Three studies with Claude Haiku 5.5. A migration works when it passes a hidden test in Win32 and Win64", groups,
-                note="Each study used the server of its day. Only the first met, alone, the rule fixed before. Data: evals/README.md.")
+    studies = [(name, solved_by(folder)) for folder, name in (
+        ("improvement", "10 small programs"), ("replication", "20 programs"), ("delphi-first", "16 larger programs"))]
+    every = lambda arm: [r for _, solved in studies for r in solved[arm]]
+    return bars(headline(every("new"), every("without")), WORKS, [(name, *both(solved)) for name, solved in studies],
+                note="Three studies, added up after we saw the results.")
 
 
 CHARTS = {"haiku": haiku, "improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),

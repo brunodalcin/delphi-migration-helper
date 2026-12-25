@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="With this server, 58 of 60 migrations work in Delphi 13. Without it, 33." font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="860" height="256" rx="10" fill="#ffffff"/>
-<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">With this server, 58 of 60 migrations work in Delphi 13. Without it, 33.</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">10 small programs, written by an agent that did not see the server. 6 migrations each by Claude Haiku 5.5</text>
-<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Migrations that pass the hidden test in our build, Win32 and Win64</text>
-<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
-<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="114" width="551" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">58</text>
-<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">The server before</text>
-<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="146" width="465.5" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">49</text>
-<text x="28" y="193" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
-<rect x="230" y="178" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="178" width="313.5" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="193" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">33</text>
-<text x="28" y="236" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Without a server, Claude could not build in Delphi. The gain over the server before comes from 2 programs.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 228" width="860" height="228" role="img" aria-label="97% of migrations work with the server, 55% without it" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="228" rx="10" fill="#ffffff"/>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">97% of migrations work with the server, 55% without it</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Migrations that pass a hidden test in Delphi 13, by Claude Haiku 5.5</text>
+<text x="28" y="104" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">10 small programs</text>
+<text x="28" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">With the server</text>
+<rect x="230" y="118" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="118" width="464" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">58 of 60</text>
+<text x="28" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">With the version before</text>
+<rect x="230" y="148" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="148" width="392" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">49 of 60</text>
+<text x="28" y="194" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Without it</text>
+<rect x="230" y="178" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="178" width="264" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="194" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">33 of 60</text>
 </svg>

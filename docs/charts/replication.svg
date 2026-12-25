@@ -1,32 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 388" width="860" height="388" role="img" aria-label="90% of the migrations work in Delphi 13 with this server, and 72% without it" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="860" height="388" rx="10" fill="#ffffff"/>
-<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">90% of the migrations work in Delphi 13 with this server, and 72% without it</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">20 new programs. A migration works when it passes a hidden test in Win32 and Win64</text>
-<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Claude Haiku 5.5, a small model: 40 migrations per row</text>
-<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
-<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="114" width="484.5" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">34</text>
-<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Only its tool build</text>
-<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="146" width="541.5" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">38</text>
-<text x="28" y="193" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
-<rect x="230" y="178" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="178" width="356.25" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="193" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">25</text>
-<text x="28" y="232" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Claude Sonnet 5.6, a stronger model: 20 migrations per row</text>
-<text x="28" y="261" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
-<rect x="230" y="246" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="246" width="570" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="261" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20</text>
-<text x="28" y="293" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Only its tool build</text>
-<rect x="230" y="278" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="278" width="570" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="293" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20</text>
-<text x="28" y="325" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
-<rect x="230" y="310" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="310" width="513" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="325" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">18</text>
-<text x="28" y="368" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">By the rule fixed before, the gain is not proven yet (p = 0.06 and 0.50). Data: evals/replication.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 324" width="860" height="324" role="img" aria-label="90% of migrations work with the server, 72% without it" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="324" rx="10" fill="#ffffff"/>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">90% of migrations work with the server, 72% without it</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Migrations of 20 programs that pass a hidden test in Delphi 13</text>
+<text x="28" y="104" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">Claude Haiku 5.5</text>
+<text x="28" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">With the server</text>
+<rect x="230" y="118" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="118" width="408" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="134" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">34 of 40</text>
+<text x="28" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Without it</text>
+<rect x="230" y="148" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="148" width="300" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="164" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">25 of 40</text>
+<text x="28" y="204" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">Claude Sonnet 5.6</text>
+<text x="28" y="234" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">With the server</text>
+<rect x="230" y="218" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="218" width="480" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="234" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">20 of 20</text>
+<text x="28" y="264" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Without it</text>
+<rect x="230" y="248" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="248" width="432" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="264" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">18 of 20</text>
+<text x="28" y="304" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Not proven yet: the gap can be chance (p = 0.06 and 0.50).</text>
 </svg>

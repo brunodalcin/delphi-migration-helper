@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 324" width="860" height="324" role="img" aria-label="On unseen traps, the analyzer still misses some" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 324" width="860" height="324" role="img" aria-label="analyze finds most traps, but not all" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="860" height="324" rx="10" fill="#ffffff"/>
-<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">On unseen traps, the analyzer still misses some</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Traps found, in percent. Snippets proven with Free Pascal</text>
-<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Set used to improve the rules: 28 traps</text>
-<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules before</text>
-<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="114" width="205.2" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">36</text>
-<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules after</text>
-<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="146" width="570" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">100</text>
-<text x="28" y="200" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Held-out set, measured once: 14 traps</text>
-<text x="28" y="229" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules before</text>
-<rect x="230" y="214" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="214" width="119.7" height="20" rx="4" fill="#8a8984"/>
-<text x="812" y="229" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">21</text>
-<text x="28" y="261" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules after</text>
-<rect x="230" y="246" width="570" height="20" rx="4" fill="#eeedea"/>
-<rect x="230" y="246" width="404.7" height="20" rx="4" fill="#2a78d6"/>
-<text x="812" y="261" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">71</text>
-<text x="28" y="304" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Held-out set: 4 of 14 traps missed, 3 false alarms on 8 safe snippets.</text>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">analyze finds most traps, but not all</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Traps found in short pieces of code</text>
+<text x="28" y="104" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">Traps we learned from (28)</text>
+<text x="28" y="134" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules before</text>
+<rect x="230" y="118" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="118" width="172.8" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="134" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">36%</text>
+<text x="28" y="164" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">Rules after</text>
+<rect x="230" y="148" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="148" width="480" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="164" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">100%</text>
+<text x="28" y="204" font-size="14" fill="#5b5a57" font-weight="600" text-anchor="start">New traps, measured once (14)</text>
+<text x="28" y="234" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Rules before</text>
+<rect x="230" y="218" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="218" width="100.8" height="22" rx="4" fill="#8a8984"/>
+<text x="724" y="234" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">21%</text>
+<text x="28" y="264" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">Rules after</text>
+<rect x="230" y="248" width="480" height="22" rx="4" fill="#eeedea"/>
+<rect x="230" y="248" width="340.8" height="22" rx="4" fill="#2a78d6"/>
+<text x="724" y="264" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">71%</text>
+<text x="28" y="304" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">New traps: also 3 false alarms in 8 safe pieces of code.</text>
 </svg>

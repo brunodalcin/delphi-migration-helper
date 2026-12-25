@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 474" width="860" height="474" role="img" aria-label="Sonnet migrated all 6 projects" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="860" height="474" rx="10" fill="#ffffff"/>
 <text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">Sonnet migrated all 6 projects</text>
-<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Hidden checks passed in Delphi 13, Win32 and Win64. 17 of 24 passed at once, 22 of 24 in the end</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Hidden checks passed in Delphi 13. 17 of 24 runs pass at once, 22 in the end</text>
 <text x="230" y="128" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Before</text>
-<text x="330" y="108" font-size="13" fill="#1f1f1e" font-weight="600" text-anchor="start">With our server</text>
+<text x="330" y="108" font-size="13" fill="#1f1f1e" font-weight="600" text-anchor="start">With the server</text>
 <text x="330" y="128" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">run 1</text>
 <text x="454" y="128" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">run 2</text>
 <text x="592" y="108" font-size="13" fill="#1f1f1e" font-weight="600" text-anchor="start">Without it</text>
@@ -72,8 +72,8 @@
 <rect x="28" y="408" width="14" height="14" rx="3" fill="#2a78d6"/>
 <text x="48" y="420" font-size="13" fill="#1f1f1e" font-weight="400" text-anchor="start">Passes at the first build</text>
 <rect x="228" y="408" width="14" height="14" rx="3" fill="#cfe1f8"/>
-<text x="248" y="420" font-size="13" fill="#1f1f1e" font-weight="400" text-anchor="start">Passes after reading Delphi&#x27;s error message</text>
+<text x="248" y="420" font-size="13" fill="#1f1f1e" font-weight="400" text-anchor="start">Passes after it reads the errors of Delphi</text>
 <rect x="540" y="408" width="14" height="14" rx="3" fill="#eeedea"/>
 <text x="560" y="420" font-size="13" fill="#1f1f1e" font-weight="400" text-anchor="start">Still fails some checks</text>
-<text x="28" y="454" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Claude Sonnet 5.6, medium effort. Each box is one independent run.</text>
+<text x="28" y="454" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Each box is one run of Claude Sonnet 5.6.</text>
 </svg>
