@@ -295,9 +295,8 @@ def absolute(text, base):
 def write_project(project, folder, name, program, units, target, given=()):
     """Write one Delphi project in the folder: for a program, or for units that are only compiled together."""
     base = program.parent if program else units[0].parent
-    paths, defines, namespaces = project.settings(program, target) if program else ([], [], [])
+    paths, defines, namespaces = project.shared_settings(program or units[0], target)
     if program:
-        defines = project.defines(program, target)
         # The IDE wants the name of the program to be the name of its file.
         text = re.sub(r"(?im)^(\s*(?:program|library)\s+)[\w.]+", rf"\g<1>{name}", absolute(
             project.read(program).text, base), count=1)

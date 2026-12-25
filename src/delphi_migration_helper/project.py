@@ -146,15 +146,24 @@ class Project:
         copies = {}
         for full in self.files({".pas", ".inc"}):
             copies.setdefault(full.name.lower(), []).append(full)
-        chosen = {f.name.lower(): f for f in seeds}
-        trusted = [f.parent for f in seeds]
-        for seed in seeds:
-            if seed.suffix.lower() == ".dpr":
-                for _, _, name in named_paths(self.read(seed).text):
-                    full = (seed.parent / name).resolve()
-                    if full.is_file():
-                        chosen.setdefault(full.name.lower(), full)
+        # The first one is what is built. The others only help: units by themselves, and programs by the units they name.
+        main, others = seeds[0], [f for f in seeds[1:] if f != seeds[0]]
+        names = [f.name.lower() for f in others]
+        given = [f for f in others if f.suffix.lower() == ".pas" and names.count(f.name.lower()) == 1]
+
+        def named_by(program):
+            found = ((program.parent / name).resolve() for _, _, name in named_paths(self.read(program).text))
+            return {f.name.lower(): f for f in found if f.is_file()} if program.suffix.lower() == ".dpr" else {}
+        chosen = {main.name.lower(): main} | {k: v for k, v in named_by(main).items() if v != main}
+        for full in given:
+            chosen.setdefault(full.name.lower(), full)
+        helpful = [named_by(f) for f in others]
+        trusted = [main.parent, *(f.parent for f in given)]
+        hints = {k: v for part in helpful for k, v in part.items() if all(p.get(k, v) == v for p in helpful)}
         named = [f.parent for f in chosen.values()]
+        work = [(f, True) for f in chosen.values()]
+        for name, full in hints.items():
+            chosen.setdefault(name, full)
         trusted += [p for p in map(Path, paths) if p.is_dir()]
         contents = {}
 
@@ -165,13 +174,14 @@ class Project:
             return contents[one] != contents[two]
 
         def ask(name):
+            advice = ("Name its folder in the search path of the project file (.dproj or .dof), or " if name.endswith(".inc") else
+                      "Give the right one together with the program, name it in the uses clause of the program with in 'path', or ")
             raise ToolError(f"There are {len(copies[name])} different files for {copies[name][0].name}, and it is not certain "
-                            f"which one the compiler would take: {', '.join(self.name(f) for f in copies[name][:5])}. Give the "
-                            "right one together with the program, name it in the uses clause of the program with in 'path', or "
-                            "move the other copies out of the project.")
+                            f"which one the compiler would take: {', '.join(self.name(f) for f in copies[name][:5])}. "
+                            f"{advice}move the other copies out of the project.")
 
         # Whether a file is one of several equal copies. Then the folder where it lies says nothing about the others.
-        work, reached, open_names, used = [(f, True) for f in chosen.values()], set(chosen.values()), {}, []
+        reached, open_names, used = {f for f, _ in work}, {}, []
         while work:
             user, certain = work.pop(0)
             text = self.read(user).text
@@ -186,6 +196,9 @@ class Project:
                 if known:
                     if beside and name in open_names and differ(known, beside):
                         ask(name)       # two units would each take their own copy
+                    if known not in reached:
+                        reached.add(known)
+                        work.append((known, True))
                     continue
                 full = next((f for p in trusted for f in here if f.parent == p), None)
                 if not full and beside:
@@ -207,6 +220,8 @@ class Project:
         # A compiler searches folder by folder. So the folder of the right copy must come before those of the others.
         after = {}
         for name, full in chosen.items():
+            if full not in reached:
+                continue
             for other in copies.get(name, ()):
                 if other.parent != full.parent and differ(full, other):
                     after.setdefault(other.parent, {})[full.parent] = name
@@ -220,13 +235,13 @@ class Project:
             sorted_folders.append(free)
         return sorted_folders
 
-    def defines(self, program, target):
-        """The defines of a program, or for a test without its own settings, those that all other programs agree on."""
-        own = self.settings(program, target)[1]
-        if own or any(program.with_suffix(kind).is_file() for kind in (".dproj", ".bdsproj", ".dof", ".cfg")):
-            return own
-        others = {tuple(d) for f in self.files({".dpr"}) if (d := self.settings(f, target)[1])}
-        return list(others.pop()) if len(others) == 1 else []
+    def shared_settings(self, file, target):
+        """Like settings. For a test or a unit without a project file, each part on which all other programs agree."""
+        if any(file.with_suffix(kind).is_file() for kind in (".dproj", ".bdsproj", ".dof", ".cfg")):
+            return self.settings(file, target)
+        others = [self.settings(f, target) for f in self.files({".dpr"})]
+        agreed = [{tuple(o[part]) for o in others if o[part]} for part in range(3)]
+        return tuple(list(a.pop()) if len(a) == 1 else [] for a in agreed)
 
     def settings(self, program, target="win32"):
         """Return the search paths, defines and namespaces of the project file beside a program, and none of its commands."""

@@ -60,8 +60,8 @@ def run(command, folder, timeout):
 
 
 def build(project, fpc, full, target, execute, units=(), timeout=60):
-    paths, defines = project.settings(full, target)[0], project.defines(full, target)
-    folders = project.folders([full, *(u for u in units if u != full and u.suffix.lower() == ".pas")], paths)
+    paths, defines, _ = project.shared_settings(full, target)
+    folders = project.folders([full, *units], paths)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as out:
         command = [fpc, f"-P{TARGETS[target]}", f"-T{target}", "-Mdelphiunicode", "-Rintel",
                    "-l-", "-vew", f"-FE{out}", f"-FU{out}"]
@@ -180,7 +180,7 @@ def test(project, fpc, units=(), tests=(), changes=None):
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     old_strings = sorted(project.name(f) for f in without_unicode(texts))
     left, hidden = analyzer.risks_left(project, [full for full, _ in jobs])
-    foreign = [project.name(f) for f, t in texts.items() if not t.isascii()] if project.ansi in WIDE else []
+    foreign = [project.name(f) for f, t in texts.items() if not t.isascii() and project.read(f).encoding in WIDE] if project.ansi in WIDE else []
     if (old_strings or hidden or foreign) and verdict == "passed":
         verdict = "review by hand"
     note = WARNING if tests else WARNING + " It compiles, but no behaviour was tested."

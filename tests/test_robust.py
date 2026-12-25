@@ -113,6 +113,32 @@ class TwoCopiesTest(Untidy):
         with self.assertRaisesRegex(ToolError, "Rates.inc"):
             self.order(rates)
 
+    def test_a_healthy_project_is_not_refused(self):
+        unit = ORDERS.format("{$I Rates.inc}")
+        files = {"src/Orders.pas": unit, "inc/Rates.inc": "1", "Backup/Rates.inc": "2", "src/App.dof": "[Directories]\nSearchPath=..\\inc\n",
+                 "src/App.dpr": "program App;\nuses Common in '..\\lib\\Common.pas';\nbegin\nend.\n",
+                 "lib/Common.pas": PLAIN.format("Common"), "Backup/Common.pas": PLAIN.format("Common") + "// old\n",
+                 "tests/T.dpr": CHECK.replace("Orders;", "Orders in '..\\src\\Orders.pas', Common;")}
+        made = self.make(files)
+        for target in ([self.root / "src/Orders.pas"], [self.root / "tests/T.dpr", self.root / "src/App.dpr"]):
+            order = [f.name for f in made.folders(target, made.shared_settings(target[0], "win32")[0])]
+            self.assertLess(order.index("inc"), order.index("Backup"))
+        ide.build(made, ["src/Orders.pas"], ide=FakeIde())
+        if HAS_FPC:
+            self.assertEqual("passed", compiler.test(made, None, ["src/App.dpr"], ["tests/T.dpr"])["verdict"])
+
+    def test_two_applications_in_one_call(self):
+        made = self.make({f"{a}/{f}": t for a in ("One", "Two") for f, t in {
+            "App.dpr": f"program App;\nuses Config;\nbegin\nend.\n", "Config.pas": PLAIN.format("Config") + f"// {a}\n"}.items()})
+        both = [self.root / "One/Config.pas", self.root / "Two/Config.pas"]
+        for a in ("One", "Two"):
+            for file in ("App.dpr", "Config.pas"):
+                self.assertEqual(a, made.folders([self.root / a / file, *both])[0].name)
+
+    def test_units_behind_a_condition(self):
+        with self.assertRaisesRegex(ToolError, "Orders"):
+            self.order(self.files(CHECK.replace("uses Orders", "uses {$IFDEF DCC}Windows{$ELSE}Orders{$ENDIF}")))
+
     def test_units_of_delphi_are_not_ours(self):
         types = {f"{d}/Types.pas": PLAIN.format("Types") + f"// {d}\n" for d in ("a", "b")}
         self.assertIn("a", self.order({"tests/T.dpr": CHECK.replace("Orders", "System.Types")} | types))

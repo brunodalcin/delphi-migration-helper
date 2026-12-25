@@ -848,6 +848,7 @@ def findings_of(text, aliases):
 @lru_cache(maxsize=4096)
 def used_units(text):
     units = []
+    text = re.sub(r"\{\$[^}]*\}|\(\*\$.*?\*\)", ",", text, flags=re.S)      # {$IFDEF A}One{$ELSE}Two{$ENDIF} names two units
     for clause in re.findall(r"\buses\b(.*?);", blank(text), re.I | re.S):
         for item in clause.split(","):
             words = item.split()
