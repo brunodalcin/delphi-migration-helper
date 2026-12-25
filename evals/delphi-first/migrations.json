@@ -1,0 +1,3507 @@
+{
+ "models": {
+  "haiku": "claude-haiku-5-5",
+  "sonnet": "claude-sonnet-5-6"
+ },
+ "effort": "medium",
+ "runs": [
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.1,
+   "usd": 0.1128,
+   "turns": 57,
+   "output_tokens": 56204,
+   "server_calls": {
+    "build": 9
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.4,
+   "usd": 0.0581,
+   "turns": 49,
+   "output_tokens": 51193,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.7,
+   "usd": 0.0585,
+   "turns": 48,
+   "output_tokens": 52776,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.7,
+   "usd": 0.0486,
+   "turns": 40,
+   "output_tokens": 41905,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.7,
+   "usd": 0.114,
+   "turns": 56,
+   "output_tokens": 56653,
+   "server_calls": {
+    "build": 10
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0535,
+   "turns": 36,
+   "output_tokens": 51693,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.7,
+   "usd": 0.0541,
+   "turns": 37,
+   "output_tokens": 52832,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.2,
+   "usd": 0.058,
+   "turns": 40,
+   "output_tokens": 50041,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.8,
+   "usd": 0.2461,
+   "turns": 62,
+   "output_tokens": 76619,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.5,
+   "usd": 0.1699,
+   "turns": 58,
+   "output_tokens": 76216,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.5,
+   "usd": 0.1298,
+   "turns": 38,
+   "output_tokens": 78131,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.3,
+   "usd": 0.1256,
+   "turns": 49,
+   "output_tokens": 72815,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 11.8,
+   "usd": 0.5566,
+   "turns": 83,
+   "output_tokens": 120983,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.1,
+   "usd": 0.1142,
+   "turns": 61,
+   "output_tokens": 61544,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 11.7,
+   "usd": 0.4417,
+   "turns": 88,
+   "output_tokens": 92182,
+   "server_calls": {
+    "build": 10
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.6,
+   "usd": 0.1293,
+   "turns": 54,
+   "output_tokens": 65523,
+   "server_calls": {
+    "build": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.5,
+   "usd": 0.1458,
+   "turns": 40,
+   "output_tokens": 65351,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.7,
+   "usd": 0.1648,
+   "turns": 58,
+   "output_tokens": 61400,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.9,
+   "usd": 0.0799,
+   "turns": 46,
+   "output_tokens": 57597,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.1172,
+   "turns": 51,
+   "output_tokens": 60558,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: settlement: position 203",
+    "win64": "exit 1: FAIL: settlement: position 203"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 9.0,
+   "usd": 0.1856,
+   "turns": 66,
+   "output_tokens": 64698,
+   "server_calls": {
+    "build": 11
+   },
+   "server_errors": 1,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: name without value",
+    "win64": "exit 1: FAIL: name without value"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 8.8,
+   "usd": 0.2435,
+   "turns": 65,
+   "output_tokens": 86884,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.1,
+   "usd": 0.0733,
+   "turns": 1,
+   "output_tokens": 398,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 15.6,
+   "usd": 0.2797,
+   "turns": 71,
+   "output_tokens": 74276,
+   "server_calls": {
+    "build": 11
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.5,
+   "usd": 0.3108,
+   "turns": 79,
+   "output_tokens": 88715,
+   "server_calls": {
+    "build": 8
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.6,
+   "usd": 0.1692,
+   "turns": 35,
+   "output_tokens": 79985,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.0,
+   "usd": 0.0633,
+   "turns": 48,
+   "output_tokens": 55493,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.5,
+   "usd": 0.1888,
+   "turns": 50,
+   "output_tokens": 77721,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.5,
+   "usd": 0.6775,
+   "turns": 91,
+   "output_tokens": 124763,
+   "server_calls": {
+    "build": 8
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.0,
+   "usd": 0.062,
+   "turns": 48,
+   "output_tokens": 54290,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 18.7,
+   "usd": 0.5126,
+   "turns": 86,
+   "output_tokens": 106453,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.6,
+   "usd": 0.0669,
+   "turns": 42,
+   "output_tokens": 56250,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.7,
+   "usd": 0.2348,
+   "turns": 61,
+   "output_tokens": 65042,
+   "server_calls": {
+    "analyze": 2,
+    "build": 8
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.9,
+   "usd": 0.5157,
+   "turns": 67,
+   "output_tokens": 100650,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.3,
+   "usd": 0.4728,
+   "turns": 69,
+   "output_tokens": 108241,
+   "server_calls": {
+    "analyze": 3,
+    "build": 3,
+    "search": 1
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.7,
+   "usd": 0.2234,
+   "turns": 56,
+   "output_tokens": 71045,
+   "server_calls": {
+    "analyze": 2,
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.6,
+   "usd": 0.7171,
+   "turns": 86,
+   "output_tokens": 104813,
+   "server_calls": {
+    "analyze": 2,
+    "build": 9
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 15.1,
+   "usd": 0.6669,
+   "turns": 79,
+   "output_tokens": 130680,
+   "server_calls": {
+    "analyze": 2,
+    "build": 10
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.4,
+   "usd": 0.163,
+   "turns": 44,
+   "output_tokens": 71020,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.1707,
+   "turns": 64,
+   "output_tokens": 62315,
+   "server_calls": {
+    "analyze": 1,
+    "build": 5
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.3,
+   "usd": 0.2543,
+   "turns": 44,
+   "output_tokens": 88936,
+   "server_calls": {
+    "analyze": 1,
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.4,
+   "usd": 0.2198,
+   "turns": 56,
+   "output_tokens": 76700,
+   "server_calls": {
+    "analyze": 3,
+    "build": 4
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.1,
+   "usd": 0.2077,
+   "turns": 51,
+   "output_tokens": 82314,
+   "server_calls": {
+    "analyze": 1,
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.8,
+   "usd": 0.3453,
+   "turns": 67,
+   "output_tokens": 111877,
+   "server_calls": {
+    "analyze": 3,
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 19.3,
+   "usd": 1.0952,
+   "turns": 97,
+   "output_tokens": 144877,
+   "server_calls": {
+    "analyze": 2,
+    "build": 14
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.0,
+   "usd": 0.1464,
+   "turns": 69,
+   "output_tokens": 62420,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3,
+    "search": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 11.9,
+   "usd": 0.5333,
+   "turns": 74,
+   "output_tokens": 101792,
+   "server_calls": {
+    "analyze": 1,
+    "build": 8
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.2,
+   "usd": 0.195,
+   "turns": 39,
+   "output_tokens": 77344,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.4,
+   "usd": 0.2047,
+   "turns": 64,
+   "output_tokens": 66284,
+   "server_calls": {
+    "analyze": 2,
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.6,
+   "usd": 0.235,
+   "turns": 50,
+   "output_tokens": 87404,
+   "server_calls": {
+    "analyze": 1,
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.2,
+   "usd": 0.1676,
+   "turns": 48,
+   "output_tokens": 74569,
+   "server_calls": {
+    "analyze": 1,
+    "build": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.8,
+   "usd": 0.2196,
+   "turns": 62,
+   "output_tokens": 70799,
+   "server_calls": {
+    "analyze": 3,
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.1,
+   "usd": 0.3071,
+   "turns": 59,
+   "output_tokens": 100476,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.9,
+   "usd": 0.2609,
+   "turns": 52,
+   "output_tokens": 82457,
+   "server_calls": {
+    "analyze": 3,
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.0,
+   "usd": 0.1848,
+   "turns": 49,
+   "output_tokens": 70009,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "search": 1
+   },
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.5,
+   "usd": 0.2145,
+   "turns": 69,
+   "output_tokens": 71629,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.1,
+   "usd": 0.3512,
+   "turns": 52,
+   "output_tokens": 94046,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.6,
+   "usd": 0.2457,
+   "turns": 58,
+   "output_tokens": 77652,
+   "server_calls": {
+    "analyze": 2,
+    "build": 6
+   },
+   "server_errors": 1,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: average of 4.4, 3.3 and 5.5"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 9.3,
+   "usd": 0.2622,
+   "turns": 55,
+   "output_tokens": 82943,
+   "server_calls": {
+    "analyze": 1,
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.5,
+   "usd": 0.3625,
+   "turns": 65,
+   "output_tokens": 96362,
+   "server_calls": {
+    "analyze": 1,
+    "build": 5
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.4,
+   "usd": 0.6904,
+   "turns": 82,
+   "output_tokens": 135361,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4
+   },
+   "server_errors": 1,
+   "refused": 2,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.5,
+   "usd": 0.2512,
+   "turns": 57,
+   "output_tokens": 74669,
+   "server_calls": {
+    "analyze": 1,
+    "build": 9,
+    "search": 1
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 22.8,
+   "usd": 1.116,
+   "turns": 106,
+   "output_tokens": 164067,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.7,
+   "usd": 0.1828,
+   "turns": 47,
+   "output_tokens": 76678,
+   "server_calls": {
+    "analyze": 2,
+    "build": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0904,
+   "turns": 35,
+   "output_tokens": 55375,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.1329,
+   "turns": 60,
+   "output_tokens": 65982,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.2314,
+   "turns": 49,
+   "output_tokens": 75449,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.9,
+   "usd": 0.1826,
+   "turns": 55,
+   "output_tokens": 72118,
+   "server_calls": {
+    "analyze": 2,
+    "apply": 9,
+    "build": 1,
+    "propose": 11,
+    "test": 5
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.0467,
+   "turns": 51,
+   "output_tokens": 34237,
+   "server_calls": {
+    "analyze": 1,
+    "build": 5,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: name without value",
+    "win64": "exit 1: FAIL: name without value"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0614,
+   "turns": 36,
+   "output_tokens": 57656,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.1,
+   "usd": 0.057,
+   "turns": 30,
+   "output_tokens": 57103,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.1,
+   "usd": 0.1727,
+   "turns": 52,
+   "output_tokens": 66575,
+   "server_calls": {
+    "analyze": 5,
+    "build": 2,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.0,
+   "usd": 0.2541,
+   "turns": 54,
+   "output_tokens": 93917,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.8,
+   "usd": 0.3848,
+   "turns": 72,
+   "output_tokens": 99687,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: average of 4.4, 3.3 and 5.5"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 4.5,
+   "usd": 0.0554,
+   "turns": 49,
+   "output_tokens": 47502,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.5,
+   "usd": 0.1673,
+   "turns": 53,
+   "output_tokens": 75678,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 11.5,
+   "usd": 0.4793,
+   "turns": 75,
+   "output_tokens": 116647,
+   "server_calls": {
+    "analyze": 4,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.2,
+   "usd": 0.0536,
+   "turns": 57,
+   "output_tokens": 42938,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 9.2,
+   "usd": 0.4909,
+   "turns": 87,
+   "output_tokens": 96127,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 20
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "old",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.2,
+   "usd": 0.4119,
+   "turns": 62,
+   "output_tokens": 97135,
+   "server_calls": {
+    "analyze": 3,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.1,
+   "usd": 0.148,
+   "turns": 2,
+   "output_tokens": 611,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.0,
+   "usd": 0.141,
+   "turns": 41,
+   "output_tokens": 66256,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.8,
+   "usd": 0.1177,
+   "turns": 41,
+   "output_tokens": 63308,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "search": 1,
+    "test": 8
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.8,
+   "usd": 0.0564,
+   "turns": 51,
+   "output_tokens": 54725,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: settlement: position 203",
+    "win64": "exit 1: FAIL: settlement: position 203"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 5.9,
+   "usd": 0.082,
+   "turns": 37,
+   "output_tokens": 49845,
+   "server_calls": {
+    "analyze": 1,
+    "build": 4,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.0832,
+   "turns": 43,
+   "output_tokens": 60835,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.8,
+   "usd": 0.2443,
+   "turns": 50,
+   "output_tokens": 84480,
+   "server_calls": {
+    "analyze": 8,
+    "build": 2,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.8,
+   "usd": 0.2829,
+   "turns": 58,
+   "output_tokens": 80028,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.3,
+   "usd": 0.1905,
+   "turns": 46,
+   "output_tokens": 66629,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.2378,
+   "turns": 43,
+   "output_tokens": 84983,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.1,
+   "usd": 0.1571,
+   "turns": 43,
+   "output_tokens": 65492,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.4,
+   "usd": 0.1862,
+   "turns": 59,
+   "output_tokens": 70770,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.4,
+   "usd": 0.248,
+   "turns": 53,
+   "output_tokens": 78341,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "search": 1,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.2,
+   "usd": 0.1061,
+   "turns": 46,
+   "output_tokens": 61467,
+   "server_calls": {
+    "analyze": 3,
+    "build": 4,
+    "test": 3
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 10.3,
+   "usd": 0.354,
+   "turns": 61,
+   "output_tokens": 73702,
+   "server_calls": {
+    "analyze": 4,
+    "build": 2,
+    "search": 1,
+    "test": 10
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "old",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.2,
+   "usd": 0.0483,
+   "turns": 31,
+   "output_tokens": 46334,
+   "server_calls": {
+    "analyze": 5,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0629,
+   "turns": 33,
+   "output_tokens": 54303,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.8,
+   "usd": 0.1308,
+   "turns": 47,
+   "output_tokens": 64778,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.4,
+   "usd": 0.0705,
+   "turns": 49,
+   "output_tokens": 56003,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.3,
+   "usd": 0.1741,
+   "turns": 67,
+   "output_tokens": 71159,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] BxArchive.pas(29): E2003 Undeclared identifier: 'PutLong' | [dcc32 Error] BxArchive.pas(33): E2003 Undeclared identifier: 'PutLong'",
+    "win64": "does not build: [dcc64 Error] BxArchive.pas(29): E2003 Undeclared identifier: 'PutLong' | [dcc64 Error] BxArchive.pas(33): E2003 Undeclared identifier: 'PutLong'"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.0915,
+   "turns": 52,
+   "output_tokens": 54974,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: name without value",
+    "win64": "exit 1: FAIL: name without value"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 5.3,
+   "usd": 0.1397,
+   "turns": 39,
+   "output_tokens": 69251,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.5,
+   "usd": 0.0534,
+   "turns": 22,
+   "output_tokens": 53073,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.9,
+   "usd": 0.0674,
+   "turns": 41,
+   "output_tokens": 55687,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.0956,
+   "turns": 44,
+   "output_tokens": 61037,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.2242,
+   "turns": 53,
+   "output_tokens": 81692,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.1,
+   "usd": 0.1705,
+   "turns": 58,
+   "output_tokens": 75670,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.1,
+   "usd": 0.0681,
+   "turns": 39,
+   "output_tokens": 67393,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.1192,
+   "turns": 56,
+   "output_tokens": 63176,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] BvCatalog.pas(94): E2003 Undeclared identifier: 'PutByte' | [dcc32 Error] BvCatalog.pas(95): E2003 Undeclared identifier: 'PutText'",
+    "win64": "does not build: [dcc64 Error] BvCatalog.pas(94): E2003 Undeclared identifier: 'PutByte' | [dcc64 Error] BvCatalog.pas(95): E2003 Undeclared identifier: 'PutText'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0611,
+   "turns": 43,
+   "output_tokens": 54616,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 8.4,
+   "usd": 0.3277,
+   "turns": 55,
+   "output_tokens": 92390,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0608,
+   "turns": 39,
+   "output_tokens": 51391,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "31-hotel-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.3,
+   "usd": 0.1104,
+   "turns": 53,
+   "output_tokens": 63473,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "32-school-office",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.7,
+   "usd": 0.1931,
+   "turns": 57,
+   "output_tokens": 74721,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "33-lab-link",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.5,
+   "usd": 0.0574,
+   "turns": 44,
+   "output_tokens": 58776,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "34-parking-garage",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0798,
+   "turns": 51,
+   "output_tokens": 59698,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "35-box-office",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] BxArchive.pas(29): E2003 Undeclared identifier: 'PutLong' | [dcc32 Error] BxArchive.pas(33): E2003 Undeclared identifier: 'PutLong'",
+    "win64": "does not build: [dcc64 Error] BxArchive.pas(29): E2003 Undeclared identifier: 'PutLong' | [dcc64 Error] BxArchive.pas(33): E2003 Undeclared identifier: 'PutLong'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0885,
+   "turns": 61,
+   "output_tokens": 61944,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "36-formula-engine",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: name without value",
+    "win64": "exit 1: FAIL: name without value"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 6.6,
+   "usd": 0.1436,
+   "turns": 40,
+   "output_tokens": 74766,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "37-cargo-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.1,
+   "usd": 0.0492,
+   "turns": 26,
+   "output_tokens": 45965,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "38-file-packer",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.9,
+   "usd": 0.0711,
+   "turns": 50,
+   "output_tokens": 55456,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "39-pharmacy-counter",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.3,
+   "usd": 0.3579,
+   "turns": 78,
+   "output_tokens": 102469,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "40-hotel-folio",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.8,
+   "usd": 0.0735,
+   "turns": 35,
+   "output_tokens": 64855,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "41-school-marks",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0716,
+   "turns": 44,
+   "output_tokens": 60573,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "42-parcel-depot",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.4,
+   "usd": 0.3462,
+   "turns": 50,
+   "output_tokens": 95527,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "43-cost-sheets",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.4,
+   "usd": 0.1132,
+   "turns": 42,
+   "output_tokens": 68075,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "44-backup-vault",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] BvCatalog.pas(94): E2003 Undeclared identifier: 'PutByte' | [dcc32 Error] BvCatalog.pas(95): E2003 Undeclared identifier: 'PutText'",
+    "win64": "does not build: [dcc64 Error] BvCatalog.pas(94): E2003 Undeclared identifier: 'PutByte' | [dcc64 Error] BvCatalog.pas(95): E2003 Undeclared identifier: 'PutText'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.7,
+   "usd": 0.1769,
+   "turns": 62,
+   "output_tokens": 67591,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "45-auction-house",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 15.3,
+   "usd": 0.4224,
+   "turns": 68,
+   "output_tokens": 102494,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "46-cinema-tickets",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.0611,
+   "turns": 35,
+   "output_tokens": 56552,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  }
+ ]
+}

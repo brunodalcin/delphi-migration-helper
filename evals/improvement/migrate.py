@@ -28,6 +28,7 @@ import cases     # noqa: E402
 import delphi     # noqa: E402
 from delphi_migration_helper import ide     # noqa: E402
 from delphi_migration_helper.compiler import find_fpc, without_unicode     # noqa: E402
+from delphi_migration_helper.project import ToolError     # noqa: E402
 from validate import NEW, build_and_run     # noqa: E402
 
 BLIND = EVALS / "blind"
@@ -157,11 +158,22 @@ def build_all(args):
 
     def one(part):
         place, made = part
-        if made:
-            ide.write_group(place, made)
-            built = ide.build_group(place, args.minutes * 60, lambda group, limit: ide.run_ide(program, group, limit))
+        left = list(made)
+        for attempt in range(6):
+            if not left:
+                return
+            ide.write_group(place, left)
+            try:
+                built = ide.build_group(place, args.minutes * 60, lambda group, limit: ide.run_ide(program, group, limit))
+            except ToolError as error:
+                # In a large group, Delphi sometimes skips a project without a message. What it built counts, the rest is built again.
+                if attempt == 5 or "without saying why" not in str(error):
+                    raise
+                built = {n: (True, "") for n in left if any(place.glob(f"out/{n}/*/{n}.exe"))}
+                print(f"{place.name}: Delphi skipped a project, so {len(left) - len(built)} are built again")
             results.update({n: {"built": good, "errors": [] if good else ide.failures(log)[:5]}
                             for n, (good, log) in built.items()})
+            left = [n for n in left if n not in built]
     with ThreadPoolExecutor(len(parts)) as pool:
         list(pool.map(one, parts))
     (out / "built.json").write_text(json.dumps(results, indent=1), "utf-8")

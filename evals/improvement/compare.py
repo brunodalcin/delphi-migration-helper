@@ -110,6 +110,17 @@ def programs(file):
             show(f"all models: new against {other}", [sum(m[c] for m in models) / len(models) for c in models[0]])
 
 
+def together(model, *files):
+    """Several studies as one. Decided after seeing the data, so it is a hint and not a proof."""
+    runs = [r for f in files for r in json.loads(Path(f).read_text("utf-8"))["runs"] if r["model"] == model]
+    for other in sorted({r["arm"] for r in runs} - {"new", "old"}):
+        both = {r["case"] for r in runs if r["arm"] == other}
+        part = lambda arm: [r for r in runs if r["arm"] == arm and r["case"] in both]
+        rate = lambda arm, case: (lambda v: sum(v) / len(v))([r["solved"] for r in part(arm) if r["case"] == case])
+        print(f"{sum(r['solved'] for r in part('new'))}/{len(part('new'))} new, {sum(r['solved'] for r in part(other))}/{len(part(other))} {other}")
+        show(f"{model}: new against {other}", [rate("new", c) - rate(other, c) for c in sorted(both)])
+
+
 def show(name, gaps):
     better, worse = sum(g > 0 for g in gaps), sum(g < 0 for g in gaps)
     print(f"{name}: {better} programs better, {worse} worse, {len(gaps) - better - worse} equal; "
@@ -142,4 +153,4 @@ def earlier_time():
 
 
 if __name__ == "__main__":
-    {"warnings": warnings, "migrations": migrations, "programs": programs, "quiz": quiz, "time": earlier_time}[sys.argv[1]](*sys.argv[2:])
+    {"warnings": warnings, "migrations": migrations, "programs": programs, "quiz": quiz, "together": together, "time": earlier_time}[sys.argv[1]](*sys.argv[2:])

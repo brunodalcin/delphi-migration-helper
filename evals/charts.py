@@ -248,7 +248,23 @@ def replication():
                 groups, note="By the rule fixed before, the gain is not proven yet (p = 0.06 and 0.50). Data: evals/replication.")
 
 
-CHARTS = {"improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),
+def haiku():
+    """The three studies in Delphi 13 with the same model, side by side."""
+    groups, sums = [], {}
+    for folder, name in (("improvement", "10 small programs"), ("replication", "20 programs"), ("delphi-first", "16 larger programs")):
+        runs = json.loads((ROOT / f"evals/{folder}/migrations.json").read_text("utf-8"))["runs"]
+        solved = {arm: [r["solved"] for r in runs if (r["model"], r["arm"]) == ("haiku", arm)] for arm in ("new", "delphi", "without")}
+        for arm, results in solved.items():
+            sums[arm] = [a + b for a, b in zip(sums.get(arm, (0, 0)), (sum(results), len(results)))]
+        rows = [(label, sum(solved[arm]), arm == "new") for arm, label in (
+            ("new", "This server"), ("delphi", "Only its tool build"), ("without", "No server")) if solved[arm]]
+        groups.append((f"{name}: {len(solved['new'])} migrations per row", rows, len(solved["new"])))
+    return bars("With this server, {} of {} migrations work in Delphi 13. Without it, {} of {}.".format(*sums["new"], *sums["without"]),
+                "Three studies with Claude Haiku 5.5. A migration works when it passes a hidden test in Win32 and Win64", groups,
+                note="Each study used the server of its day. Only the first met, alone, the rule fixed before. Data: evals/README.md.")
+
+
+CHARTS = {"haiku": haiku, "improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),
           "replication": replication,
           "stress": stress, "search": retrieval}
 

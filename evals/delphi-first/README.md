@@ -1,6 +1,53 @@
 # Delphi first: does the server improve when it stops sending Claude to Free Pascal?
 
-**No results yet.** These rules were committed and pushed before the new server and the new programs existed.
+The [rules](#why) were committed and pushed before the new server and the new programs existed.
+
+## Results, 25 December 2026
+
+**The new server solved the most, but no question is proven.** The gaps are small, and Haiku without a server did better than before.
+
+| Haiku, 16 programs, 2 rounds | No server | Only `build` | Old server | New server |
+|---|---|---|---|---|
+| Work in Delphi 13 | 26 of 32 | 30 of 32 | 29 of 32 | **31 of 32** |
+| List price for each migration | $0.14 | $0.18 | $0.19 | $0.36 |
+
+| Question | Programs better / worse / equal | p | Verdict |
+|---|---|---|---|
+| **Main:** new server against none | 3 / 1 / 12 | 0.25 | Not proven |
+| **Second:** against the old server | 2 / 0 / 14 | 0.50 | Not counted, because the main question is not a yes |
+| **Third:** against `build` alone | 2 / 1 / 13 | 1 | Not counted. **The rest of the server still has no proven value** |
+| **Warnings:** units with a problem | 3 gained, 0 lost | 0.25 | Not proven: 63 of 79 units, before 60. Other units with a warning: 4 of 121, as before |
+
+- **The new server goes to `main`:** it solved 31 and the old one 29. That is the rule below, and it is not a proof that it is better.
+- **What did change is how Haiku works.** It called `build` 171 times, with the old server 67 times and `test` 147 times.
+- **It costs almost twice as much** as the old server, by list price.
+- **The new warnings learned the old programs, not the next ones.** On programs 01 to 30 they went from 74 to 95 of 99 units. On new
+  programs the gain was 3 of 79.
+- **Some traps exist only in Delphi.** Three of the six failures without a server pass everything in Free Pascal. The newer
+  Delphi has its own `TBinaryWriter` in `Classes`, which hides the one of the program.
+
+### All three studies with Haiku
+
+We decided to add them up after seeing the data, and each used the server of its day. So this is a hint and not a proof.
+
+| | Migrations that work | Programs better / worse | p |
+|---|---|---|---|
+| Server against none, 46 programs | 123 of 132, against 84 of 132 | 18 / 2 | 0.0002 |
+| Server against `build` alone, 36 programs | 65 of 72, against 68 of 72 | 2 / 4 | 0.53 |
+
+`python evals/improvement/compare.py together haiku` with the three `migrations.json` repeats it.
+
+### What to know before you trust this
+
+- **The two builds before the judge were thrown away.** Each time, Delphi skipped 2 of 256 projects without a message, and not the same
+  ones. No test had run. `migrate.py` now builds the skipped ones again, in the same way for every arm.
+- **After the last code review, three small corrections** went into the frozen server. The same reviewer read them after the runs.
+- **The authors.** One saw the title of a commit that sums up the last study. Both used some kinds of problem that programs 01 to 30
+  also have, which may favour the new warnings. They did not see each other's programs, and both chose a hotel and a school.
+- **One program, 45, can only be judged in Delphi.** One date in program 39 is valid until the end of 2030. No real Delphi 7 was used.
+- **Do not compare minutes.** The sessions shared one computer and one Delphi.
+
+`migrations.json` and `warnings.json` hold the data. `count_warnings.py` counts the warnings.
 
 ## Why
 

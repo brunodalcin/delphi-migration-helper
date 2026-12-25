@@ -29,22 +29,22 @@ Delphi replaces Docker. The differences are in the steps below.
   leave the bug out and write it down. Never "migrate" a bug away without saying so.
 - Include accents, `€`, curly quotes, empty input, sizes around block limits, and both Win32 and Win64.
 - Run the judge on the current version, to know what is broken before you start.
-- Keep these checks out of the project that is being migrated. Put a few simple smoke tests there for `test`.
+- Keep these checks out of the project that is being migrated. Put a few simple smoke tests there.
   If you wrote both the checks and the change, say so: that is weaker evidence than a hidden test.
 
 ## 3. Change one unit at a time, with the server
 
 `analyze` with the unit (why it breaks, how to correct it) → `search` (file formats, conventions) → `analyze` with a routine
-(every caller) → `propose` → `apply` → `test` → `undo` if it fails.
+(every caller) → `propose` → `apply` → `build` with `run` → `undo` if it fails. Without Delphi, the server offers `test` (Free Pascal) and not `build`.
 
 - Start with the units others depend on.
-- Read each place under `risks_left`, when `test` returns it, and fix it or say why it is safe.
+- Read each place under `risks_left`, when the server returns it, and fix it or say why it is safe.
 - Not allowed: wrapping the old program, copying in another library, turning Unicode strings off, or
   weakening a check to make it pass.
 
 ## 4. Judge in Delphi
 
-Free Pascal is a quick filter. Delphi decides. It also works in the Community Edition.
+Delphi decides, and the Community Edition is enough. Free Pascal is only a first filter, for when there is no Delphi.
 
 1. Call `build` with the main `.dpr`. It builds for Win32 and Win64; give `target` when the program depends on 32-bit DLLs.
    Correct what Delphi refuses, and look for the same mistake in other places.

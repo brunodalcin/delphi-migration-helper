@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 488" width="860" height="488" role="img" aria-label="With this server, 123 of 132 migrations work in Delphi 13. Without it, 84 of 132." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="860" height="488" rx="10" fill="#ffffff"/>
+<text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">With this server, 123 of 132 migrations work in Delphi 13. Without it, 84 of 132.</text>
+<text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">Three studies with Claude Haiku 5.5. A migration works when it passes a hidden test in Win32 and Win64</text>
+<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">10 small programs: 60 migrations per row</text>
+<text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
+<rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="114" width="551" height="20" rx="4" fill="#2a78d6"/>
+<text x="812" y="129" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">58</text>
+<text x="28" y="161" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
+<rect x="230" y="146" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="146" width="313.5" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="161" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">33</text>
+<text x="28" y="200" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">20 programs: 40 migrations per row</text>
+<text x="28" y="229" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
+<rect x="230" y="214" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="214" width="484.5" height="20" rx="4" fill="#2a78d6"/>
+<text x="812" y="229" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">34</text>
+<text x="28" y="261" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Only its tool build</text>
+<rect x="230" y="246" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="246" width="541.5" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="261" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">38</text>
+<text x="28" y="293" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
+<rect x="230" y="278" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="278" width="356.25" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="293" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">25</text>
+<text x="28" y="332" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">16 larger programs: 32 migrations per row</text>
+<text x="28" y="361" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
+<rect x="230" y="346" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="346" width="552.188" height="20" rx="4" fill="#2a78d6"/>
+<text x="812" y="361" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">31</text>
+<text x="28" y="393" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">Only its tool build</text>
+<rect x="230" y="378" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="378" width="534.375" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="393" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">30</text>
+<text x="28" y="425" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">No server</text>
+<rect x="230" y="410" width="570" height="20" rx="4" fill="#eeedea"/>
+<rect x="230" y="410" width="463.125" height="20" rx="4" fill="#8a8984"/>
+<text x="812" y="425" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">26</text>
+<text x="28" y="468" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Each study used the server of its day. Only the first met, alone, the rule fixed before. Data: evals/README.md.</text>
+</svg>

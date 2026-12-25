@@ -22,23 +22,22 @@ correct them, propose changes for your approval, and build and run the result in
 
 ## Does it work?
 
-**It probably helps, and mostly because the AI can build and run its work in your real Delphi.** That is not proven yet.
+**It probably helps a small model, mostly because the AI can build and run its work in your real Delphi.**
 
-![Migrations that work in Delphi 13](docs/charts/replication.svg)
+![Migrations that work in Delphi 13](docs/charts/haiku.svg)
 
-- **180 migrations of 20 programs:** 54 of 60 work with the server, 43 of 60 without it. A smaller
-  [study before](evals/improvement/README.md) gave 58 of 60 against 33 of 60.
-- **Not a proof:** the new study missed the limit that we fixed before it (p = 0.06 for the small model, 0.025 needed).
-- **Most of the help is `build`.** With that tool alone, 58 of 60 work. The warnings added nothing that we could measure.
-- **Delphi must have the last word.** Of the 25 migrations that failed there, 19 had passed the same test in Free Pascal.
-- **`analyze` misses traps.** It found 58 of 90 new ones, with 5 false alarms on 50 safe snippets.
+- **Three studies with Claude Haiku 5.5, 46 programs:** 123 of 132 migrations work with the server, 84 of 132 without it.
+- **Not a full proof:** only the first study met, alone, the rule that we fixed before it. In the newest it was 31 against 26 of 32 (p = 0.25).
+- **Most of the help is `build`.** With that tool alone it was 68 of 72, and 65 of 72 with the whole server. That is no real difference.
+- **`analyze` misses traps.** In the newest programs it warned about 63 of 79 units with a problem, and about 4 of 121 without one.
+- **Why Haiku:** a stronger model, Sonnet, solves nearly all of these programs alone, so they cannot show a gain. [Comparison](evals/README.md)
 
-Claude wrote the programs too, and they are made up. [Rules, data and limits](evals/replication/README.md).
+Claude wrote the programs too, and they are made up. [Rules, data and limits](evals/delphi-first/README.md).
 
 ## Install
 
-You need Windows, Python 3.10+ and Git. `build` needs Delphi; the free Community Edition is enough. `test` needs
-[Free Pascal](https://www.freepascal.org/) 3.2.2 for Win32 and Win64. We tried only the English Delphi 13, not Delphi 12.
+You need Windows, Python 3.10+ and Git. To build, you need Delphi; the free Community Edition is enough. Without it,
+the server uses [Free Pascal](https://www.freepascal.org/) 3.2.2 for Win32 and Win64. We tried only the English Delphi 13, not Delphi 12.
 
 ```
 pip install git+https://github.com/brunodalcin/delphi-migration-helper.git
@@ -49,7 +48,7 @@ claude mcp add --scope project delphi-migration-helper -- python -m delphi_migra
 Then start Claude Code there and accept the server. In other MCP clients, the command is
 `python -m delphi_migration_helper C:/path/to/your/delphi/project`. It takes these options:
 
-- `--delphi C:/path/to/bds.exe` chooses a Delphi, instead of the newest. `--delphi off` never opens it, and removes `build`.
+- `--delphi C:/path/to/bds.exe` chooses a Delphi, instead of the newest. `--delphi off` never opens it, and uses Free Pascal.
 - `--fpc C:/path/to/fpc.exe` chooses a Free Pascal. By default, `FPC`, `PATH` and `C:/FPC` are tried.
 - `--codepage 1251` is for old files from another country. By default, it is the one of your Windows.
 - `--approval client` lets the client, not the server, ask you before `apply`. Use it if `apply` refuses to run: some clients, like
@@ -66,14 +65,14 @@ Ask, for example: *Migrate src/Orders.pas to Delphi 13.* The AI then has these t
 | `propose` | Shows a change as a diff, and changes nothing |
 | `apply` | Asks you, then commits the change on the Git branch `delphi-migration` |
 | `undo` | Reverts one change with a new commit |
-| `test` | Compiles with Free Pascal and runs your test programs. Fast, but only a first filter |
-| `build` | Builds in Delphi for Win32 and Win64, and with `run` also runs a console program |
+| `build` | With Delphi: builds for Win32 and Win64, and with `run` also runs a console program |
+| `test` | Without Delphi: compiles with Free Pascal and runs your test programs. Only a first filter |
 
 - **A test program** is a console program (`{$APPTYPE CONSOLE}`) that ends with exit code 0 only when all is right. It runs in an empty
   folder, for at most 60 seconds.
 - **`test` answers** `passed`, `failed` or `review by hand`: no test ran, or a trap is left that Free Pascal cannot show.
 - **`build` answers** `refused` (does not compile), `built` (not run), `passed` or `failed`.
-- Both list the known traps that are left, as `risks_left`.
+- The AI sees only one of the two. Both list the known traps that are left, as `risks_left`.
 - For a [longer method](.claude/skills/delphi-migration/SKILL.md), copy that Claude Code skill to your project.
 
 **Without an AI:** `delphi-migration-report C:/path/to/project` shows which modules pass, fail or have no test in Free Pascal. `--no-run`
