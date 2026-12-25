@@ -240,15 +240,16 @@ def replication():
         for arm in ("new", "delphi", "without"):
             seen[model, arm] = sum(r["solved"] for r in mine if r["arm"] == arm)
         groups.append((f"{name}: {total} migrations per row", [
-            ("This server", seen[model, "new"], True), ("Only access to Delphi", seen[model, "delphi"], False),
+            ("This server", seen[model, "new"], True), ("Only its tool build", seen[model, "delphi"], False),
             ("No server", seen[model, "without"], False)], total))
     share = lambda arm: round(100 * sum(v for (_, a), v in seen.items() if a == arm) / (len(runs) / 3))
-    return bars(f"With this server, {share('new')}% of the migrations work in Delphi 13. Without it, {share('without')}%.",
-                "20 programs, written by agents that did not see the server. They pass a hidden test in Win32 and Win64",
-                groups, note="The server without its analysis, only to build in Delphi, is the middle row. Data: evals/replication.")
+    return bars(f"{share('new')}% of the migrations work in Delphi 13 with this server, and {share('without')}% without it",
+                "20 new programs. A migration works when it passes a hidden test in Win32 and Win64",
+                groups, note="By the rule fixed before, the gain is not proven yet (p = 0.06 and 0.50). Data: evals/replication.")
 
 
 CHARTS = {"improvement": improvement, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"),
+          "replication": replication,
           "stress": stress, "search": retrieval}
 
 

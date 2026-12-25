@@ -1,0 +1,4873 @@
+{
+ "models": {
+  "haiku": "claude-haiku-5-5",
+  "sonnet": "claude-sonnet-5-6"
+ },
+ "effort": "medium",
+ "runs": [
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0316,
+   "turns": 19,
+   "output_tokens": 32890,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.0,
+   "usd": 0.0364,
+   "turns": 24,
+   "output_tokens": 34626,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 17.1,
+   "usd": 0.0667,
+   "turns": 35,
+   "output_tokens": 62062,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.4,
+   "usd": 0.0252,
+   "turns": 20,
+   "output_tokens": 22794,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.9,
+   "usd": 0.0493,
+   "turns": 41,
+   "output_tokens": 44360,
+   "server_calls": {
+    "build": 8
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.9,
+   "usd": 0.0451,
+   "turns": 49,
+   "output_tokens": 34713,
+   "server_calls": {
+    "build": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 8.3,
+   "usd": 0.0247,
+   "turns": 22,
+   "output_tokens": 26372,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 9.7,
+   "usd": 0.0352,
+   "turns": 23,
+   "output_tokens": 36562,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.3,
+   "usd": 0.0309,
+   "turns": 27,
+   "output_tokens": 29544,
+   "server_calls": {
+    "build": 7
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 31.7,
+   "usd": 0.198,
+   "turns": 72,
+   "output_tokens": 81398,
+   "server_calls": {
+    "build": 17
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.7,
+   "usd": 0.0826,
+   "turns": 44,
+   "output_tokens": 56835,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.3,
+   "usd": 0.1763,
+   "turns": 66,
+   "output_tokens": 65693,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 16.5,
+   "usd": 0.0633,
+   "turns": 58,
+   "output_tokens": 50379,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020",
+    "win64": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 12.2,
+   "usd": 0.2749,
+   "turns": 54,
+   "output_tokens": 94030,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 16.4,
+   "usd": 0.0883,
+   "turns": 52,
+   "output_tokens": 53935,
+   "server_calls": {
+    "build": 9
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 29.6,
+   "usd": 0.3783,
+   "turns": 69,
+   "output_tokens": 99712,
+   "server_calls": {
+    "build": 8
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.0,
+   "usd": 0.0983,
+   "turns": 56,
+   "output_tokens": 59839,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.8,
+   "usd": 0.1458,
+   "turns": 64,
+   "output_tokens": 61801,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.2,
+   "usd": 0.118,
+   "turns": 42,
+   "output_tokens": 68752,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 7.8,
+   "usd": 0.1049,
+   "turns": 43,
+   "output_tokens": 67248,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.3,
+   "usd": 0.0368,
+   "turns": 25,
+   "output_tokens": 35338,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.8,
+   "usd": 0.0258,
+   "turns": 24,
+   "output_tokens": 26583,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.5,
+   "usd": 0.0484,
+   "turns": 37,
+   "output_tokens": 46658,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.6,
+   "usd": 0.0271,
+   "turns": 26,
+   "output_tokens": 26205,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.1,
+   "usd": 0.0429,
+   "turns": 29,
+   "output_tokens": 39674,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.3,
+   "usd": 0.0409,
+   "turns": 22,
+   "output_tokens": 41142,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.0,
+   "usd": 0.0402,
+   "turns": 32,
+   "output_tokens": 37902,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.0,
+   "usd": 0.0443,
+   "turns": 31,
+   "output_tokens": 40576,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 19.0,
+   "usd": 0.0442,
+   "turns": 41,
+   "output_tokens": 39658,
+   "server_calls": {
+    "build": 14
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 16.7,
+   "usd": 0.1406,
+   "turns": 57,
+   "output_tokens": 76499,
+   "server_calls": {
+    "build": 12
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.3,
+   "usd": 0.0977,
+   "turns": 56,
+   "output_tokens": 61515,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.7,
+   "usd": 0.0521,
+   "turns": 45,
+   "output_tokens": 45247,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.0,
+   "usd": 0.0704,
+   "turns": 48,
+   "output_tokens": 55097,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.0,
+   "usd": 0.2446,
+   "turns": 55,
+   "output_tokens": 84212,
+   "server_calls": {
+    "build": 7
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.4,
+   "usd": 0.2114,
+   "turns": 53,
+   "output_tokens": 76144,
+   "server_calls": {
+    "build": 9
+   },
+   "server_errors": 2,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.6,
+   "usd": 0.2896,
+   "turns": 59,
+   "output_tokens": 94068,
+   "server_calls": {
+    "build": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: page of a day without appointments",
+    "win64": "exit 1: FAIL: page of a day without appointments"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 10.3,
+   "usd": 0.3167,
+   "turns": 76,
+   "output_tokens": 83637,
+   "server_calls": {
+    "build": 9
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.3,
+   "usd": 0.0651,
+   "turns": 47,
+   "output_tokens": 55833,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 11.5,
+   "usd": 0.4153,
+   "turns": 84,
+   "output_tokens": 99732,
+   "server_calls": {
+    "build": 10
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "delphi",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.4,
+   "usd": 0.039,
+   "turns": 30,
+   "output_tokens": 39997,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.1,
+   "usd": 0.0289,
+   "turns": 27,
+   "output_tokens": 28090,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.0,
+   "usd": 0.0323,
+   "turns": 31,
+   "output_tokens": 32071,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.8,
+   "usd": 0.0526,
+   "turns": 35,
+   "output_tokens": 48354,
+   "server_calls": {
+    "analyze": 3,
+    "build": 2,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.8,
+   "usd": 0.0429,
+   "turns": 33,
+   "output_tokens": 37104,
+   "server_calls": {
+    "analyze": 3,
+    "build": 2,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.0,
+   "usd": 0.0429,
+   "turns": 36,
+   "output_tokens": 40676,
+   "server_calls": {
+    "analyze": 4,
+    "build": 3,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0405,
+   "turns": 37,
+   "output_tokens": 37415,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.4,
+   "usd": 0.0358,
+   "turns": 30,
+   "output_tokens": 31899,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "search": 1,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.0,
+   "usd": 0.0462,
+   "turns": 1,
+   "output_tokens": 299,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.0,
+   "usd": 0.0345,
+   "turns": 32,
+   "output_tokens": 30988,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.0,
+   "usd": 0.0479,
+   "turns": 42,
+   "output_tokens": 42502,
+   "server_calls": {
+    "analyze": 2,
+    "build": 8,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.2,
+   "usd": 0.2488,
+   "turns": 58,
+   "output_tokens": 76449,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.4,
+   "usd": 0.0513,
+   "turns": 47,
+   "output_tokens": 48048,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.0,
+   "usd": 0.085,
+   "turns": 60,
+   "output_tokens": 47379,
+   "server_calls": {
+    "analyze": 3,
+    "build": 4,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.5,
+   "usd": 0.2928,
+   "turns": 50,
+   "output_tokens": 90470,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bill near: 5.00       6.88\nLongest call: 08001234, 01:02:05"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.5,
+   "usd": 0.0545,
+   "turns": 42,
+   "output_tokens": 44771,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.9,
+   "usd": 0.1805,
+   "turns": 57,
+   "output_tokens": 68883,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3,
+    "search": 1,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: page of a day without appointments",
+    "win64": "exit 1: FAIL: page of a day without appointments"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.2,
+   "usd": 0.2864,
+   "turns": 45,
+   "output_tokens": 83033,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.7,
+   "usd": 0.3453,
+   "turns": 74,
+   "output_tokens": 85736,
+   "server_calls": {
+    "analyze": 5,
+    "build": 2,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.4,
+   "usd": 0.096,
+   "turns": 35,
+   "output_tokens": 62232,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.7,
+   "usd": 0.1377,
+   "turns": 50,
+   "output_tokens": 67695,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.8,
+   "usd": 0.0393,
+   "turns": 31,
+   "output_tokens": 36388,
+   "server_calls": {
+    "analyze": 3,
+    "build": 2,
+    "search": 1,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.0,
+   "usd": 0.0259,
+   "turns": 1,
+   "output_tokens": 271,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.0,
+   "usd": 0.0462,
+   "turns": 30,
+   "output_tokens": 48731,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.2,
+   "usd": 0.049,
+   "turns": 39,
+   "output_tokens": 39455,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.3,
+   "usd": 0.0368,
+   "turns": 25,
+   "output_tokens": 39365,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.3,
+   "usd": 0.0263,
+   "turns": 22,
+   "output_tokens": 29015,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.5,
+   "usd": 0.0344,
+   "turns": 34,
+   "output_tokens": 28942,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "search": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.2,
+   "usd": 0.0696,
+   "turns": 53,
+   "output_tokens": 57969,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "search": 1,
+    "test": 11
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 13.6,
+   "usd": 0.0358,
+   "turns": 37,
+   "output_tokens": 31789,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3,
+    "search": 1,
+    "test": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.6,
+   "usd": 0.0559,
+   "turns": 42,
+   "output_tokens": 53091,
+   "server_calls": {
+    "analyze": 2,
+    "build": 4,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.4,
+   "usd": 0.075,
+   "turns": 50,
+   "output_tokens": 55043,
+   "server_calls": {
+    "analyze": 2,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.9,
+   "usd": 0.0493,
+   "turns": 31,
+   "output_tokens": 43823,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: "
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.1,
+   "usd": 0.0762,
+   "turns": 47,
+   "output_tokens": 45656,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3,
+    "test": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020",
+    "win64": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 7.8,
+   "usd": 0.3223,
+   "turns": 78,
+   "output_tokens": 81285,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3,
+    "test": 9
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bill near: 5.00       6.88\nLongest call: 08001234, 01:02:05"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.3,
+   "usd": 0.0416,
+   "turns": 39,
+   "output_tokens": 39207,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.8,
+   "usd": 0.2206,
+   "turns": 50,
+   "output_tokens": 76705,
+   "server_calls": {
+    "analyze": 4,
+    "build": 3,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.6,
+   "usd": 0.3422,
+   "turns": 82,
+   "output_tokens": 87855,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3,
+    "test": 14
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.4,
+   "usd": 0.1041,
+   "turns": 36,
+   "output_tokens": 59365,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.7,
+   "usd": 0.2054,
+   "turns": 58,
+   "output_tokens": 75616,
+   "server_calls": {
+    "analyze": 6,
+    "build": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "new",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: number of the slip"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 7.2,
+   "usd": 0.2814,
+   "turns": 60,
+   "output_tokens": 78592,
+   "server_calls": {
+    "analyze": 1,
+    "build": 2,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.2,
+   "usd": 0.0239,
+   "turns": 18,
+   "output_tokens": 25862,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.1,
+   "usd": 0.0225,
+   "turns": 20,
+   "output_tokens": 21401,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.1,
+   "usd": 0.0451,
+   "turns": 27,
+   "output_tokens": 49699,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.5,
+   "usd": 0.0286,
+   "turns": 27,
+   "output_tokens": 27783,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bytes of the batch"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.2,
+   "usd": 0.0341,
+   "turns": 29,
+   "output_tokens": 33965,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.1,
+   "usd": 0.0364,
+   "turns": 21,
+   "output_tokens": 38181,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.1,
+   "usd": 0.0211,
+   "turns": 15,
+   "output_tokens": 22104,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.0,
+   "usd": 0.0335,
+   "turns": 18,
+   "output_tokens": 36853,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bytes of the recipe file"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.3,
+   "usd": 0.024,
+   "turns": 16,
+   "output_tokens": 25207,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: bytes without a font file",
+    "win64": "exit 1: FAIL: bytes without a font file"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.6,
+   "usd": 0.0283,
+   "turns": 18,
+   "output_tokens": 29059,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.0,
+   "usd": 0.0849,
+   "turns": 33,
+   "output_tokens": 59077,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0627,
+   "turns": 49,
+   "output_tokens": 57308,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: "
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.7,
+   "usd": 0.0788,
+   "turns": 52,
+   "output_tokens": 51907,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] DbfNames.pas(52): E2064 Left side cannot be assigned to | [dcc32 Fatal Error] DbfTable.pas(65): F2063 Could not compile used unit 'DbfNames.pas'",
+    "win64": "does not build: [dcc32 Error] DbfNames.pas(52): E2064 Left side cannot be assigned to | [dcc32 Fatal Error] DbfTable.pas(65): F2063 Could not compile used unit 'DbfNames.pas'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.7,
+   "usd": 0.3608,
+   "turns": 72,
+   "output_tokens": 101862,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bill near: 5.00       6.88\nLongest call: 08001234, 01:02:05"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.7,
+   "usd": 0.0618,
+   "turns": 48,
+   "output_tokens": 49807,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] EdiAttach.pas(38): E2010 Incompatible types: 'TArray<Byte>' and 'EdiTypes.TBytes' | [dcc32 Error] EdiAttach.pas(39): E2010 Incompatible types: 'EdiTypes.TBytes' and 'TArray<Byte>'",
+    "win64": "does not build: [dcc64 Error] EdiAttach.pas(38): E2010 Incompatible types: 'TArray<Byte>' and 'EdiTypes.TBytes' | [dcc64 Error] EdiAttach.pas(39): E2010 Incompatible types: 'EdiTypes.TBytes' and 'TArray<Byte>'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.1,
+   "usd": 0.1987,
+   "turns": 36,
+   "output_tokens": 87089,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 6.3,
+   "usd": 0.1193,
+   "turns": 43,
+   "output_tokens": 67493,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.8,
+   "usd": 0.1491,
+   "turns": 43,
+   "output_tokens": 67028,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.6,
+   "usd": 0.0511,
+   "turns": 37,
+   "output_tokens": 43643,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 11.5,
+   "usd": 0.3395,
+   "turns": 63,
+   "output_tokens": 100989,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.3,
+   "usd": 0.0234,
+   "turns": 19,
+   "output_tokens": 24119,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.9,
+   "usd": 0.0338,
+   "turns": 21,
+   "output_tokens": 33507,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.0,
+   "usd": 0.1258,
+   "turns": 58,
+   "output_tokens": 82912,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.9,
+   "usd": 0.0307,
+   "turns": 24,
+   "output_tokens": 31382,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bytes of the batch"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.1,
+   "usd": 0.0439,
+   "turns": 34,
+   "output_tokens": 41246,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.4,
+   "usd": 0.0274,
+   "turns": 23,
+   "output_tokens": 28560,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.0,
+   "usd": 0.0334,
+   "turns": 22,
+   "output_tokens": 34462,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.9,
+   "usd": 0.0328,
+   "turns": 21,
+   "output_tokens": 34662,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bytes of the recipe file"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.4,
+   "usd": 0.0264,
+   "turns": 19,
+   "output_tokens": 27404,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: bytes without a font file",
+    "win64": "exit 1: FAIL: bytes without a font file"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.6,
+   "usd": 0.0396,
+   "turns": 27,
+   "output_tokens": 38507,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.7,
+   "usd": 0.2255,
+   "turns": 60,
+   "output_tokens": 83180,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.8,
+   "usd": 0.0656,
+   "turns": 46,
+   "output_tokens": 56552,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: "
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.2,
+   "usd": 0.0515,
+   "turns": 36,
+   "output_tokens": 45680,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020",
+    "win64": "exit 1: FAIL: index file near: C94C494120202020202020010000004A4FC34F2020202020202020"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 9.4,
+   "usd": 0.4346,
+   "turns": 76,
+   "output_tokens": 108641,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bill near: 5.00       6.88\nLongest call: 08001234, 01:02:05"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.1,
+   "usd": 0.0607,
+   "turns": 49,
+   "output_tokens": 47544,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "does not build: [dcc32 Error] EdiAttach.pas(38): E2010 Incompatible types: 'TArray<Byte>' and 'EdiTypes.TBytes' | [dcc32 Error] EdiAttach.pas(39): E2010 Incompatible types: 'EdiTypes.TBytes' and 'TArray<Byte>'",
+    "win64": "does not build: [dcc32 Error] EdiAttach.pas(38): E2010 Incompatible types: 'TArray<Byte>' and 'EdiTypes.TBytes' | [dcc32 Error] EdiAttach.pas(39): E2010 Incompatible types: 'EdiTypes.TBytes' and 'TArray<Byte>'"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.4,
+   "usd": 0.3136,
+   "turns": 64,
+   "output_tokens": 89590,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": false,
+   "delphi13": {
+    "win32": "exit 1: FAIL: page of a day without appointments",
+    "win64": "exit 1: FAIL: page of a day without appointments"
+   },
+   "free_pascal": {
+    "win32": "wrong",
+    "win64": "wrong"
+   },
+   "unicode_off": [],
+   "minutes": 4.4,
+   "usd": 0.0575,
+   "turns": 42,
+   "output_tokens": 53079,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.095,
+   "turns": 59,
+   "output_tokens": 65421,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.4,
+   "usd": 0.1375,
+   "turns": 54,
+   "output_tokens": 72510,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "haiku",
+   "arm": "without",
+   "round": 2,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.0,
+   "usd": 0.2718,
+   "turns": 43,
+   "output_tokens": 90385,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 38.2,
+   "usd": 1.061,
+   "turns": 38,
+   "output_tokens": 52728,
+   "server_calls": {
+    "build": 16
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.4,
+   "usd": 0.1703,
+   "turns": 6,
+   "output_tokens": 9892,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.0,
+   "usd": 0.4158,
+   "turns": 11,
+   "output_tokens": 25504,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.0,
+   "usd": 0.2873,
+   "turns": 13,
+   "output_tokens": 15864,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.9,
+   "usd": 0.2475,
+   "turns": 10,
+   "output_tokens": 13445,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 13.5,
+   "usd": 0.3648,
+   "turns": 16,
+   "output_tokens": 19893,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 17.3,
+   "usd": 0.3309,
+   "turns": 21,
+   "output_tokens": 18400,
+   "server_calls": {
+    "build": 8
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 4.5,
+   "usd": 0.2757,
+   "turns": 8,
+   "output_tokens": 16941,
+   "server_calls": {
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.9,
+   "usd": 0.261,
+   "turns": 16,
+   "output_tokens": 11844,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.8,
+   "usd": 0.3153,
+   "turns": 16,
+   "output_tokens": 16055,
+   "server_calls": {
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.0,
+   "usd": 0.3731,
+   "turns": 12,
+   "output_tokens": 17896,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 11.5,
+   "usd": 0.7067,
+   "turns": 27,
+   "output_tokens": 29273,
+   "server_calls": {
+    "build": 6
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 24.8,
+   "usd": 1.1398,
+   "turns": 46,
+   "output_tokens": 52555,
+   "server_calls": {
+    "build": 16
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.9,
+   "usd": 1.4091,
+   "turns": 55,
+   "output_tokens": 67236,
+   "server_calls": {
+    "build": 21
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.8,
+   "usd": 0.3812,
+   "turns": 18,
+   "output_tokens": 15449,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.0,
+   "usd": 0.3986,
+   "turns": 16,
+   "output_tokens": 18879,
+   "server_calls": {
+    "build": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.0,
+   "usd": 0.4825,
+   "turns": 18,
+   "output_tokens": 24567,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.0,
+   "usd": 1.328,
+   "turns": 51,
+   "output_tokens": 65066,
+   "server_calls": {
+    "build": 21
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 9.5,
+   "usd": 0.7,
+   "turns": 20,
+   "output_tokens": 36035,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "sonnet",
+   "arm": "delphi",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.2,
+   "usd": 0.5159,
+   "turns": 17,
+   "output_tokens": 24598,
+   "server_calls": {
+    "build": 5
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 37.1,
+   "usd": 1.1362,
+   "turns": 50,
+   "output_tokens": 56748,
+   "server_calls": {
+    "analyze": 1,
+    "build": 12,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 1.7,
+   "usd": 0.1994,
+   "turns": 7,
+   "output_tokens": 11607,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.9,
+   "usd": 0.4065,
+   "turns": 16,
+   "output_tokens": 22460,
+   "server_calls": {
+    "analyze": 3,
+    "build": 1,
+    "search": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.8,
+   "usd": 0.3047,
+   "turns": 15,
+   "output_tokens": 15887,
+   "server_calls": {
+    "analyze": 3,
+    "build": 3
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.1,
+   "usd": 0.2924,
+   "turns": 17,
+   "output_tokens": 14473,
+   "server_calls": {
+    "analyze": 3,
+    "build": 3,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.2,
+   "usd": 0.6141,
+   "turns": 40,
+   "output_tokens": 27591,
+   "server_calls": {
+    "analyze": 3,
+    "build": 12,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 6.4,
+   "usd": 0.3153,
+   "turns": 17,
+   "output_tokens": 16469,
+   "server_calls": {
+    "analyze": 2,
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.4,
+   "usd": 0.2512,
+   "turns": 11,
+   "output_tokens": 14944,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 2
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 1.6,
+   "usd": 0.1763,
+   "turns": 12,
+   "output_tokens": 7848,
+   "server_calls": {
+    "analyze": 2,
+    "build": 1,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.8,
+   "usd": 0.3021,
+   "turns": 15,
+   "output_tokens": 16092,
+   "server_calls": {
+    "analyze": 3,
+    "build": 1,
+    "test": 2
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.2,
+   "usd": 0.5716,
+   "turns": 20,
+   "output_tokens": 25297,
+   "server_calls": {
+    "analyze": 1,
+    "build": 4,
+    "test": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.0,
+   "usd": 0.6884,
+   "turns": 22,
+   "output_tokens": 34416,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 12.1,
+   "usd": 1.0281,
+   "turns": 49,
+   "output_tokens": 46263,
+   "server_calls": {
+    "analyze": 1,
+    "build": 19,
+    "test": 3
+   },
+   "server_errors": 1,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.4,
+   "usd": 2.1267,
+   "turns": 67,
+   "output_tokens": 99349,
+   "server_calls": {
+    "analyze": 1,
+    "build": 25,
+    "search": 1,
+    "test": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.6,
+   "usd": 0.3681,
+   "turns": 20,
+   "output_tokens": 15522,
+   "server_calls": {
+    "analyze": 3,
+    "build": 5
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.5,
+   "usd": 0.4828,
+   "turns": 31,
+   "output_tokens": 22710,
+   "server_calls": {
+    "analyze": 1,
+    "build": 9,
+    "test": 4
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.7,
+   "usd": 0.5969,
+   "turns": 18,
+   "output_tokens": 24905,
+   "server_calls": {
+    "analyze": 1,
+    "build": 3
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 13.6,
+   "usd": 1.0326,
+   "turns": 34,
+   "output_tokens": 54563,
+   "server_calls": {
+    "analyze": 1,
+    "build": 12
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.6,
+   "usd": 0.6006,
+   "turns": 14,
+   "output_tokens": 29635,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "sonnet",
+   "arm": "new",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.9,
+   "usd": 0.5483,
+   "turns": 16,
+   "output_tokens": 25028,
+   "server_calls": {
+    "analyze": 1,
+    "build": 1
+   },
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "11-branch-replication",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 3.6,
+   "usd": 0.4296,
+   "turns": 10,
+   "output_tokens": 22369,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "12-stock-count",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 1.9,
+   "usd": 0.1964,
+   "turns": 7,
+   "output_tokens": 10480,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "13-weighbridge",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.0,
+   "usd": 0.6295,
+   "turns": 12,
+   "output_tokens": 39398,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "14-payslip-spool",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.0,
+   "usd": 0.2761,
+   "turns": 11,
+   "output_tokens": 14539,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "15-invoice-batch",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.6,
+   "usd": 0.3571,
+   "turns": 10,
+   "output_tokens": 19899,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "16-room-settings",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 1.8,
+   "usd": 0.251,
+   "turns": 9,
+   "output_tokens": 12907,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "17-mail-routing",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 10.2,
+   "usd": 0.4583,
+   "turns": 19,
+   "output_tokens": 24548,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "18-member-access",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "compile",
+    "win64": "compile"
+   },
+   "unicode_off": [],
+   "minutes": 2.4,
+   "usd": 0.3091,
+   "turns": 7,
+   "output_tokens": 19072,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "19-recipe-book",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.7,
+   "usd": 0.2005,
+   "turns": 11,
+   "output_tokens": 9937,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "20-shelf-labels",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.5,
+   "usd": 0.2546,
+   "turns": 11,
+   "output_tokens": 13204,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "21-payroll-run",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 8.6,
+   "usd": 0.7161,
+   "turns": 19,
+   "output_tokens": 34336,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "22-warehouse-stock",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.0,
+   "usd": 0,
+   "turns": null,
+   "output_tokens": null,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": true,
+   "looked_outside": []
+  },
+  {
+   "case": "23-form-printer",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: "
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 5.9,
+   "usd": 0.5431,
+   "turns": 8,
+   "output_tokens": 4145,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "24-dbf-tables",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 7.4,
+   "usd": 0.8452,
+   "turns": 20,
+   "output_tokens": 45528,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "25-call-billing",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": false,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "exit 1: FAIL: bill near: 5.00       6.88\nLongest call: 08001234, 01:02:05"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 1.8,
+   "usd": 0.3197,
+   "turns": 10,
+   "output_tokens": 13938,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "26-edi-orders",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 2.8,
+   "usd": 0.4594,
+   "turns": 13,
+   "output_tokens": 22681,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "27-clinic-agenda",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 0.1,
+   "usd": 0.6232,
+   "turns": 1,
+   "output_tokens": 97,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "28-fleet-upkeep",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 20.7,
+   "usd": 0.7604,
+   "turns": 24,
+   "output_tokens": 38309,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 1,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "29-cold-store",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 14.8,
+   "usd": 0.5711,
+   "turns": 15,
+   "output_tokens": 30379,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  },
+  {
+   "case": "30-library-desk",
+   "model": "sonnet",
+   "arm": "without",
+   "round": 1,
+   "solved": true,
+   "delphi13": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "free_pascal": {
+    "win32": "pass",
+    "win64": "pass"
+   },
+   "unicode_off": [],
+   "minutes": 4.9,
+   "usd": 0.578,
+   "turns": 16,
+   "output_tokens": 29186,
+   "server_calls": {},
+   "server_errors": 0,
+   "refused": 0,
+   "timeout": false,
+   "looked_outside": []
+  }
+ ]
+}

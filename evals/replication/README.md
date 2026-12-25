@@ -1,6 +1,54 @@
 # More programs, a second model, and a fairer comparison
 
-**No results yet.** These rules were committed and pushed before any run. The Git history shows it.
+The [rules](#why) were committed and pushed before any run. The Git history shows it.
+
+## Results, 25 December 2026
+
+**The main question is not proven, and the server did no better than its tool `build` alone.**
+
+![Migrations that work in Delphi 13](../../docs/charts/replication.svg)
+
+| Work in Delphi 13 | No server | Only `build` | Whole server |
+|---|---|---|---|
+| Haiku, programs 11 to 20 | 14 of 20 | 20 of 20 | 20 of 20 |
+| Haiku, programs 21 to 30, larger | 11 of 20 | 18 of 20 | 14 of 20 |
+| Sonnet, programs 11 to 20 | 10 of 10 | 10 of 10 | 10 of 10 |
+| Sonnet, programs 21 to 30, larger | 8 of 10 | 10 of 10 | 10 of 10 |
+| **All** | **43 of 60** | **58 of 60** | **54 of 60** |
+
+| Question, with the rule fixed before | Programs better / worse / equal | p | Verdict |
+|---|---|---|---|
+| Whole server against none, Haiku | 6 / 1 / 13 | 0.063 | Not proven: it had to be below 0.025 |
+| Whole server against none, Sonnet | 2 / 0 / 18 | 0.50 | Not proven |
+| Whole server against only `build`, both | 0 / 3 / 17 | 0.25 | **This study found no value beyond the access to Delphi** |
+| Warnings of the new version against `main` | 12 traps gained, 1 lost | 0.003 | **Better**: 58 of 90 traps, before 47. False alarms 5 of 50, before 8 |
+
+What we looked at only after seeing the data, so it is a hint and not a proof:
+
+- **All 25 migrations that failed in Delphi had passed the hidden test in Free Pascal,** in Win32 and Win64.
+- **`build` alone against no server:** Haiku does better in 7 programs and worse in none (p = 0.016).
+- **The whole server may lead Haiku to Free Pascal.** With all the tools, Haiku called `build` 89 times and `test`, which uses Free Pascal,
+  167 times. With only `build`, it called it 221 times. That may be why it lost 6 of 40 and not 2. The next version should be tried with
+  Delphi first, on new programs.
+
+### What to know before you trust this
+
+- **Two authors, one deviation.** The author of programs 21 to 30 opened one file of the server, `ide.py`, which runs Delphi. It has no
+  rules about traps, but our rule forbade it.
+- **No Delphi 7.** The old behaviour was checked with Free Pascal in its Delphi mode, and 8 of the 20 programs needed small adaptations
+  for that. 5 of the 20 originals are judged only in Delphi.
+- **Alike programs.** Some kinds of trap repeat those of programs 01 to 10, and the subjects of 12 and 22 are close. The tests assume
+  the code page 1252. No program has a database component.
+- **Of the 140 snippets,** 11 could not be proven in the old mode of Free Pascal, and 10 about Delphi's own behaviour rest on what the
+  author knows about Delphi 7.
+- **Usage limits** stopped some sessions, which were repeated. One session of Sonnet without the server ran out of time, and its
+  result works.
+- **The first build of the judge was thrown away.** Delphi skipped one of the 360 projects without a message, so the script stopped before
+  it ran any test. That project builds alone. Everything was built again in the same way.
+- **Do not compare minutes.** The sessions shared one computer and one Delphi.
+- No session opened the hidden tests or used the internet, by a search of the logs.
+
+`migrations.json`, `warnings-before.json` and `warnings-new.json` hold the data.
 
 ## Why
 
