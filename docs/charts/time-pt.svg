@@ -90,6 +90,6 @@
 <text x="620" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">2</text>
 <text x="735" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">3,7 e 3,4</text>
 <text x="832" y="499" font-size="14" fill="#1f1f1e" font-weight="400" text-anchor="end">2 de 2</text>
-<text x="28" y="538" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Soma das 50 execuções de cada lado: 174 min com o MCP, 224 min sem ele.</text>
+<text x="28" y="538" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Soma das 50 execuções: 174 min com o MCP, 224 sem. O acaso pode explicar (p = 0,32).</text>
 <text x="28" y="562" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">* Passaram em tudo no Delphi 13 na primeira compilação. Várias rodaram ao mesmo tempo na mesma máquina.</text>
 </svg>

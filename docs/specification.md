@@ -2,7 +2,7 @@
 
 - **From and to:** Delphi 7 to 2007, to Delphi 12 (Community Edition).
   Since August 2026 the free edition is 13; the validation uses the version available.
-- **Covers:** Unicode and 64-bit. BDE/FireDAC and third-party components: warnings only.
+- **Covers:** Unicode and 64-bit. The BDE: a warning only. Third-party components: not covered.
 - **Flow:** analyses, looks up the rule, shows the diff, the user approves, applies, tests.
 - **Safety:** separate Git branch; if something fails, only that change is undone.
 - **Correct:** it compiles and passes the behaviour test. Without a test or a rule: "review by hand".
@@ -85,5 +85,7 @@ A larger or trained model may do better.
    a tie, 22 of 22 on both sides, also in Delphi 13, one run each.
    Sonnet 5.6 and Haiku 5.5, on the hard cases and on Abbrevia: **done** (`evals/models`), with no clear gain.
    The `risks_left` warning, created later, solved case h04 (20/20) and tied on the set.
+   `build`, which builds in Delphi 13: **done**. Study with 10 new programs, rules written first: **done**
+   (`evals/improvement`), 58 of 60 with the server and 33 of 60 without it.
 9. Publication on GitHub: MIT license and automatic tests **ready**; **published**. Demonstration with screens **done**
    (`demo`).

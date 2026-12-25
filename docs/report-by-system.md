@@ -3,6 +3,9 @@
 24 December 2026. Model: Claude Sonnet 5.6, medium effort. Each system was migrated 4 times, 2 with the
 MCP server and 2 without it, and checked in Delphi 13, in Win32 and Win64.
 
+**These runs used an older version of the server,** without `build`. The [newer study](../evals/improvement/README.md) has more runs per
+case, a smaller model and the current version: 58 of 60 migrations work in Delphi 13, against 33 of 60 without a server.
+
 ## Overall result
 
 | | With the MCP | Without the MCP |
@@ -13,8 +16,8 @@ MCP server and 2 without it, and checked in Delphi 13, in Win32 and Win64.
 | Cost at list price, without the second chance | $31.27 | $31.00 |
 
 - **Success and cost were practically the same.** The MCP did not make Sonnet get more right.
-- **The total time was 22% lower with the MCP,** but the difference comes from two systems: Abbrevia and LockBox3. In
-  the others, it was similar.
+- **The 174 against 224 minutes do not prove that the MCP saves time.** Abbrevia and LockBox3 make up almost all the
+  difference. Compared task by task, chance alone gives one this large about 1 time in 3 (p = 0.32).
 - **Sonnet managed to migrate all six,** with and without the MCP. SysTools only passed on the second chance.
 
 The 50 runs on each side are 20 small cases and 5 systems, 2 times each.
@@ -64,8 +67,9 @@ One trap per case: pointers truncated in 64 bits and files written in the wrong 
 A zip library from the Delphi 7 era. Not migrated, it does not compile in Win64 and loses files in Win32.
 - **With the MCP:** both runs passed and replaced `PPointerList`, a list type that changed in Delphi.
 - **Without the MCP:** one passed. The other kept `PPointerList` and crashes with an access violation.
-- **This is the result most favourable to the MCP:** the server warns about this type, and the time fell by half. An
-  earlier test, with one run on each side, pointed the same way: 12 minutes with and 21 without. These are still few runs.
+- **This is the result most favourable to the MCP:** the server warns about this type, and these runs took half the time. An
+  earlier test, with one run on each side, pointed the same way: 12 minutes with and 21 without. These are too few runs to
+  prove a gain.
 
 ### PowerPDF
 A PDF library that already compiles in the new Delphi, but gets the text width wrong and loses Japanese.
@@ -121,16 +125,19 @@ Claude Haiku 5.5 costs about a tenth of Sonnet in the small cases, but is not su
 The rows of the cases use the current version of the server and were checked only in Free Pascal. In Abbrevia, 3 of the 6
 runs with the MCP used the previous version.
 
-**The menu case is the only gain in success that we proved.** The MCP warns when the same error remains in another unit.
+**In this study, the menu case is the only gain in success.** The MCP warns when the same error remains in another unit.
 The warning was created after we saw Haiku fail there, so it does not prove a general advantage.
 
 ## Is the MCP worth using?
 
-- **To get more right with Sonnet:** there is no proof.
-- **To go faster:** there is a sign in Abbrevia, which needs more runs to confirm.
+- **To get more right with Haiku, in small programs:** yes. With the current version 58 of 60 migrations work in Delphi 13,
+  and without a server 33 of 60. The rules and the hidden tests were fixed before the runs. See the [study](../evals/improvement/README.md).
+- **To get more right with Sonnet:** there is no proof. It already passes almost everything alone, and the current version
+  was not measured with it.
+- **To go faster:** no proof. In the newer study the runs with the server took about a minute longer.
 - **To follow and undo changes:** yes, when `apply` is used, because each change becomes a commit.
   Sonnet used it in 38 of the 50 runs, and in none of PowerPDF or SysTools.
-- **In any case, build and test in Delphi.** Of the 7 runs that failed there, 6 had passed everything in
+- **In any case, build and test in Delphi.** Claude can now do it with `build`. Of the 7 runs that failed there, 6 had passed everything in
   Free Pascal.
 
 ## Where the numbers come from
