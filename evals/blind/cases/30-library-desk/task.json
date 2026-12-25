@@ -1,0 +1,4 @@
+{
+  "main_unit": "LibraryDesk",
+  "contract": "The desk of a library: catalog with search by words, labels, exchange of records with other libraries, readers, loans, late books, fines and the slips to pay them. The files of records follow ISO 2709 and may be large; the list of readers is a text file (docs/files.md). All files are in Windows-1252 and every text may have any character of that table. Files and slips that the old version for Windows of 32 bits made must still be read and accepted, and the ones made now must be equal to its own, byte by byte. The back code of a book must stay too, because it is already on the books of several libraries. Public routine names and signatures stay."
+}

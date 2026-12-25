@@ -1,0 +1,4 @@
+{
+  "main_unit": "DbfTable",
+  "contract": "Reads and writes dBase III tables (.dbf), their memo files (.dbt, blocks of 512 bytes, texts closed by two bytes 1A) and the index files of this library (.idx, layout in docs/old-project.md). The files are shared with other programs: text is Windows-1252, one byte for each character, and the bytes must be the same as the old version wrote. Files from the old version must open. Alias gives a different name to each open table, and Area counts the tables opened by the program from 1 on. Filters, order by index, search and pack must work as before for tables of any size. The names of the units, of the class TDbfTable and of its public methods and properties stay, with the same signatures."
+}

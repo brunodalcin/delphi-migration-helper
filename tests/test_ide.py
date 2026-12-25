@@ -134,8 +134,8 @@ class IdeTest(unittest.TestCase):
 
     def test_settings_of_a_newer_project(self):
         (self.root / "app/Shop.dproj").write_text(
-            "<DCC_UnitSearchPath>..\\vendor;$(BDSLIB)\\x;$([System.IO.File]::Delete('a'));$(DCC_UnitSearchPath)"
-            "</DCC_UnitSearchPath><DCC_Define>RETAIL;$(DCC_Define)</DCC_Define><PreBuildEvent>del *</PreBuildEvent>")
+            "<PropertyGroup><DCC_UnitSearchPath>..\\vendor;$(BDSLIB)\\x;$([System.IO.File]::Delete('a'));$(DCC_UnitSearchPath)"
+            "</DCC_UnitSearchPath><DCC_Define>RETAIL;$(DCC_Define)</DCC_Define><PreBuildEvent>del *</PreBuildEvent></PropertyGroup>")
         fake = FakeIde()
         ide.build(self.project, ["app/Shop.dpr"], ide=fake)
         made = fake.files["Shop.dproj"]

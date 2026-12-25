@@ -55,7 +55,17 @@ in 3 (p = 0.32). Abbrevia and LockBox3 make up almost all of it.
 **The 100 runs are not all alike.** 80 of them are small cases, and 79 of those pass at the first build. Of the 20
 runs on the five larger projects, 14 pass at the first build and 18 after the second chance.
 
-Time by project: [chart](../../docs/charts/time.svg) and [report by system](../../docs/report-by-system.md).
+| Checks that pass in Delphi 13, both runs | Not migrated | With the server | Without it |
+|---|---|---|---|
+| 20 small cases | 5 of 40 | 40 and 40 | **38** and 40 |
+| Abbrevia 3.05 | 6 of 22 | 22 and 22 | 22 and **12** |
+| PowerPDF | 10 of 28 | 28 and **20** | 28 and 28 |
+| SysTools, first build | 10 of 44 | **does not build**, twice | **does not build**, twice |
+| SysTools, second chance | | 44 and 44 | 44 and 44 |
+| LockBox3, which already worked | 40 of 40 | 40 and 40 | 40 and 40 |
+| Mercadinho, with screens | 3 of 24 | 24 and 24 | 24 and 24 |
+
+![Time by project](../../docs/charts/time.svg)
 
 By rule 2, Sonnet can migrate all six projects. SysTools only gets there with the second chance: **0 of 4 runs
 built at first**, so by the original rule alone the count is five of six.

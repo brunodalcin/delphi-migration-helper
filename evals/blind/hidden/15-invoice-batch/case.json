@@ -1,0 +1,28 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "CheckedStream",
+      "what": "TMemoryStream has a second Write with a NativeInt count on Win64: WriteBuffer calls that one, and the override with Longint no longer sees the data",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "InvoiceXml",
+      "what": "the result of UTF8Encode kept in a string turns back into UTF-16, so the XML is not written in UTF-8",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "BatchFile",
+      "what": "texts written and read as string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

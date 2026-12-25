@@ -1,0 +1,26 @@
+{
+  "level": 3,
+  "traps": [
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "TicketTypes",
+      "what": "Extended in a file record takes 8 bytes on Win64, not 10: the file changes and old files do not load",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "Pricing",
+      "what": "cents dropped with Trunc relied on the precision of 80-bit Extended: on Win64 some values lose a cent",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "TareTable",
+      "what": "the handle of a file that did not open is compared with $FFFFFFFF, but on Win64 it has 64 bits",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

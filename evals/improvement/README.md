@@ -1,8 +1,24 @@
 # Is this version better than the one before?
 
-**Yes, in the three measures.** Two of them, the warnings and the README, passed only at the second attempt. Small programs migrated by Claude Haiku work in Delphi 13 in 58 of 60 runs with
-this version, 49 of 60 with the one before, and 33 of 60 without a server. The warnings find 49 of 80 traps, against 36. The README
-answers as many questions as before with 23% fewer words.
+**Yes for the warnings and the README. For migrations, yes against no server, and not proven against the version before.**
+
+- **Migrations by Claude Haiku that work in Delphi 13:** 58 of 60 with this version, 49 of 60 with the one before, 33 of 60 without
+  a server.
+- **Warnings:** 49 of 80 traps found, against 36. **README:** as many right answers as before, with 23% fewer words. Both passed only at
+  the second attempt.
+
+**Corrected after publication.** Independent reviewers read this page and found three faults in what we had said:
+
+1. **Only the arms with the server could build in Delphi.** The arm without it was told "There is no Delphi here". So 33 against 58
+   measures the server *and* the access to Delphi. The [next study](../replication/README.md) separates them.
+2. **The gain over the version before is not proven for other programs.** The p = 0.002 below mixes the 6 runs of one program as if they
+   were independent. With the program as the unit, p = 0.50: two programs are better, one is worse, and seven are equal. Against no server
+   the same test gives p = 0.004.
+3. **"At the first build" was unclear.** It is the first time that the judge builds the result. Before that, Claude had already
+   built its own work 2.5 times on average with the new server, and 4.3 with the old one.
+
+Also, the rules, tests and results came in one commit, so the only proof of their order is our own `frozen.json`. The next study
+pushes its rules first.
 
 ![Migrations that work in Delphi 13](../../docs/charts/improvement.svg)
 
@@ -101,7 +117,7 @@ The rule is the same: more traps with p < 0.05, and no more false alarms. The re
   mean that a unit is safe.
 - The server did not change after this measurement. The version in `frozen.json` is the one that made the migrations below.
 
-## B: better
+## B: better by our rule
 
 | 60 migrations per row, Claude Haiku 5.5 | Work in Delphi 13 | 95% interval | Mean and median price | Mean minutes |
 |---|---|---|---|---|
@@ -109,7 +125,8 @@ The rule is the same: more traps with p < 0.05, and no more false alarms. The re
 | Old server | 49 (82%) | 70% to 89% | $0.038, $0.034 | 4.4 |
 | **New server** | **58 (97%)** | 89% to 99% | $0.084, $0.037 | 4.6 |
 
-New against no server: p = 0.00001. New against old: p = 0.002. Both parts of the rule are met.
+New against no server: p = 0.00001. New against old: p = 0.002. Both parts of the rule are met, but the rule was too weak:
+see the correction at the top.
 
 | Program | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -177,6 +194,7 @@ python evals/improvement/migrate.py run C:/some/folder --old C:/old/version/src 
 python evals/improvement/migrate.py build C:/some/folder
 python evals/improvement/migrate.py judge C:/some/folder --json evals/improvement/migrations.json
 python evals/improvement/compare.py migrations evals/improvement/migrations.json
+python evals/improvement/compare.py programs evals/improvement/migrations.json
 python evals/improvement/readers.py C:/old/version/README.md README.md --quiz evals/docs/quiz2.json --readers 10 --json quiz.json
 python evals/improvement/compare.py quiz quiz.json
 ```

@@ -18,7 +18,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 from . import analyzer
-from .project import ToolError
+from .project import ToolError, named_paths
 
 PLATFORMS = {"win32": "Win32", "win64": "Win64"}
 NAMESPACES = ("System;System.Win;Winapi;Vcl;Vcl.Imaging;Vcl.Samples;Vcl.Shell;Data;Data.Win;Datasnap;Datasnap.Win;"
@@ -278,41 +278,24 @@ def failures(log):
     return [m.strip() for m in dict.fromkeys(FAILURE.findall(log))] or [log[-1500:]]
 
 
-def settings(program):
-    """Read the search paths and defines that a newer project file already has, but none of its commands."""
-    file = program.with_suffix(".dproj")
-    text = file.read_bytes().decode("utf-8-sig", "replace") if file.is_file() else ""
-
-    def values(name):
-        found = [v.strip() for block in re.findall(rf"<{name}>([^<]*)</{name}>", text)
-                 for v in html.unescape(block).split(";")]
-        return [v for v in dict.fromkeys(found) if v and not v.startswith("$(DCC_")
-                and "$" not in re.sub(r"\$\(\w+\)", "", v)]
-    paths = [p if p.startswith("$") else str((program.parent / p).resolve())
-             for p in values("DCC_UnitSearchPath") + values("DCC_IncludePath")]
-    return paths, values("DCC_Define"), values("DCC_Namespace")
-
-
 def quoted(path):
     return "'" + str(path).replace("'", "''") + "'"
 
 
 def absolute(text, base):
     """Make the paths inside a program file work from another folder."""
-    def unit(match):
-        return match[1] + quoted((base / match[2].replace("''", "'")).resolve())
-
     def directive(match):
         full = base / match[2].strip()
         return f"{match[1]}{quoted(full.resolve())}}}" if full.is_file() else match[0]
-    text = re.sub(r"(?i)(\bin\s+)'((?:[^'\n]|'')+)'", unit, text)
+    for start, end, name in reversed(list(named_paths(text))):
+        text = text[:start] + quoted((base / name).resolve()) + text[end:]
     return re.sub(r"(?i)(\{\$(?:R|RESOURCE|I|INCLUDE|L|LINK)\s+)'?([^'}*\n]+)'?\s*\}", directive, text)
 
 
-def write_project(project, folder, name, program, units, target):
+def write_project(project, folder, name, program, units, target, given=()):
     """Write one Delphi project in the folder: for a program, or for units that are only compiled together."""
     base = program.parent if program else units[0].parent
-    paths, defines, namespaces = settings(program) if program else ([], [], [])
+    paths, defines, namespaces = project.shared_settings(program or units[0], target)
     if program:
         # The IDE wants the name of the program to be the name of its file.
         text = re.sub(r"(?im)^(\s*(?:program|library)\s+)[\w.]+", rf"\g<1>{name}", absolute(
@@ -323,8 +306,8 @@ def write_project(project, folder, name, program, units, target):
         uses = ",\n".join(f"  {u.stem} in {quoted(u)}" for u in units)
         text = f"program {name};\nuses\n{uses};\nbegin\nend.\n"
     (folder / f"{name}.dpr").write_text(text, encoding="utf-8-sig", newline="\r\n")
-    own = sorted({str(f.parent) for f in project.files({".pas", ".inc", ".dfm"})})
-    search = html.escape(";".join(dict.fromkeys([str(base), *paths, *own])))
+    own = map(str, project.folders([*([program] if program else units), *given], paths))
+    search = html.escape(";".join(dict.fromkeys([str(base), *own, *paths])))
     spaces = ";".join(dict.fromkeys([*NAMESPACES.split(";"), *namespaces]))
     xml = (PROJECT.replace("@GUID@", str(uuid.uuid4()).upper()).replace("@NAME@", name)
            .replace("'$(Platform)'==''\">Win32<", f"'$(Platform)'==''\">{PLATFORMS[target]}<")
@@ -332,7 +315,8 @@ def write_project(project, folder, name, program, units, target):
            .replace("<DCC_Define>DEBUG;", f"<DCC_Define>{html.escape(';'.join(dict.fromkeys(['DEBUG', *defines])))};")
            .replace("<DCC_ConsoleTarget>true</DCC_ConsoleTarget>", "".join(
                f"<{key}>{search};$({key})</{key}>" for key in
-               ("DCC_UnitSearchPath", "DCC_IncludePath", "DCC_ResourcePath"))))
+               ("DCC_UnitSearchPath", "DCC_IncludePath", "DCC_ResourcePath"))
+               + (f"<DCC_CodePage>{project.codepage}</DCC_CodePage>" if project.codepage else "")))
     (folder / f"{name}.dproj").write_text(xml, encoding="utf-8")
 
 
@@ -413,7 +397,7 @@ def build(project, files, target="both", ide=None, seconds=MINUTES * 60, run=Fal
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp:
         folder = Path(temp).resolve()
         for name, (platform, program, found) in jobs.items():
-            write_project(project, folder, name, program, found, platform)
+            write_project(project, folder, name, program, found, platform, units)
         write_group(folder, list(jobs))
         logs = build_group(folder, seconds, ide)
         for name, (platform, program, found) in jobs.items():
@@ -434,6 +418,8 @@ def build(project, files, target="both", ide=None, seconds=MINUTES * 60, run=Fal
                "passed" if run else "built")
     answer = {"verdict": verdict, "results": results, "warnings": warnings[:MAX_MESSAGES],
               "note": {"refused": REFUSED, "failed": FAILED, "passed": RAN, "built": BUILT}[verdict]}
+    if letters := project.broken_letters():
+        answer["broken_letters"] = letters
     if len(warnings) > MAX_MESSAGES:
         answer["warnings_not_listed"] = len(warnings) - MAX_MESSAGES
     if verdict != "refused":        # first what Delphi says, then what it does not say

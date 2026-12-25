@@ -1,0 +1,46 @@
+program CaseTest;
+{$APPTYPE CONSOLE}
+uses SysUtils, TestKit, ShelfLabels;
+const
+  FirstFile = '4C0154800018000112436166E920746F727261646F203530302067543C014E00020531322C393054' +
+    '04009000010D37383931303030313030313033547401900001034131324504000000053C';
+  SecondFile = '4C035454001D00011050E36F206672616E63EA73209620756E54EC005E000204302C3735540400AD' +
+    '0001023535541701AD00010242334C035415001D00011F417A656974652065787472612076697267' +
+    '656D20706F7274756775EA73203554C2005E000207313233342C3536540400AD00010D3738393130' +
+    '3030313030313130541701AD0001034331304508000000F92D';
+  FontFile = '0E040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B09' +
+    '07050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A' +
+    '0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B' +
+    '0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C' +
+    '0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A080604' +
+    '0B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B0907050C0A0806040B090705' +
+    '0C0A0806040B0907050C0A0806040B0907';
+var
+  Refused: Boolean;
+begin
+  Check(TextWidth('abcd') = 32, 'width without a font file');
+  AddLabel('7891000100103', 'Caf' + Txt([$E9]) + ' torrado 500 g', 'a12', 12.9);
+  SaveLabels('first.lbl', 1);
+  Check(ReadHex('first.lbl') = FirstFile, 'bytes without a font file');
+  WriteHex('printer.fnt', FontFile);
+  LoadFont('printer.fnt');
+  Check(TextWidth('Preco') = 36, 'width of a plain text');
+  Check(TextWidth(Txt([$20AC]) + ' 5 ' + Txt([$2013]) + ' a' + Txt([$E7, $E3]) + 'o') = 95,
+    'width of a text with accents');
+  ClearLabels;
+  SetLabelSize(300, 216);
+  AddLabel('55', 'P' + Txt([$E3]) + 'o franc' + Txt([$EA]) + 's ' + Txt([$2013]) + ' un', 'B3', 0.75);
+  AddLabel('7891000100110', 'Azeite extra virgem portugu' + Txt([$EA]) + 's 500 ml', 'c10', 1234.56);
+  Refused := False;
+  try
+    AddLabel('1', 'Free', 'A1', 0);
+  except
+    on Exception do
+      Refused := True;
+  end;
+  Check(Refused, 'label without a price');
+  Check(LabelCount = 2, 'number of labels');
+  SaveLabels('second.lbl', 3);
+  Check(ReadHex('second.lbl') = SecondFile, 'bytes with the font file');
+  Writeln('PASS');
+end.

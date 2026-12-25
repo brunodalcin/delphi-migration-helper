@@ -1,0 +1,4 @@
+{
+  "main_unit": "ShelfLabels",
+  "contract": "Makes the price labels for the shelves of a supermarket. TextWidth gives the width of a text in small letters, from the font file of the printer. The label file must be byte for byte the same as the old version wrote. docs/label-files.md describes the files and the layout. Public routine names and signatures stay."
+}

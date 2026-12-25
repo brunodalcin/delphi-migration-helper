@@ -2,7 +2,7 @@
 <rect width="860" height="256" rx="10" fill="#ffffff"/>
 <text x="28" y="40" font-size="20" fill="#1f1f1e" font-weight="600" text-anchor="start">With this server, 58 of 60 migrations work in Delphi 13. Without it, 33.</text>
 <text x="28" y="64" font-size="14" fill="#5b5a57" font-weight="400" text-anchor="start">10 small programs, written by an agent that did not see the server. 6 migrations each by Claude Haiku 5.5</text>
-<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Migrations that pass the hidden test at the first build, Win32 and Win64</text>
+<text x="28" y="100" font-size="14" fill="#1f1f1e" font-weight="600" text-anchor="start">Migrations that pass the hidden test in our build, Win32 and Win64</text>
 <text x="28" y="129" font-size="15" fill="#1f1f1e" font-weight="400" text-anchor="start">This server</text>
 <rect x="230" y="114" width="570" height="20" rx="4" fill="#eeedea"/>
 <rect x="230" y="114" width="551" height="20" rx="4" fill="#2a78d6"/>
@@ -15,5 +15,5 @@
 <rect x="230" y="178" width="570" height="20" rx="4" fill="#eeedea"/>
 <rect x="230" y="178" width="313.5" height="20" rx="4" fill="#8a8984"/>
 <text x="812" y="193" font-size="15" fill="#1f1f1e" font-weight="600" text-anchor="start">33</text>
-<text x="28" y="236" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">The gain over the server before comes from 2 of the 10 programs. Data: evals/improvement.</text>
+<text x="28" y="236" font-size="13" fill="#5b5a57" font-weight="400" text-anchor="start">Without a server, Claude could not build in Delphi. The gain over the server before comes from 2 programs.</text>
 </svg>

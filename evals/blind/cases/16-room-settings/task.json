@@ -1,0 +1,4 @@
+{
+  "main_unit": "RoomSettings",
+  "contract": "Keeps the settings of the rooms of a hotel and shows them on the panels of the reception screen. The room file must be byte for byte the same as the old version wrote, and files from the old version must load. CopyRoom copies every setting except the floor. PanelOfRoom gives back the pointer that was given to ShowOnPanel, or nil, and RoomOnPanel gives the room of that panel, or 0. docs/room-file.md describes the file. Public routine names and signatures stay."
+}

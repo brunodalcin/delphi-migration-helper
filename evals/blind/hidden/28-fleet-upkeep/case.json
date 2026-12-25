@@ -1,0 +1,41 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "ObjProps",
+      "what": "asks for the published properties by kind without tkUString: texts disappear from the file",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ObjText",
+      "what": "writes and reads the code of a character as in Windows-1252, but Ord and Chr give the one of Unicode",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "ObjIndex",
+      "what": "writes to a file a record with an object inside, which has 8 bytes in Win64",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "FleetSeal",
+      "what": "calculates a CRC over the memory of a string with the length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "FleetParts",
+      "what": "reads a file into a Char, one byte at a time",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "note": "Free Pascal gives another kind, tkAString, to the strings of the old mode, so the old version was checked with it added to the set. The rest of the code is unchanged."
+}

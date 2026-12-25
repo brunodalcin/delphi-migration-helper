@@ -79,7 +79,7 @@ def find_uses(project, full, texts, routine=None):
         if data[:1] == b"\xff" or data[:4] == b"TPF0":
             unreadable.append(project.name(form))
             continue
-        text = decode(data).text
+        text = decode(data, project.ansi).text
         # An unrelated form may have its own handler with the same name, such as FormCreate.
         if own or routine or re.match(r"\s*inherited\b", text, re.I):
             for name, line, event in form_uses(text, wanted):

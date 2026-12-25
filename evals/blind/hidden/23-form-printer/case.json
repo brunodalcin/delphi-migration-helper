@@ -1,0 +1,40 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "RepValues",
+      "what": "does not expect varUString, the type of a Variant made from a string",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "RepValues",
+      "what": "does not expect varInt64, the type that TList.Count gives to a Variant in Win64",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "RepTemplate",
+      "what": "takes memory and copies text with sizes counted in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "RepPage",
+      "what": "takes and fills memory for characters with their number as the size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "RepPrinter",
+      "what": "gives PChar to CharToOemBuff where the bytes go",
+      "delphi": "refuses",
+      "fpc": "shows"
+    }
+  ]
+}

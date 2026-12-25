@@ -1,0 +1,4 @@
+{
+  "main_unit": "FleetDesk",
+  "contract": "Upkeep of the vehicles of a company: vehicles and services, costs in a period, services that fall due and the price list of the dealer. SaveFleet writes the fleet file and its index, which LoadFleet, LookUpVehicle and other programs read, also files written by versions before this one; docs/files.md describes both and the price list. Every text that a user can type in Windows-1252 must come back the same from a file. A file that was changed by hand is refused. Reports and the bytes of the files must stay as the old version made them. Public routine names and signatures stay."
+}

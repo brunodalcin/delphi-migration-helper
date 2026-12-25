@@ -1,14 +1,18 @@
 """MCP server over stdio, using only the standard library."""
 import argparse
+import contextlib
 import json
 import re
 import sys
+import threading
+import time
 
 from . import __version__, analyzer, compiler, ide, usage
 from .changes import Changes
 from .project import Project, ToolError
 from .search import search
 
+PROGRESS_SECONDS = 10
 VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 INSTRUCTIONS = """Use these tools to migrate, audit or correct Delphi 7-2007 code for Delphi 12 or 13 (Unicode, Win32 and Win64).
 Old code often compiles and then writes wrong bytes, cuts pointers or loses letters, so a clean build proves little.
@@ -83,7 +87,7 @@ TOOLS = {
              "cannot compile screens. Example: {\"units\": [\"src/Orders.pas\"], \"tests\": [\"tests/OrdersTest.dpr\"]}.",
              schema([], units=texts("Units or programs to compile, without running them."),
                     tests=texts("Console programs (.dpr) to compile and run. Each ends with exit code 0 when all is right.")),
-             {"destructiveHint": False}),
+             {"destructiveHint": True}),       # it runs the programs of the project, which may do anything
     "build": ("Build with the installed Delphi and return its errors and warnings, each with its line. Delphi decides, and "
               "test cannot replace it: it refuses some code that Free Pascal accepts, and runs some differently. Use it when "
               "test is clean, and again after each correction. With run true it also runs the console programs that you "
@@ -95,7 +99,7 @@ TOOLS = {
                                  "32-bit DLLs."),
                      run={"type": "boolean", "description": "Also run the .dpr programs, which must have {$APPTYPE CONSOLE}. "
                                                             "They run in an empty folder, for 60 seconds at most."}),
-              {"readOnlyHint": False, "destructiveHint": False}),
+              {"readOnlyHint": False, "destructiveHint": True}),
     "undo": ("Take back one applied change with a new commit. Use it when test or build fails because of that change and the "
              "correction is not clear. It only knows changes made with apply.",
              schema(["change"], change=text("The id that apply returned.")), {"destructiveHint": True}),
@@ -135,11 +139,14 @@ class Server:
         self.can_ask = False
         self.waiting = []
         self.asked = 0
+        self.current = None
+        self.writing = threading.Lock()
 
     def send(self, message):
         data = json.dumps({"jsonrpc": "2.0", **message}, ensure_ascii=False)
-        self.writer.write(data.encode("utf-8") + b"\n")
-        self.writer.flush()
+        with self.writing:
+            self.writer.write(data.encode("utf-8", "replace") + b"\n")     # half of a surrogate pair cannot be sent
+            self.writer.flush()
 
     def receive(self):
         while True:
@@ -150,7 +157,7 @@ class Server:
                 continue
             try:
                 message = json.loads(line)
-            except ValueError:
+            except (ValueError, RecursionError):
                 message = None
             if isinstance(message, dict):
                 return message
@@ -175,10 +182,39 @@ class Server:
                     yes = (result.get("content") or {}).get("approve") is True
                     return "accept" if yes else "decline"
                 return "decline" if result.get("action") == "decline" else "cancel"
+            if message.get("method") == "notifications/cancelled" and self.is_current(message):
+                raise ToolError("The request was cancelled. Nothing was changed.")
             if message.get("method") == "ping":
                 self.send({"id": message.get("id"), "result": {}})
             else:
                 self.waiting.append(message)
+
+    def is_current(self, message):
+        params = message.get("params")
+        return self.current is not None and isinstance(params, dict) and params.get("requestId") == self.current
+
+    @contextlib.contextmanager
+    def signs_of_life(self, params):
+        """Say from time to time that a long build is still running, so that the client does not give up."""
+        meta = params.get("_meta")
+        token = meta.get("progressToken") if isinstance(meta, dict) else None
+        done = threading.Event()
+
+        def tell():
+            began = time.time()
+            while not done.wait(PROGRESS_SECONDS):
+                seconds = round(time.time() - began)
+                self.send({"method": "notifications/progress", "params": {
+                    "progressToken": token, "progress": seconds, "message": f"Still working, {seconds} seconds"}})
+        worker = threading.Thread(target=tell, daemon=True)
+        if token is not None:
+            worker.start()
+        try:
+            yield
+        finally:
+            done.set()
+            if token is not None:
+                worker.join()
 
     def approve(self, key):
         summary, files, diff = self.changes.get(key)
@@ -239,8 +275,12 @@ class Server:
         params = message.get("params") or {}
         if key is None or method is None:
             return      # notifications and stray responses need no answer
+        if not isinstance(params, dict) or not isinstance(method, str) or not isinstance(params.get("name", ""), str):
+            self.send({"id": key, "error": {"code": -32602, "message": "Invalid params"}})
+            return
         if method == "initialize":
-            self.can_ask = "elicitation" in (params.get("capabilities") or {})
+            able = params.get("capabilities")
+            self.can_ask = isinstance(able, dict) and "elicitation" in able
             wanted = params.get("protocolVersion")
             result = {"protocolVersion": wanted if wanted in VERSIONS else VERSIONS[0],
                       "capabilities": {"tools": {}}, "instructions": INSTRUCTIONS.format(
@@ -253,15 +293,20 @@ class Server:
                                 | ({"_meta": {"anthropic/alwaysLoad": True}} if n in AT_START else {})
                                 for n, (d, s, a) in TOOLS.items()
                                 if n != "build" or self.delphi != "off"]}
+        elif method == "tools/call" and any(m.get("method") == "notifications/cancelled" and isinstance(m.get("params"), dict)
+                                            and m["params"].get("requestId") == key for m in self.waiting):
+            return      # cancelled while it waited for another question
         elif method == "tools/call" and params.get("name") in TOOLS:
-            failed = False
+            failed, self.current = False, key
             try:
-                text = json.dumps(self.call(params["name"], params.get("arguments") or {}),
-                                  ensure_ascii=False, indent=1)
+                with self.signs_of_life(params):
+                    text = json.dumps(self.call(params["name"], params.get("arguments") or {}),
+                                      ensure_ascii=False, indent=1)
             except ToolError as error:
                 failed, text = True, str(error)
             except Exception as error:      # keep the session alive and say what happened
                 failed, text = True, f"Unexpected {type(error).__name__}: {error}"
+            self.current = None
             result = {"content": [{"type": "text", "text": text}], "isError": failed}
         else:
             code = -32602 if method == "tools/call" else -32601
@@ -283,12 +328,14 @@ def main():
     parser.add_argument("project", nargs="?", default=".", help="folder of the Delphi project")
     parser.add_argument("--fpc", help="path to the Free Pascal compiler")
     parser.add_argument("--delphi", help="path to bds.exe, or off to never open Delphi; the newest one is the default")
+    parser.add_argument("--codepage", type=int, metavar="NUMBER", help="code page of the old source files, such as 1251 or 932; "
+                        "the one of this Windows is the default")
     parser.add_argument("--approval", choices=["ask", "client"], default="ask",
                         help="ask: the server asks the user before each change; client: rely on "
                              "the client's permission prompt")
     args = parser.parse_args()
     try:
-        project = Project(args.project)
+        project = Project(args.project, args.codepage)
     except ToolError as error:
         sys.exit(str(error))
     Server(project, args.fpc, args.approval, delphi=args.delphi).run()

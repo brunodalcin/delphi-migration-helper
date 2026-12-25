@@ -1,0 +1,4 @@
+{
+  "main_unit": "ColdDesk",
+  "contract": "Supervision of cold rooms and trucks with temperature loggers. The gateway leaves in a file the bytes that it received from the loggers and takes from another file the bytes that it has to send; docs/loggers.md gives the frames. The readings go to one text file for each place and day (docs/files.md), which the office opens in other programs and where files of years before are kept too. Summaries, charts and alarms come from those files. AlarmsOf also starts the program that tells people about the first alarm. The program runs in Windows of 32 and 64 bits with the same files. All files are in Windows-1252. Texts, file names and the bytes of the files must stay as the old version for Windows of 32 bits made them. Public routine names and signatures stay."
+}

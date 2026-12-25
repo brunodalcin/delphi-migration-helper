@@ -1,0 +1,4 @@
+{
+  "main_unit": "PayRun",
+  "contract": "One month of payroll. LoadStaff reads the staff list (text in Windows-1252, fields separated by semicolons) and LoadPunches the file of the time clock (one punch of 18 digits per line, plain ASCII, may end with Ctrl+Z). SlipText gives the payslip for the matrix printer: every line has exactly 64 columns and the title shows the month in English on any Windows. WriteBankFile creates the remittance for the bank: lines of 120 characters in Windows-1252, one byte per character, ended by CR LF. SaveHistory adds to the history file, which the accounting program also reads: the layout is in docs/history-file.md, and files from the old version must load. All texts, amounts and files must stay as the old version made them. Public routine names and signatures stay."
+}

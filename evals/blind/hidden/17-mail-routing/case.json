@@ -1,0 +1,22 @@
+{
+  "level": 3,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "ShellPath",
+      "what": "functions of a DLL that take ANSI text are declared with PChar, which now points to UTF-16",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "RuleTypes",
+      "what": "nested function passed as a callback: on Win64 it gets a hidden parameter first, so it compares the wrong items",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "notes": "Free Pascal gives nested functions a hidden parameter on every target, so the legacy unit RuleTypes sorts wrongly there also in the old mode. The legacy code was checked in Free Pascal with that function moved out of the method."
+}

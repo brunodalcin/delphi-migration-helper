@@ -1,0 +1,29 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "PropText",
+      "what": "string properties have the kind tkUString, which the set of kinds does not hold: texts are not saved or loaded",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PropText",
+      "what": "Char properties have the kind tkWChar, not tkChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PanelLinks",
+      "what": "pointer kept in a Longint loses its high half on Win64",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "notes": "The legacy unit PropText builds in Free Pascal, but string properties have another kind there (tkAString) also in the old mode. The legacy code was checked in Free Pascal with that kind added to the set."
+}

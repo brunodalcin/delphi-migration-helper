@@ -2,8 +2,8 @@
 
 A smaller model leaves more room for the server to help. The rules below were written before the first run that counts.
 
-**These runs used older versions of the server.** For the current one, see [evals/improvement](../improvement/README.md):
-Haiku gets 58 of 60 right with it, and 33 of 60 without a server.
+**These runs used older versions of the server.** For the current one, see [evals/replication](../replication/README.md):
+Haiku gets 34 of 40 right with it, 25 of 40 without a server, and 38 of 40 with only its tool `build`.
 
 **Result here: no clear gain from the server.** Sonnet solved everything with and without it. Haiku failed a few
 cases in both arms. In Abbrevia, Haiku left a trap in the code that Free Pascal cannot show.

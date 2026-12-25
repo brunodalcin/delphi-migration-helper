@@ -2,6 +2,7 @@
 
 python evals/improvement/compare.py warnings OLD.json NEW.json      files of evals/stress/stress.py analyze
 python evals/improvement/compare.py migrations migrations.json
+python evals/improvement/compare.py programs migrations.json       the same, with the program as the unit
 python evals/improvement/compare.py quiz quiz-results.json
 python evals/improvement/compare.py time                            the 174 and 224 minutes of the earlier study
 """
@@ -89,6 +90,32 @@ def migrations(file):
                   else "no evidence")
 
 
+def programs(file):
+    """Each program counts once. Runs of one program are alike, so they are not independent evidence."""
+    rows, pairs = json.loads(Path(file).read_text("utf-8"))["runs"], defaultdict(list)
+    share = lambda **which: (lambda v: sum(v) / len(v) if v else None)(
+        [r["solved"] for r in rows if all(r[k] == x for k, x in which.items())])
+    for model in sorted({r["model"] for r in rows}):
+        for other in sorted({r["arm"] for r in rows} - {"new"}):
+            gaps = {}
+            for case in sorted({r["case"] for r in rows}):
+                new, old = share(model=model, arm="new", case=case), share(model=model, arm=other, case=case)
+                if new is not None and old is not None:
+                    gaps[case] = new - old
+            if gaps:
+                pairs[other].append(gaps)
+                show(f"{model}: new against {other}", list(gaps.values()))
+    for other, models in pairs.items():
+        if len(models) > 1:
+            show(f"all models: new against {other}", [sum(m[c] for m in models) / len(models) for c in models[0]])
+
+
+def show(name, gaps):
+    better, worse = sum(g > 0 for g in gaps), sum(g < 0 for g in gaps)
+    print(f"{name}: {better} programs better, {worse} worse, {len(gaps) - better - worse} equal; "
+          f"mean {sum(gaps) / len(gaps):+.0%}, p = {flip(gaps):.4g}")
+
+
 def quiz(file):
     data = json.loads(Path(file).read_text("utf-8"))
     questions = sorted({q for r in data["readers"] for q in r["right"]})
@@ -115,4 +142,4 @@ def earlier_time():
 
 
 if __name__ == "__main__":
-    {"warnings": warnings, "migrations": migrations, "quiz": quiz, "time": earlier_time}[sys.argv[1]](*sys.argv[2:])
+    {"warnings": warnings, "migrations": migrations, "programs": programs, "quiz": quiz, "time": earlier_time}[sys.argv[1]](*sys.argv[2:])

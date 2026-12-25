@@ -1,0 +1,33 @@
+{
+  "level": 4,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "CallText",
+      "what": "has overloads for Integer and Currency: TList.Count is NativeInt in Win64 and takes the one of Currency",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "CallList",
+      "what": "passes an object as a Longint to a callback, together with CallBill and CallDesk; Win64 loses half of the address",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "CallReader",
+      "what": "reads a file of Char, which now has two bytes for each one",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CallArchive",
+      "what": "builds a short string by hand with PChar and Move",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

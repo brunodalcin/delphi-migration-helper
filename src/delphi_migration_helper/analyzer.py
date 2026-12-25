@@ -4,8 +4,10 @@ This is pattern matching, not a compiler. It points at lines worth reading; it n
 proves a bug nor proves that unflagged code is safe.
 """
 import re
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from functools import lru_cache
+from types import SimpleNamespace
 
 DOCS = "https://docwiki.embarcadero.com/RADStudio/"
 UNICODE = DOCS + "Alexandria/en/Unicode_in_RAD_Studio"
@@ -70,6 +72,21 @@ RULES = {
                      "the record buffers of TDataSet are TRecBuf, and a memory manager takes NativeInt sizes.", UNICODE),
     "version-check": ("delphi", "2005", "The code chooses by the version of an old compiler. Delphi 13 is VER370, so it takes "
                       "the other branch, or none.", UNICODE),
+    "handle-32bit": ("win64", "XE2", "A handle is kept in 32 bits. On Win64 the address of a library is cut, and a failed call "
+                     "is no longer equal to INVALID_HANDLE_VALUE.", WIN64),
+    "ifdef-win32": ("win64", "XE2", "WIN32 is not defined when Delphi builds for Win64, so the code takes the other branch, "
+                    "which was often written for 16 bits or Linux, or none.", WIN64),
+    "less-precision": ("win64", "XE2", "On Win64 Extended has only the 64 bits of Double, and so do the steps inside a "
+                       "calculation. Rounding or cutting the result can give another cent or lose digits of an Int64.", WIN64),
+    "fpu-word": ("win64", "XE2", "Win64 does not calculate with the x87 unit, so its control word changes nothing there.", WIN64),
+    "machine-code": ("win64", "XE2", "The program writes machine code with 32-bit addresses. It needs other instructions on "
+                     "Win64, and Windows stops code that runs from ordinary memory.", WIN64),
+    "int64-argument": ("win64", "XE2", "The code reads an array of const and knows vtInteger, but not vtInt64. On Win64 the "
+                       "count of a list and every NativeInt arrive as vtInt64, and are skipped or printed wrong.", WIN64),
+    "nested-callback": ("win64", "XE2", "The address of a routine inside another one is given away. On Win64 such a routine gets a "
+                        "hidden first argument, so its caller fills the wrong parameters.", WIN64),
+    "new-string-kind": ("unicode", "2009", "The code asks what kind of value it has and knows only the old strings. A string "
+                        "now arrives as vtUnicodeString, varUString or tkUString, and a Char as vtWideChar.", UNICODE),
     "bde": ("out of scope", "XE7", "The unit uses the BDE. This tool only warns about it.", WIN64),
 }
 # What usually corrects it. The analyzer cannot know the format, so some of these start with a question.
@@ -105,6 +122,16 @@ FIX = {
     "changed-type": "Use TBookmark in place of TBookmarkStr, TRecBuf or TRecordBuffer for a record buffer, and NativeInt "
                     "for the sizes of a memory manager.",
     "version-check": "Decide which branch is right for Delphi 13, and ask for it with {$IF CompilerVersion >= 20}.",
+    "handle-32bit": "Declare it THandle, HMODULE or the type that the function returns, also in records and parameters.",
+    "ifdef-win32": "Ask for MSWINDOWS where the code is for Windows, and for CPUX86 only where it needs 32 bits.",
+    "less-precision": "Calculate money and Int64 in Currency or in whole numbers. Run the same values in Win32 and Win64 and "
+                      "compare them with the old program.",
+    "fpu-word": "Use SetRoundMode, SetPrecisionMode or SetExceptionMask of Math, or a function such as Trunc or Floor.",
+    "machine-code": "Replace it with a method pointer, an interface or a normal callback that carries its own data.",
+    "int64-argument": "Handle vtInt64 too: its value is in VInt64^.",
+    "nested-callback": "Move it out, to the level of the unit, and pass what it needs in the parameter for data.",
+    "new-string-kind": "Add the new kind beside the old one: vtUnicodeString and vtWideChar, varUString, or tkUString. On Win64 "
+                       "also handle vtInt64, because many counts are now NativeInt.",
     "bde": "Tell the user. Replacing the BDE is a project of its own.",
 }
 INT32 = {"integer", "longint", "cardinal", "longword", "dword"}
@@ -121,7 +148,7 @@ class Finding:
     code: str
 
 
-@lru_cache(maxsize=4096)     # one report needs the same text many times, and libraries are large
+@lru_cache(maxsize=8192)     # one report needs the same text many times, and libraries are large
 def blank(text):
     """Replace comments and string contents with spaces, keeping every position."""
     pattern = r"'(?:[^'\n]|'')*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*"
@@ -144,13 +171,39 @@ def int32_aliases(texts):
         names |= new
 
 
+@lru_cache(maxsize=64)      # rules ask for thousands of names, and one search of a large unit for each would take minutes
+def declarations(code):
+    """Return {name: [(where the name is, where its type begins)]} for every "A, B: Type" of a unit."""
+    found = {}
+    for match in re.finditer(r":(?!=)\s*(?=[\w^])", code):
+        at = match.start()
+        while True:
+            while at and code[at - 1].isspace():
+                at -= 1
+            end = at
+            while at and (code[at - 1].isalnum() or code[at - 1] == "_"):
+                at -= 1
+            if at == end:
+                break
+            found.setdefault(code[at:end].lower(), []).append((at, match.end()))
+            before = at
+            while before and code[before - 1].isspace():
+                before -= 1
+            if not before or code[before - 1] != ",":
+                break
+            at = before - 1
+    return found
+
+
 def declared(code, name, types):
-    return re.search(rf"\b{re.escape(name)}\b(?:\s*,\s*\w+)*\s*:\s*(?:{types})\b", code, re.I)
+    pattern = re.compile(rf"(?:{types})\b", re.I)
+    return any(pattern.match(code, at) for _, at in declarations(code).get(name.lower(), ()))
 
 
 class Types:
     """Guess what a name holds from the declaration nearest above it. Reads one unit only."""
 
+    TYPE = re.compile(r"string\s*\[|(?:packed\s+)?array\b[^;)]*|\^?\s*\w*", re.I)
     ROUTINE = re.compile(r"\b(?:function|procedure|constructor|destructor)\b", re.I)
     SIMPLE = {"string": "text", "char": "char", "pchar": "pchar", "pointer": "pointer",
               "pbyte": "bytes", "pbytearray": "bytes", "byte": "byte", "extended": "extended",
@@ -160,7 +213,8 @@ class Types:
               "nativeuint": "number"}
 
     def __init__(self, code, aliases):
-        self.code, self.aliases, self.found = code, aliases, {}
+        self.code, self.aliases, self.heads = code, aliases, None
+        self.starts, self.bodies = None, {}
         self.types = {m[1].lower(): m[2] for m in re.finditer(
             r"\b(\w+)\s*=\s*(?:type\s+|packed\s+)*(record\b|class\b|\^\s*\w+|string\s*\[|"
             r"(?:procedure|function)\b|array\b[^;]*|\w+)", code, re.I)}
@@ -192,18 +246,17 @@ class Types:
         if name.lower() == "self":
             return "object"
         if name.lower() == "result":
-            heads = re.findall(r"\bfunction\b[^;()]*(?:\([^)]*\))?\s*:\s*(\w+)",
-                               self.code[:position], re.I)
-            return self.of_type(heads[-1]) if heads else "unknown"
-        if name.lower() not in self.found:      # the same few names are asked for thousands of times
-            pattern = re.compile(rf"\b{re.escape(name)}\b(?:\s*,\s*\w+)*\s*:\s*(?!=)"
-                                 r"(string\s*\[|(?:packed\s+)?array\b[^;)]*|\^?\s*\w+)", re.I)
-            self.found[name.lower()] = list(pattern.finditer(self.code))
-        found = self.found[name.lower()]
+            if self.heads is None:      # once for each unit, because units ask thousands of times
+                self.heads = [(m.end(), m[1]) for m in re.finditer(
+                    r"\bfunction\b[^;()]*(?:\([^)]*\))?\s*:\s*(\w+)", self.code, re.I)]
+            at = bisect_right(self.heads, position, key=lambda head: head[0])
+            return self.of_type(self.heads[at - 1][1]) if at else "unknown"
+        found = declarations(self.code).get(name.lower())
         if not found:
             return "unknown"
-        above = [m for m in found if m.start() < position]
-        return self.of_type((above[-1] if above else found[0])[1])
+        above = bisect_left(found, (position, 0))
+        at = found[above - 1 if above else 0][1]
+        return self.of_type(self.TYPE.match(self.code, at)[0].split("=")[0])     # a constant also has a value
 
     def root(self, expression, position):
         """Kind of the variable inside casts, as in Pointer(Name)^, @Name[0] or Item.Name."""
@@ -224,12 +277,15 @@ class Types:
 
     def routine(self, position):
         """Return the text from the routine's heading to the next heading."""
-        starts = [m.start() for m in self.ROUTINE.finditer(self.code)]
-        begin = max((s for s in starts if s <= position), default=0)
-        body = self.code[begin:min((s for s in starts if s > position), default=len(self.code))]
-        # Declarations after the routine are not part of it.
-        return re.split(r"^end\s*;[^\n]*\n\s*(?=(?:type|const|var)\b)", body, maxsplit=1,
-                        flags=re.I | re.M)[0]
+        if self.starts is None:
+            self.starts = [m.start() for m in self.ROUTINE.finditer(self.code)]
+        at = bisect_right(self.starts, position)
+        if at not in self.bodies:
+            body = self.code[self.starts[at - 1] if at else 0:self.starts[at] if at < len(self.starts) else len(self.code)]
+            # Declarations after the routine are not part of it.
+            self.bodies[at] = re.split(r"^end\s*;[^\n]*\n\s*(?=(?:type|const|var)\b)", body, maxsplit=1,
+                                       flags=re.I | re.M)[0]
+        return self.bodies[at]
 
 
 def calls(code, names):
@@ -275,7 +331,9 @@ def leaving(code):
 
 
 def leaves_memory(code, record):
-    """Is a record that is not packed written, sent, or laid over other bytes? Otherwise its size may change freely."""
+    """Is a record that is not packed written, sent, or laid over other bytes? Otherwise its size may change freely.
+
+    A record that only goes to a DLL returns "dll": pointers are right there, and the size of a letter is not."""
     if re.search(r"^\s*case\b", record[2], re.I | re.M):
         return True
     name = re.search(r"(\w+)\s*=\s*$", code[max(0, record.start() - 200):record.start()])
@@ -285,7 +343,9 @@ def leaves_memory(code, record):
     name = name[1].lower()
     pointer = pointers.get(name, "")
     used = {name} | holders.get(name, set()) | holders.get(pointer, set())
-    return name in files or pointer in laid or bool({name, pointer} & imported) or bool(used & words)
+    if name in files or pointer in laid or used & words:
+        return True
+    return "dll" if {name, pointer} & imported else False
 
 
 def with_bodies(code, types):
@@ -335,6 +395,11 @@ def newer_traps(text, code, types, aliases, add, scan):
     scan("char-layout", r"\bfile\s+of\s+Char\b")
     scan("pchar-step", rf"\b(?:{names})\s*\(\s*(\w+)\s*\)\s*-\s*(?:{names})\s*\(\s*(\w+)\s*\)",
          lambda m: kind(m[1], m) == "pchar" or kind(m[2], m) in ("pchar", "text"))
+    for match, parts in calls(code, r"\b(?:CharToOem|OemToChar|CharToOemBuff|OemToCharBuff)"):
+        oem = parts[1 if match[0].lower().startswith("char") else 0] if len(parts) > 1 else ""
+        if types.root(oem, match.start()) in (*texty, "pchar"):
+            add("string-bytes", match.start())
+    scan("string-bytes", r"\bSetString\s*\(\s*(\w+)\s*,\s*PChar\s*\(\s*(?:\w+\s*\.\s*)*Memory\s*\)", lambda m: kind(m[1], m) == "text")
     # Routines of a DLL that are declared here, unless they are the ones for UTF-16.
     imports = {m[1] for m in re.finditer(r"\b(?:function|procedure)\s+(\w+)\s*(?:\([^)]*\))?[^;]*;(?:\s*\w+\s*;)*\s*external\b[^;]*;",
                                                code, re.I)
@@ -419,7 +484,9 @@ def newer_traps(text, code, types, aliases, add, scan):
             add("pointer-stride", match.start())
     for match in re.finditer(rf"\bfunction\s+(\w+)\s*\(\s*\w+\s*:\s*HWND\b[^)]*:\s*(?:{names})\b[^)]*\)[^;]*;\s*stdcall\s*;"
                              r"(?!\s*external)", code, re.I):
-        if re.search(rf"@\s*{match[1]}\b", code):
+        # The number of the message and the time have 32 bits in Win64 too.
+        others = re.sub(r"\b(?:[Au]?_?Msg|A?Message|(?:id)?Event|(?:dw)?Time)\s*:\s*\w+", "", match[0], flags=re.I)
+        if re.search(rf":\s*(?:{names})\b", others[others.find("("):others.rfind(")")], re.I) and re.search(rf"@\s*{match[1]}\b", code):
             add("callback-32bit", match.start())
 
     # What Free Pascal does not show.
@@ -439,21 +506,207 @@ def newer_traps(text, code, types, aliases, add, scan):
     first = re.search(r"\{\$IFN?DEF\s+VER\d{2,3}\b", text, re.I)
     if first and not re.search(r"\bCompilerVersion\b|\bVER(?:2\d|3\d)0\b", text, re.I):
         add("version-check", first.start())
+    scan("changed-type", rf"\bRealloc\s*\(\s*var\s+\w+\s*:\s*(?:{names})\s*\)[^;]*;\s*override\b")
+    scan("changed-type", r"\bInterlocked(?:CompareExchange|Exchange)\s*\(\s*(\w+)", lambda m: kind(m[1], m) in ("pointer", "object"))
+    if re.search(r"\bZLib\b", code, re.I):
+        scan("changed-type", r"(?<!\w)(?:Dec|C)ompressBuf\s*\(")
+    scan("changed-type", r"\b(\w+)\s*\.\s*Digits\s*\[", lambda m: declared(code, m[1], "TFloatRec"))
     scan("changed-type", r"\b(?:function|procedure)\s+\w+\s*\([^)]*\bBuffer\s*:\s*PChar\b[^)]*\)[^;]*;\s*override\b")
+
+
+ADDRESS_FIELD = (r"\w*(?:Address|Addr|Ptr|Pointer|Handle|Wnd|Instance|Module|Affinity\w*|CpuMask|ProcessorMask|[WL]Param|"
+                 r"ExtraInfo|UserData|Heap\w*ID)")
+CARRIES_ADDRESS = r"(?:[wl]Param|(?:lp|dw|p)?(?:Param(?:eter)?|Data|User|UserData|Instance|Context|RefData)|CompletionKey)"
+
+
+def win64_traps(text, code, types, names, add, scan):
+    """Rules for 64 bits that came from the misses of evals/stress/blind2.txt and from ports in general."""
+    kind = lambda name, match: types.of(name, match.start())
+
+    # Handles in 32 bits. The handles of files and windows fit, but the address of a library and the value of failure do not.
+    last = lambda expression: (re.search(r"(\w+)\s*(?:\[[^\]]*\])?$", expression.strip()) or [None, ""])[1]
+    for match, parts in calls(code, r"(?<![\w.])(?:Windows\s*\.\s*)?(?:GetProcAddress|FreeLibrary|GetModuleFileName|LoadString|"
+                                    r"LoadResource|FindResource|LoadBitmap|LoadIcon)"):
+        if last(parts[0]) and kind(last(parts[0]), match) == "int32":
+            add("handle-32bit", match.start())
+    scan("handle-32bit", r"(?:\b\w+\s*\.\s*)*\b(\w+)\s*(?:=|<>|:=)\s*(?:Windows\s*\.\s*)?INVALID_HANDLE_VALUE\b",
+         lambda m: kind(m[1], m) == "int32")
+
+    # Conditions from the time of 16 bits.
+    for start, end in conditions(text):
+        # Ported code asks for Win64 inside the condition, right after it, or right before it.
+        if re.match(r"\{\$(?:IFN?DEF\s+WIN32\b|IF\b[^}]*\bDEFINED\s*\(\s*WIN32\b)", text[start:start + 200], re.I) and not (
+                re.search(SIXTY_FOUR, text[start:end]) or re.match(rf"\s*\{{\$IF\w*\b[^}}]*{SIXTY_FOUR}", text[end:end + 200])
+                or any(b <= start and not text[b:start].strip() and re.search(SIXTY_FOUR, text[a:b]) or a < start and end < b
+                       and re.search(SIXTY_FOUR, text[a:start]) for a, b in conditions(text))):
+            add("ifdef-win32", start)
+
+    # Numbers that need the 80 bits of the old Extended.
+    if not re.search(r"\bSetMXCSR\b", code, re.I):
+        scan("fpu-word", r"\b(?:Set8087CW|Get8087CW|Default8087CW)\b")
+    real = r"Extended|Double|Real|Single|TDateTime"
+    scan("less-precision", r"\b(?:Trunc|Int|Frac)\s*\(\s*(?:\w+\s*\.\s*)*(\w+)(?:\s*\[[^\]]*\])?\s*\*\s*(?:1(?:0+)(?:\.0)?|[A-Z]\w*)\s*\)",
+         lambda m: declared(code, m[1], real))
+    for match in re.finditer(r"\b(?:Trunc|Round)\s*\(", code, re.I):
+        body = types.routine(match.start())
+        if re.search(r":\s*Extended\b", body, re.I) and re.search(r":\s*(?:Int64|Comp)\b", body, re.I) or (
+                re.search(r"\b(?:Power|IntPower|Exp|Ln)\s*\(", body, re.I) and re.search(r"\bExtended\b", body, re.I)):
+            add("less-precision", match.start())
+
+    for match in re.finditer(r"\bP(?!Extended\b)\w+\s*\(\s*@\s*(\w+)|\babsolute\s+(\w+)", code, re.I):
+        if declared(code, match[1] or match[2], r"(?:array\b[^;)]*\bof\s+)?Extended"):
+            add("extended-size", match.start())
+
+    # Records and tables whose size was counted by hand.
+    for match in re.finditer(r"\bTMethod\s*\(", code, re.I):
+        whole = code[code.rfind(";", 0, match.start()) + 1:code.find(";", match.start())]
+        if re.search(r"(?<![\w$])8(?!\w)", whole):
+            add("pointer-layout", match.start())
+    records = {m[1].lower(): m for m in re.finditer(r"\b(\w+)\s*=\s*(?:packed\s+)?record\b(.*?)\bend\b", code, re.I | re.S)}
+    addresses = lambda name: name in records and any(
+        types.of_type(f[1]) in ("pointer", "pointers", "object") or re.fullmatch(r"P[A-Z]\w*", f[1])
+        for f in re.finditer(r":\s*(\^?\w+)", records[name][2]))
+    targets = {m[1].lower(): m[2].lower() for m in re.finditer(r"\b(\w+)\s*=\s*\^\s*(\w+)", code)}
+    counted = {m[1].lower() for m in re.finditer(r"\b(\w+)\s*=\s*\d+\s*;", code)}
+    by_hand = lambda expression: any(n.isdigit() and int(n) >= 4 or n.lower() in counted for n in re.findall(
+        r"\*\s*(\w+)|\b(\d+)\s*\*", expression) for n in n if n)
+    for match, parts in calls(code, r"\bP\w+"):
+        target = targets.get(re.match(r"\w+", match[0])[0].lower(), "")
+        if len(parts) == 1 and re.search(r"[+*]", parts[0]) and addresses(target) and by_hand(parts[0]):
+            add("pointer-stride", match.start())
+    for match, parts in calls(code, r"\b(?:GetMem|AllocMem|ReallocMem)"):
+        target = targets.get((re.search(rf"\b{re.escape(last(parts[0]))}\s*:\s*(\w+)", code, re.I) or [0, ""])[1].lower(), "")
+        if len(parts) == 2 and last(parts[0]) and addresses(target) and (
+                by_hand(parts[1]) or parts[1].isdigit() or parts[1].lower() in counted):
+            add("pointer-stride", match.start())
+    # Pointers copied with the size of a number.
+    tables = {n for n, v in types.types.items() if types.of_type(v) == "pointers"}
+    tables |= {n for n, v in targets.items() if v in tables}
+    if tables:
+        table = re.compile(rf"(?:{'|'.join(map(re.escape, tables))})\b", re.I)
+        holders = {n for n, places in declarations(code).items() if any(table.match(code, at) for _, at in places)}
+        for match, parts in calls(code, r"\b(?:Move|FillChar|CompareMem|GetMem|ReallocMem|AllocMem)"):
+            if any(last(p.rstrip("^ ")).lower() in holders for p in parts) and re.search(
+                    rf"\bSizeOf\s*\(\s*(?:{names})\s*\)|(?<!\))\s*\*\s*4\b|\b4\s*\*(?!\s*SizeOf\b)|\bshl\s+2\b", ", ".join(parts), re.I):
+                add("pointer-stride", match.start())
+    to_pointer = "|".join(["PPointer", *(re.escape(n) for n, v in types.types.items() if re.fullmatch(r"\^\s*pointer", v, re.I))])
+    for match in re.finditer(r"\bInc\s*\(\s*\w+\s*,[^;]*?(?:\*\s*4\b|\b4\s*\*|\bshl\s+2\b)", code, re.I):
+        if re.search(rf"\b(?:{to_pointer})\s*\([^)]*\)\s*\^", types.routine(match.start()), re.I):
+            add("pointer-stride", match.start())
+
+    # A copy of a record of Windows, with numbers where Windows has addresses.
+    imported = {w.lower() for m in re.finditer(r"\b(?:function|procedure)\b[^;(]*\(([^)]*)\)[^;]*;(?:\s*\w+\s*;)*\s*external\b",
+                                              code, re.I) for w in re.findall(r":\s*(\w+)", m[1])}
+    imported |= {targets[n] for n in imported if n in targets}
+    for name, record in records.items():
+        fields = [(n.strip(), f[2]) for f in re.finditer(r"((?:\w+\s*,\s*)*\w+)\s*:\s*(\w+)", record[2]) for n in f[1].split(",")]
+        small = {n.lower() for n, kind_of in fields if types.of_type(kind_of) == "int32"}
+        is_message = {"msg", "result"} <= small
+        if is_message or name in imported and any(re.fullmatch(ADDRESS_FIELD, n, re.I) for n in small):
+            add("pointer-layout", record.start())
+
+    # Functions that Windows calls, and answers of Windows that hold an address.
+    given_away = {m[1].lower(): m.start() for m in re.finditer(r"@\s*(\w+)", code)}       # the last place of each
+    for match in re.finditer(r"\b(?:function|procedure)\s+(\w+)\s*\(([^)]*)\)[^;]*;\s*stdcall\s*;(?!\s*external)", code, re.I):
+        if match[1].lower() in given_away and any(
+                re.fullmatch(CARRIES_ADDRESS, n, re.I) and types.of_type(p[2]) == "int32"
+                for p in re.finditer(r"((?:\w+\s*,\s*)*\w+)\s*:\s*(\w+)", match[2]) for n in re.findall(r"\w+", p[1])):
+            add("callback-32bit", match.start())
+    scan("pointer-cast", r"\b(\w+)\s*:=\s*(?:Send(?:Dlg(?:Item))?Message|\w+\s*\.\s*Perform)\s*\([^;]*\b\w+_GETITEMDATA\b",
+         lambda m: kind(m[1], m) == "int32")
+    scan("pointer-cast", rf"\b(?:{names})\s*\(\s*(?:\w+\s*\.\s*)*ScanLine\s*\[")
+    classes = [re.escape(n) for n, v in types.types.items() if v.lower().startswith("class")]
+    if classes:
+        scan("pointer-cast", rf"\b(?:{'|'.join(classes)})\s*\(\s*(\w+)\s*\)", lambda m: kind(m[1], m) == "int32")
+
+    first = re.search(r"\bvtInteger\b", code, re.I)
+    if first and not re.search(r"\bvtInt64\b", code, re.I):
+        add("int64-argument", first.start())
+    # A stdcall routine declared between the heading of another one and its begin.
+    heads = [(m.start(), m[0].lower()) for m in re.finditer(
+        r"^(?:(?:class\s+)?(?:function|procedure)|constructor|destructor|end\s*[;.])", code, re.I | re.M)]
+    for match in re.finditer(r"^[ \t]+(?:function|procedure)\s+(\w+)\s*(?:\([^)]*\))?[^;]*;\s*stdcall\s*;(?!\s*external)", code, re.I | re.M):
+        above = bisect_left(heads, (match.start(), ""))
+        if above and not heads[above - 1][1].startswith("end") and given_away.get(match[1].lower(), 0) > match.end():
+            add("nested-callback", match.start())
+
+    # Machine code written by hand: at least two instructions of the 32-bit processor.
+    opcodes = list(re.finditer(r":=\s*\$(?:E8|E9|B8|B9|BA|C3|C2|68|59|58|FF25|EB)\s*;", code, re.I))
+    if len({m[0].upper().replace(" ", "") for m in opcodes}) > 1:
+        add("machine-code", opcodes[0].start())
+
+
+SIXTY_FOUR = r"(?i:\b(?:WIN64|CPU64|CPUX64|CPUX86_64|CPU64BITS)\b)"
+
+
+@lru_cache(maxsize=8)
+def conditions(text):
+    """Return (start, end) of each {$IFDEF} or {$IF}, up to and with its {$ENDIF}."""
+    open_, found = [], []
+    for match in re.finditer(r"\{\$(IFDEF|IFNDEF|IFOPT|IFEND|IF|ENDIF)\b[^}]*\}", text, re.I):
+        if match[1].upper() not in ("IFEND", "ENDIF"):
+            open_.append(match.start())
+        elif open_:
+            found.append((open_.pop(), match.end()))
+    return sorted(found)
+
+
+def not_in_win64(text):
+    """The parts of a unit that Delphi does not read when it builds for Win64, because of a condition such as {$IFDEF CPUX86}."""
+    spots, open_, start = [], [], None
+    for match in re.finditer(r"\{\$(IFDEF|IFNDEF|IFOPT|IFEND|IF|ELSEIF|ELSE|ENDIF)\b\s*(\w*)[^}]*\}", text, re.I):
+        word, name = match[1].upper(), match[2].upper()
+        if word in ("IFDEF", "IFNDEF", "IFOPT", "IF"):
+            only64, only32 = name in ("WIN64", "CPUX64", "CPU64", "CPUX86_64"), name in ("WIN32", "CPUX86", "CPU386", "CPU32")
+            holds = None if word in ("IF", "IFOPT") or not (only64 or only32) else only64 == (word == "IFDEF")
+            open_.append(holds)
+        elif word == "ELSE" and open_:
+            open_[-1] = None if open_[-1] is None else not open_[-1]
+        elif word == "ELSEIF" and open_:
+            open_[-1] = None
+        elif word in ("ENDIF", "IFEND") and open_:
+            open_.pop()
+        out = any(holds is False for holds in open_)
+        if out and start is None:
+            start = match.end()
+        elif not out and start is not None:
+            spots.append((start, match.start()))
+            start = None
+    return spots
+
+
+def kinds_of_string(code, add):
+    """Code that chooses by the kind of a value, and does not know the string of Delphi 2009."""
+    for old, new in ((r"vt(?:AnsiString|String|PChar)", r"vtUnicodeString"),
+                     (r"var(?:String|OleStr)", r"var(?:UString|TypeMask\s*=\s*0)"), (r"tkL?String", r"tkUString")):
+        first = re.search(rf"\b{old}\b", code, re.I)
+        if first and not re.search(rf"\b{new}\b", code, re.I):
+            # varString also names the kind that VarAsType or a table of columns wants, which still works.
+            if old.startswith("var") and not re.search(r"\bvarString\b", code, re.I):
+                continue
+            if old.startswith("var") and not re.search(
+                    r"\b(?:VarType|VType)\b", code, re.I):
+                continue
+            add("new-string-kind", first.start())
 
 
 def analyze(text, aliases=INT32):
     return list(findings_of(text, frozenset(aliases)))
 
 
-@lru_cache(maxsize=1024)     # one session asks for the same unchanged units again and again
+@lru_cache(maxsize=8192)     # one session asks for the same unchanged units again and again
 def findings_of(text, aliases):
     code = blank(text)
     lines = text.split("\n")
+    ends = [m.start() for m in re.finditer("\n", code)]
     found = {}
 
+    left_out = not_in_win64(text)
+
     def add(rule, position):
-        line = code.count("\n", 0, position) + 1
+        if RULES[rule][0] == "win64" and rule != "ifdef-win32" and any(a <= position < b for a, b in left_out):
+            return
+        line = bisect_left(ends, position) + 1
         found.setdefault((line, rule), Finding(rule, line, lines[line - 1].strip()))
 
     def scan(rule, pattern, when=lambda match: True):
@@ -465,7 +718,9 @@ def findings_of(text, aliases):
     types = Types(code, aliases)
     root = lambda expression, match: types.root(expression, match.start())
     unlike_text = {"bytes", "array", "short text", "record", "pointers", "ansi"}
-    scaled = re.compile(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)", re.I)
+    one_item = re.compile(r"\bSizeOf\s*\(\s*(?:(?:Wide)?Char|(\w+)\s*\[\s*\w+\s*\])\s*\)", re.I)
+    # The size of one letter, and not that of one byte.
+    scaled = SimpleNamespace(search=lambda part: any(not m[1] or types.of(m[1], len(code)) != "bytes" for m in one_item.finditer(part)))
 
     def in_bytes(expression, match):
         """Is this size already multiplied by SizeOf(Char), here or where its variable was set?"""
@@ -485,6 +740,9 @@ def findings_of(text, aliases):
         if len(given) > 1 and data and root(data[0], match) in ("text", "chars", "pchar") and not in_bytes(
                 given[2 if match[0].lower().startswith("block") and len(given) > 2 else 1], match):
             add("string-bytes", match.start())
+        elif len(given) > 1 and data and re.fullmatch(rf"SizeOf\s*\(\s*{re.escape(data[0])}\s*\)", given[-1], re.I) and root(
+                data[0], match) == "char":
+            add("string-bytes", match.start())      # one letter of a file or a device
     for match, given in calls(code, r"\b(?:Move|FillChar|GetMem|ReallocMem|CompareMem)"):
         whole = ", ".join(given)
         kinds = {root(g, match) for g in given[:1 if "fill" in match[0].lower() else 2]}
@@ -504,7 +762,7 @@ def findings_of(text, aliases):
          lambda m: not re.search(r"\bPAnsiChar\b", m[0], re.I) and not scaled.search(m[0]) and types.of(
              re.search(r"\(\s*(?:\w+\s*\.\s*)*(\w+)", m[0])[1], m.start()) not in ("ansi", "bytes"))
     scan("char-count", r"\bPChar\s*\(\s*(\w+)\s*\)\s*,\s*Length\s*\(\s*\1\b")
-    scan("char-as-byte", r"\bOrd\s*\(\s*(\w+)\s*\[[^\]]*\]\s*\)(?!\s*-\s*(?:Ord\s*\(\s*'|48\b))",
+    scan("char-as-byte", r"\bOrd\s*\(\s*(\w+)\s*\[[^\]]*\]\s*\)(?!\s*-\s*(?:Ord\s*\(\s*'|\d|\$))",
          lambda m: not declared(code, m[1], "AnsiString"))
     scan("char-as-byte", r"\b(\w+)\s*:=\s*(\w+\s*\([^;]*\))\s*;",
          lambda m: types.of(m[1], m.start()) == "bytes" and root(m[2], m) == "text")
@@ -519,11 +777,15 @@ def findings_of(text, aliases):
     scan("pchar-step", r"\b(\w+)\s*:\s*PChar\b",
          lambda m: re.search(rf"\bInc\s*\(\s*{m[1]}\s*,|\b{m[1]}\s*\+", code, re.I))
     # The low bits of an address are the same in 32 bits.
-    low_bits = lambda end: re.match(r"\s*\)*\s*(?:and\s+(?:\d{1,3}|\$[0-9a-f]{1,3})|mod\s+\d+)\b", code[end:end + 40], re.I)
+    low_bits = lambda end: re.match(r"\s*\)*\s*(?:and\s+(?:(?:\d{1,3}|\$[0-9a-f]{1,3})\b|\(\s*\w+\s*-\s*1\s*\))|mod\s+\w+)", code[end:end + 40], re.I)
     pointers = lambda name: name.lower() == "self" or declared(code, name, OBJECTS)
     names = "|".join(sorted(map(re.escape, aliases), key=len, reverse=True))
+    apart = [(m.start(), m.end()) for m in re.finditer(
+        rf"\b(?:{names})\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*-\s*(?:{names})\s*\(", code, re.I)]
+    # The difference of two addresses in the same block is right even when both are cut.
+    together = lambda position: any(a <= position < b for a, b in apart)
     scan("pointer-cast", rf"\b(?:{names})\s*\(\s*@?(\w+)\s*\)",
-         lambda m: ("@" in m[0] or pointers(m[1])) and not low_bits(m.end()))
+         lambda m: ("@" in m[0] or pointers(m[1])) and not low_bits(m.end()) and not together(m.start()))
     scan("pointer-cast", r"\bPointer\s*\(\s*(\w+)",
          lambda m: m[1].lower() not in {"nil", "nativeint", "nativeuint"} and not pointers(m[1])
          and types.of(m[1], m.start()) in ("int32", "unknown") and not re.search(
@@ -532,7 +794,7 @@ def findings_of(text, aliases):
     for match, given in calls(code, rf"\b(?:{names})"):
         close = code.find(")", match.end() + len(given[0]) - 1) + 1
         if len(given) == 1 and (root(given[0], match) in ("pointer", "object")
-                                and not given[0].endswith("^")) and not low_bits(close):
+                                and not given[0].endswith("^")) and not low_bits(close) and not together(match.start()):
             add("pointer-cast", match.start())
     scan("pointer-cast", rf"\b\w+\s*:\s*(?:{names})\s+absolute\s+(\w+)",
          lambda m: types.of(m[1], m.start()) in ("pointer", "object"))
@@ -554,11 +816,17 @@ def findings_of(text, aliases):
     scan("list-type", r"\.\s*List\s*\^\s*\[")
     scan("inline-asm", r"\basm\b")
     newer_traps(text, code, types, aliases, add, scan)
-    scan("window-long", r"\b[GS]etWindowLong\b")
+    win64_traps(text, code, types, names, add, scan)
+    kinds_of_string(code, add)
+    # A style or a number is no address, and only a variable or a value that may hold one is worth a look.
+    for match, parts in calls(code, r"\b[GS]et(?:Window|Class)Long[AW]?"):
+        if len(parts) < 2 or not re.fullmatch(r"GWL_(?:STYLE|EXSTYLE|ID)|GCL_(?:STYLE|CB\w+)", parts[1], re.I):
+            add("window-long", match.start())
     scan("bde", r"\b(?:DBTables|BDE)\s*[,;]")
     scan("char-layout", r"\barray\s*\[\s*Char\s*\]")
     for record in re.finditer(r"(\bpacked\s+)?\brecord\b(.*?)\bend\b", code, re.I | re.S):
-        if not record[1] and not leaves_memory(code, record):
+        goes = record[1] or leaves_memory(code, record)
+        if not goes:
             continue
         for field in re.finditer(r":\s*(string\s*\[|array\b[^;]*|\^?\w+)", record[2], re.I):
             kind = types.of_type(field[1])
@@ -566,10 +834,12 @@ def findings_of(text, aliases):
                     "pointers": "pointer-layout", "extended": "extended-size"}.get(kind)
             if record[1] and (kind in ("object", "text") or re.fullmatch(r"T\w+Event", field[1])):
                 rule = "pointer-layout"     # only packed records are likely to be stored
-            if rule:
+            if rule and not (goes == "dll" and rule == "pointer-layout"):
                 add(rule, record.start(2) + field.start())
         for rule, pattern in (("char-layout", r"\bof\s+Char\b|:\s*Char\b"),
                               ("pointer-layout", r":\s*(?:Pointer|P[A-Z]\w*)\s*;")):
+            if goes == "dll" and rule == "pointer-layout":
+                continue
             for field in re.finditer(pattern, record[2], re.I if rule == "char-layout" else 0):
                 add(rule, record.start(2) + field.start())
     return [found[key] for key in sorted(found)]
@@ -578,6 +848,7 @@ def findings_of(text, aliases):
 @lru_cache(maxsize=4096)
 def used_units(text):
     units = []
+    text = re.sub(r"\{\$[^}]*\}|\(\*\$.*?\*\)", ",", text, flags=re.S)      # {$IFDEF A}One{$ELSE}Two{$ENDIF} names two units
     for clause in re.findall(r"\buses\b(.*?);", blank(text), re.I | re.S):
         for item in clause.split(","):
             words = item.split()
@@ -642,8 +913,8 @@ def across_units(texts):
 
 # Most certain first. The rules left out stay true after a correct migration, so they would be noise.
 LEFT = ("system-overload", "two-units", "format-global", "changed-type", "version-check", "list-type", "with-member", "float-mask", "dll-text",
-        "one-codepage", "pointer-cast", "callback-32bit", "tag-32bit", "window-long", "pointer-stride", "utf8-undone",
-        "constant-command", "pchar-step", "string-bytes", "char-count", "char-as-byte")
+        "one-codepage", "pointer-cast", "handle-32bit", "int64-argument", "nested-callback", "ifdef-win32", "callback-32bit", "tag-32bit", "window-long", "pointer-stride", "utf8-undone", "new-string-kind",
+        "machine-code", "constant-command", "pchar-step", "string-bytes", "char-count", "char-as-byte")
 MAX_LEFT = 25
 
 
@@ -720,6 +991,10 @@ def overview(project):
         r for row in shown for r in row["rules"])}, "no_pattern_found": clean[:MAX_UNITS],
         "note": "Numbers are lines. Analyze each of these units for the code and how to correct it, and correct all "
                 "that your task covers. No pattern found does not mean safe: read those units too."}
+    if large := project.too_large():
+        result["not_read_because_too_large"] = large
+    if letters := project.broken_letters():
+        result["broken_letters"] = letters
     if max(len(rows), len(clean)) > MAX_UNITS:
         result["not_listed"] = max(0, len(rows) - MAX_UNITS) + max(0, len(clean) - MAX_UNITS)
     return result

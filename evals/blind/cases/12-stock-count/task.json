@@ -1,0 +1,4 @@
+{
+  "main_unit": "StockCount",
+  "contract": "Counts the stock of a warehouse from the files of hand-held collectors and from readings typed by hand. Readings of one product at one place add up. Positions stay in order of code and place, for warehouses of thousands of positions. The collector files, the product list and the summary file keep the format of the old version, byte for byte; docs/collector-file.md describes them. Public routine names and signatures stay."
+}

@@ -1,0 +1,46 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "DbfNames",
+      "what": "assigns to a typed constant, which the old project options allowed",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "DbfFields",
+      "what": "arrays of Char in the descriptor of a field double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "DbfBuffer",
+      "what": "sees the bytes of a record through PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "DbfCache",
+      "what": "overrides TMemoryStream.Realloc with a Longint parameter, which is NativeInt in Win64",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "DbfMemo",
+      "what": "writes and reads the memory of strings and arrays of Char as bytes of the file",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "DbfIndex",
+      "what": "writes keys from the memory of strings, one byte for each character",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

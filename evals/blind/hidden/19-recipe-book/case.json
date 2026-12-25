@@ -1,0 +1,29 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "RecipeTypes",
+      "what": "TObject has its own UnitName, which inside a method hides the function UnitName of MeasureNames",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "RecipeFile",
+      "what": "TList.Count is NativeInt since Delphi 12: on Win64 the overload for Int64 is chosen and the count takes 8 bytes in the file",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "BinStore",
+      "what": "texts written and read as string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "notes": "Free Pascal has TObject.UnitName also in the old mode, so it refuses the legacy unit RecipeTypes. The legacy code was checked in Free Pascal with that call written as MeasureNames.UnitName."
+}

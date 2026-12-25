@@ -1,0 +1,27 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode"
+  ],
+  "problems": [
+    {
+      "unit": "PayText",
+      "what": "the global variables LongMonthNames, ShortDateFormat, DateSeparator, DecimalSeparator and ThousandSeparator are gone",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "MatrixPrinter",
+      "what": "CharToOem writes bytes, so its result is no longer a PChar",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "MatrixPrinter",
+      "what": "commands and text are written from string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

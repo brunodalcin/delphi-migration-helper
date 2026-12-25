@@ -1,4 +1,4 @@
-"""Build and run project tests with Free Pascal, as an approximation of Delphi 12."""
+"""Build and run project tests with Free Pascal, as an approximation of Delphi."""
 import os
 import re
 import shutil
@@ -13,7 +13,7 @@ from . import analyzer
 from .project import Project, ToolError
 
 TARGETS = {"win32": "i386", "win64": "x86_64"}
-WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi 12."
+WARNING = "Checked with Free Pascal in Unicode mode, not with Delphi."
 
 
 # A source can switch Free Pascal back to one-byte strings, and then a pass proves nothing.
@@ -44,6 +44,10 @@ def find_fpc(explicit=None):
     raise ToolError("Free Pascal not found. Install it, or start the server with --fpc PATH.")
 
 
+# Free Pascal cannot read these code pages reliably.
+WIDE = {"cp932", "cp936", "cp949", "cp950", "cp65001"}
+
+
 def run(command, folder, timeout):
     try:
         done = subprocess.run(command, cwd=folder, capture_output=True, text=True,
@@ -55,15 +59,22 @@ def run(command, folder, timeout):
         return -1, str(error)
 
 
-def build(project, fpc, full, target, execute, timeout=60):
-    folders = sorted({str(f.parent) for f in project.files({".pas", ".inc"})})
+def build(project, fpc, full, target, execute, units=(), timeout=60):
+    paths, defines, _ = project.shared_settings(full, target)
+    folders = project.folders([full, *units], paths)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as out:
         command = [fpc, f"-P{TARGETS[target]}", f"-T{target}", "-Mdelphiunicode", "-Rintel",
                    "-l-", "-vew", f"-FE{out}", f"-FU{out}"]
         for folder in folders:
             command += [f"-Fu{folder}", f"-Fi{folder}"]
+        # The configurations of Delphi set these two themselves, and they say nothing about the code.
+        command += [f"-d{d}" for d in defines if d.upper() not in ("DEBUG", "RELEASE")]
+        if project.codepage and project.ansi not in WIDE:
+            command.append(f"-Fccp{project.codepage}")
         code, output = run(command + [str(full)], out, timeout)
         result = {"file": project.name(full), "target": target, "warnings": find_warnings(output)}
+        if defines:
+            result["defines"] = defines
         if code:
             return result | {"status": "compile error", "output": first_errors(output)}
         if not execute:
@@ -97,7 +108,7 @@ def old_copy(project, changes, commit, folder):
         if not copy.exists():
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(full, copy)
-    return Project(old)
+    return Project(old, project.codepage)
 
 
 def count(results, target, names):
@@ -143,20 +154,21 @@ def test(project, fpc, units=(), tests=(), changes=None):
     # A program given as a unit is only compiled, because running it was not asked for.
     jobs = [(project.find(u, {".pas", ".dpr"}), False) for u in units]
     jobs += [(project.find(t, {".dpr"}), True) for t in tests]
+    given = [full for full, _ in jobs]
     fpc = find_fpc(fpc)
     work = [(full, target, execute) for full, execute in jobs for target in TARGETS]
     commit = changes.before() if changes else None
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
             ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
-        running = pool.map(lambda job: build(project, fpc, *job), work)
+        running = pool.map(lambda job: build(project, fpc, *job, given), work)
         before = None
         try:
             old = commit and old_copy(project, changes, commit, Path(folder).resolve())
+            if old:
+                before = list(pool.map(lambda job: build(old, fpc, old.root / project.name(job[0]), job[1], False,
+                                                         [old.root / project.name(f) for f in given]), work))
         except (ToolError, OSError, zipfile.BadZipFile):
-            old = None      # the comparison is extra; the test itself must still run
-        if old:
-            before = list(pool.map(lambda job: build(
-                old, fpc, old.root / project.name(job[0]), job[1], False), work))
+            before = None      # the comparison is extra; the test itself must still run
         results = list(running)
     warnings = compare_warnings(project, results, before, commit)
     for result in results:
@@ -168,18 +180,24 @@ def test(project, fpc, units=(), tests=(), changes=None):
     texts = {f: project.read(f).text for f in project.files({".pas", ".dpr", ".inc"})}
     old_strings = sorted(project.name(f) for f in without_unicode(texts))
     left, hidden = analyzer.risks_left(project, [full for full, _ in jobs])
-    if (old_strings or hidden) and verdict == "passed":
+    foreign = [project.name(f) for f, t in texts.items() if not t.isascii() and project.read(f).encoding in WIDE] if project.ansi in WIDE else []
+    if (old_strings or hidden or foreign) and verdict == "passed":
         verdict = "review by hand"
     note = WARNING if tests else WARNING + " It compiles, but no behaviour was tested."
+    if foreign:
+        note += (f" Free Pascal does not read the letters of code page {project.ansi[2:]} as Delphi does, so test text with "
+                 f"such letters in Delphi: {', '.join(foreign[:10])}")
     if old_strings:
         note += (" These files turn Unicode strings off for Free Pascal, so this run does not show "
-                 f"what Delphi 12 does: {', '.join(old_strings[:10])}")
+                 f"what Delphi does: {', '.join(old_strings[:10])}")
     if left["places"]:
         note += (" risks_left lists code that still matches a known trap, in the tested units and in "
                  "units related to them. Read each place, then fix it or tell the user why it is safe.")
     if hidden:
         note += (" Some of these traps never show in Free Pascal: Delphi changed the type, or refuses the "
-                 "call as ambiguous (E2251). This run does not show what Delphi 12 does with: "
+                 "call as ambiguous (E2251). This run does not show what Delphi does with: "
                  f"{', '.join(hidden[:10])}")
-    return {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings,
-            "note": note}
+    answer = {"verdict": verdict, "risks_left": left, "results": results, "warnings": warnings, "note": note}
+    if letters := project.broken_letters():
+        answer["broken_letters"] = letters
+    return answer

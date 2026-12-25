@@ -1,0 +1,212 @@
+{
+ "versions": {
+  "old": "6a3f5b4",
+  "new": "7d5be15"
+ },
+ "judges": [
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "recruiter",
+   "number": 1,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 4,
+    "why": "A concrete example shows the problem at once, and its claims are more believable because it tests against a build-only baseline and openly reports that the full server did not beat it",
+    "problem_of_A": "The results section is muddled and statistics-heavy, and it shows that the build tool alone does as well or better, which leaves the value of the rest of the server unclear",
+    "problem_of_B": "A confident 'yes, it works' rests on 10 small programs and one small model, with no build-only comparison to show that the server matters beyond access to Delphi"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "recruiter",
+   "number": 2,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 5,
+    "why": "A shows the problem concretely in seconds and reports a fairer, less flattering study honestly, so its claims are more believable.",
+    "problem_of_A": "Its own data show the full server does no better than the build tool alone (54 vs 58 of 60), and the gain is unproven, which undercuts the 'It helps' opening and the value of most of the project.",
+    "problem_of_B": "The headline 97% vs 55% result is confounded, because only the server arms could build in real Delphi, and the README does not warn the reader."
+   }
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "recruiter",
+   "number": 3,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 4,
+    "why": "It shows the problem concretely in seconds and reports a fairer follow-up study, including results against its own product, which makes its claims believable",
+    "problem_of_A": "Its headline evidence (97%, p=0.00001) overstates the case: repeated runs of 10 programs are treated as independent, and only the server arms could build in Delphi",
+    "problem_of_B": "The 'It helps' headline sits uneasily with its own finding that the gain is unproven and the build tool alone did better, leaving the rest of the server's value unclear"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "engineer",
+   "number": 1,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 4,
+    "why": "B fixes a realistic false pass with duplicate unit copies, adds robustness tests, and measures the server against a build-only baseline, reporting the unfavourable result",
+    "problem_of_A": "test puts every source folder on the compiler path in alphabetical order, so a stale copy such as Backup/Orders.pas can be tested and pass instead of the shipped unit",
+    "problem_of_B": "The headline claim that all 25 Delphi failures had passed in Free Pascal is contradicted by its own migrations.json, where at least 6 also failed there"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "engineer",
+   "number": 2,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 5,
+    "why": "B fixes a real false-pass risk from duplicate units, adds robustness tests, and runs a fairer build-only comparison that it reports honestly even though it undercuts the server",
+    "problem_of_A": "Every source folder goes on the search path alphabetically, so a backup copy of a unit can be built and pass instead of the real one; its headline gain is also confounded with access to Delphi",
+    "problem_of_B": "Its own study finds no value beyond the build tool and misses its pre-set significance limit, yet the README still opens with 'It helps'"
+   }
+  },
+  {
+   "model": "claude-sonnet-5-6",
+   "role": "engineer",
+   "number": 3,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 5,
+    "why": "A fixes a real false-pass defect (B can compile a backup copy of a unit), adds regression tests for untidy projects, and reports a harder study honestly, including that its main result was not proven",
+    "problem_of_A": "The headline 'It helps' goes further than its own pre-set tests: the main result was not proven and the whole server did no better than the build tool alone",
+    "problem_of_B": "The test tool searches every source folder in alphabetical order, so a copy such as Backup/Orders.pas can be tested instead of the shipped unit and give a false pass"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "recruiter",
+   "number": 1,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 4,
+    "why": "The byte-level example makes the problem clear at once, and the claims are more believable because a larger, fairer study is reported even where it hurts the product",
+    "problem_of_A": "Its own data shows the full server did no better than the build tool alone, so the value of most of the project is unproven, and the results section is still dense",
+    "problem_of_B": "It opens with an overconfident 'yes' based on 10 small programs and one model, without making clear that only the server side could build in Delphi, and buries the visitor in statistics"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "recruiter",
+   "number": 2,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 4,
+    "why": "A shows the problem at once with a concrete byte-level example, and makes a more modest, better-controlled claim that openly reports what was not proven and how AI was used",
+    "problem_of_A": "Its own study shows the full server did no better than the build tool alone, so the value of most of the project, and the candidate's own share of it, stays unclear",
+    "problem_of_B": "It leads with a confident 97% from 10 small programs and one small model, without saying in the README that only the server arms could build in Delphi, amid dense statistics and version comparisons"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "recruiter",
+   "number": 3,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 4,
+    "why": "The 'Maria' example makes the problem clear at once, and the claims are more believable: a fairer comparison with a build-only group, unflattering results reported openly, and AI authorship disclosed",
+    "problem_of_A": "The headline 58 of 60 against 33 of 60 is confounded, because only the server runs could build in Delphi and the README does not say so; the opening is also abstract and heavy on statistics",
+    "problem_of_B": "Its own evidence shows the whole server did no better than the build tool alone, which weakens the case for most of the project, and the results section is still hard for a non-specialist"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "engineer",
+   "number": 1,
+   "order": {
+    "A": "new",
+    "B": "old"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "A",
+    "sure": 5,
+    "why": "A fixes real safety defects (stale Git branch, lossy encodings, ambiguous duplicate units) with regression tests, and its fairer 20-program, two-model study with a build-only arm matches the raw data and is reported honestly even where it goes against the tool",
+    "problem_of_A": "Its own study shows no measurable value of the whole server beyond the build tool alone (54 vs 58 of 60), and the evidence is still synthetic programs written by the same model family",
+    "problem_of_B": "It headlines a confident 97% vs 55% from 10 small programs and one model without saying in the README that only the server arms could build in Delphi, and its apply can work on a stale branch or leave the user on it"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "engineer",
+   "number": 2,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 4,
+    "why": "B fixes silent wrong-unit, code page and Git branch failures with regression tests, and adds a build-only control whose unflattering result it reports openly",
+    "problem_of_A": "It can test a stale backup copy of a unit and report passed, and its 97% vs 55% headline does not separate the server from mere access to Delphi",
+    "problem_of_B": "It claims all 25 Delphi failures had passed in Free Pascal, but its own migrations.json shows only 19 of 25"
+   }
+  },
+  {
+   "model": "claude-opus-5-6",
+   "role": "engineer",
+   "number": 3,
+   "order": {
+    "A": "old",
+    "B": "new"
+   },
+   "prefers": "new",
+   "answer": {
+    "prefer": "B",
+    "sure": 4,
+    "why": "B corrects the confounded headline comparison with a build-only arm and publishes the unfavourable result, and it fixes real failures such as testing the wrong copy of a unit, with regression tests",
+    "problem_of_A": "Its headline 58/60 vs 33/60 does not say in the README that only the server arms could build in Delphi, and its Free Pascal test can silently compile a backup copy of a unit",
+    "problem_of_B": "The README says all 25 Delphi failures had passed in Free Pascal, but its own migrations.json marks 6 of them as wrong there; its study also shows no value beyond the build tool"
+   }
+  }
+ ]
+}
