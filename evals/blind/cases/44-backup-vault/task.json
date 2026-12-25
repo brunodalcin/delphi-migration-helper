@@ -1,0 +1,4 @@
+{
+  "main_unit": "BvVault",
+  "contract": "A vault for backups: one file that holds other files, packed and, with a password, hidden. CreateVault makes a new one and OpenVault opens one of the old version or of the program for Linux; passwords and paths can have accents. AddFile puts a file in the vault under a path (a newer file replaces the one with the same path, in any case), RestoreFile and RestoreAll bring files back exactly as they were, and TestVault tells if all of them can be restored. ListText gives the list, RemoveFiles takes files out by their masks and ApplyRules the ones that are older than the rules of a text file allow (mask=days, Windows-1252). CompactVault writes the vault again without what was taken out. The file is described in docs/vault-file.md; for the same files, password and salt it must have the same bytes as in the old version. Public routine names and signatures stay."
+}

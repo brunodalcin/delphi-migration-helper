@@ -1,0 +1,40 @@
+{
+  "level": 4,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "CsEval",
+      "what": "waits for EZeroDivide, EOverflow and EInvalidOp, but floating-point exceptions are masked since Delphi 12",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "CsSheet",
+      "what": "keeps objects as Integer in an array: Win64 loses half of the address",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "CsColumns",
+      "what": "gives SizeOf of an array of Char to StrPLCopy, which counts characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CsSheetFile",
+      "what": "writes and reads the memory of strings with their length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CsLotus",
+      "what": "reads the bytes of a file into an array of Char",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

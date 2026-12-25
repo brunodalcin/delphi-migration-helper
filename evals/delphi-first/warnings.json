@@ -1,0 +1,1402 @@
+[
+ {
+  "case": "31-hotel-desk",
+  "unit": "hoteldesk",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htaudit",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htboard",
+  "problem": true,
+  "old": false,
+  "new": true
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htfolio",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htguests",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htkeys",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htlocale",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htphone",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htpolice",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htrates",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htrooms",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "htstays",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "httext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "31-hotel-desk",
+  "unit": "httypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scarchive",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scaverages",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scdiploma",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "32-school-office",
+  "unit": "schooloffice",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scletters",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scmarks",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scpupils",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scrank",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "screport",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scsort",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "32-school-office",
+  "unit": "scsubjects",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "sctext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "32-school-office",
+  "unit": "sctypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lablink",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbascii",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbcapture",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbfields",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbframe",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbhl7",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbqueue",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbreader",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbreport",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbrules",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbsamples",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbsend",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbtests",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "33-lab-link",
+  "unit": "lbtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "parkgarage",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkclock",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkcoupons",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkdayclose",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkdisplay",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkgate",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkjournal",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkpermits",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkstays",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pktariff",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pkticket",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "34-parking-garage",
+  "unit": "pktypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "boxoffice",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxarchive",
+  "problem": true,
+  "old": false,
+  "new": true
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxhalls",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxmail",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxorders",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxprices",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxseats",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxsettle",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxshows",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxstream",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxtext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxticket",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "35-box-office",
+  "unit": "bxtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "formulaengine",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxargs",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxcode",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxfuncs",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxlexer",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxnumber",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxparser",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxrun",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxstore",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxtables",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "36-formula-engine",
+  "unit": "fxvars",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cargodesk",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgcountries",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgdeclare",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgduty",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgebcdic",
+  "problem": false,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cglabel",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cglog",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgmanifest",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgnotify",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgnumbers",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgreply",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgtariff",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgtext",
+  "problem": false,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "37-cargo-desk",
+  "unit": "cgtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "filepacker",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxarchive",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxbits",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxcipher",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxcrc",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxdirectory",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxhuff",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxnames",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxpairs",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxtext",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxtree",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "38-file-packer",
+  "unit": "pxtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phclaim",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phcounter",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phdates",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phdrugs",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phinteract",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phlabel",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phmoney",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phpresc",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phregister",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phsearch",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phshelffile",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phstock",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phtext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "39-pharmacy-counter",
+  "unit": "phtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htbill",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htdesk",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htfolio",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htjournal",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htkeycard",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htlocator",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htphones",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htprinter",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htrates",
+  "problem": false,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "htrooms",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "httext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "40-hotel-folio",
+  "unit": "httypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smattend",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smbookfile",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smletter",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smmarks",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smreport",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smresult",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smroll",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smrtf",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smschool",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smtext",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "41-school-marks",
+  "unit": "smtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdarchive",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdcodes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pddepot",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdparcels",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdreturns",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdroute",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdsignature",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdspool",
+  "problem": false,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdtariff",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdtext",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "42-parcel-depot",
+  "unit": "pdzones",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "csbook",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cscolumns",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cseval",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "csfuncs",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cslexer",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cslotus",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "csnodes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "csparser",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "csprint",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cssheet",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cssheetfile",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "43-cost-sheets",
+  "unit": "cstypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvbinary",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvcatalog",
+  "problem": true,
+  "old": false,
+  "new": true
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvcrc",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvkey",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvlzss",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvmask",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvreport",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvrules",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvstore",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "44-backup-vault",
+  "unit": "bvvault",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "aubidders",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "aubidfile",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "auboard",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "auhouse",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "auinvoice",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "aulots",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "auprinter",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "auresults",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "ausale",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "austeps",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "autext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "45-auction-house",
+  "unit": "autypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbclip",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbhall",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbjournal",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cboffice",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbprices",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbseatfile",
+  "problem": true,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbseller",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbshows",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbsum",
+  "problem": true,
+  "old": true,
+  "new": true
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbtext",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbticket",
+  "problem": false,
+  "old": false,
+  "new": false
+ },
+ {
+  "case": "46-cinema-tickets",
+  "unit": "cbtypes",
+  "problem": false,
+  "old": false,
+  "new": false
+ }
+]

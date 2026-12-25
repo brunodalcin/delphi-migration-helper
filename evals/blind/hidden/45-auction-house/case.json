@@ -1,0 +1,34 @@
+{
+  "level": 4,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "AuBidFile",
+      "what": "moves a pointer with Inc(Integer(P), N), which the compiler for Win64 refuses",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "AuBoard",
+      "what": "an array of Char in the shared memory of another program doubles in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "AuPrinter",
+      "what": "writes bytes from 128 to 159 as characters to a text file, where they become question marks or other bytes",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "AuResults",
+      "what": "writes an array of Char with StrLen as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "note": "The Windows unit of Free Pascal keeps the ANSI versions of the functions, so in the new mode it was checked with CreateFileMappingW and OpenFileMappingW written in full. Chr(130) is also another character there (U+201A, not U+0082), so the slip of the old code passes and the one of the solution fails: only Delphi judges this case."
+}

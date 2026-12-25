@@ -96,17 +96,19 @@ class ServerTest(unittest.TestCase):
         return result["proposal"]
 
     def test_protocol(self):
-        client = self.client()
+        # Any file will do as Delphi, because nothing is built here.
+        client = self.client(extra=("--delphi", sys.executable))
         self.assertEqual(client.info["result"]["protocolVersion"], "2025-06-18")
         names = [t["name"] for t in client.request("tools/list")["result"]["tools"]]
-        self.assertEqual(names, ["analyze", "search", "propose", "apply", "test", "build", "undo"])
-        self.assertIn("call build on the main program", client.info["result"]["instructions"])
+        self.assertEqual(names, ["analyze", "search", "propose", "apply", "build", "undo"])
+        self.assertIn("Delphi is here", client.info["result"]["instructions"])
         self.assertIn("error", client.request("nope"))
         self.assertTrue(client.tool("search")[0])
         self.assertEqual(client.request("ping")["result"], {})
         client = self.client(extra=("--delphi", "off"))
-        self.assertNotIn("build", [t["name"] for t in client.request("tools/list")["result"]["tools"]])
-        self.assertNotIn("call build on the main program", client.info["result"]["instructions"])
+        self.assertEqual([t["name"] for t in client.request("tools/list")["result"]["tools"]],
+                         ["analyze", "search", "propose", "apply", "test", "undo"])
+        self.assertNotIn("Delphi is here", client.info["result"]["instructions"])
         self.assertIn("turned off", client.tool("build", files=["src/Despachante.pas"])[1])
 
     def test_overview_and_names_alone(self):

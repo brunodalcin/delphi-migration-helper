@@ -8,7 +8,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "evals/stress"))
 import stress     # noqa: E402
-from delphi_migration_helper.analyzer import FIX, RULES, across_units, analyze     # noqa: E402
+from delphi_migration_helper.analyzer import FIX, RULES, across_units, analyze, shared_by     # noqa: E402
+
+
+PUT = ("procedure Put(V: Integer); overload; begin end;\nprocedure Put(V: Int64); overload; begin end;\n")
+CRC = "function CrcOf(P: Pointer; Size: Integer): Cardinal; begin end;\n"
+SLOTS = ("const Slot = 4;\ntype TSlots = array[0..99] of TObject; PSlots = ^TSlots;\nvar P: PSlots; begin ")
 
 
 class StressTest(unittest.TestCase):
@@ -163,6 +168,49 @@ class NewerTrapsTest(unittest.TestCase):
         ("changed-type", "var B: TBookmarkStr;", "var B: TBookmark;"),
         ("changed-type", "function GetRecord(Buffer: PChar; Go: Boolean): Integer; override;",
          "function GetRecord(Buffer: TRecBuf; Go: Boolean): Integer; override;"),
+        # Learned from the programs 01 to 30 of evals/blind.
+        ("count-64bit", PUT + "var L: TList; begin Put(L.Count); end;", PUT + "var L: TList; begin Put(Integer(L.Count)); end;"),
+        ("count-64bit", PUT + "var L: TList; begin Put(L.Count); end;", PUT + "var L: TStringList; begin Put(L.Count); end;"),
+        ("count-64bit", PUT + "var L: TList; begin Put(L.Count); end;",
+         PUT.replace("Int64", "string") + "var L: TList; begin Put(L.Count); end;"),
+        ("stream-override", "type TSum = class(TMemoryStream)\n  function Write(const B; Count: Longint): Longint; override;\nend;",
+         "type TSum = class(TMemoryStream)\n  function Write(const B; Count: Longint): Longint; override;\n"
+         "  function Write(const B; ACount: NativeInt): NativeInt; override;\nend;"),
+        ("new-member", "function UnitName(N: Integer): string; begin end;\nprocedure TA.Go; begin S := UnitName(1); end;",
+         "function UnitName(N: Integer): string; begin end;\nprocedure TA.Go; begin S := U.UnitName(1); end;"),
+        ("new-member", "var F: TFileStream;\nprocedure TA.WriteData(P: Pointer); begin with F do WriteData(@X); end;",
+         "var F: TFileStream;\nprocedure TA.WriteData(P: Pointer); begin with F do Self.WriteData(@X); end;"),
+        ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
+         "type TSlot = record\n  case Boolean of\n    False: (Code: NativeInt);\n    True: (Item: TObject);\nend;"),
+        ("writer-text", "var W: TWriter; begin W.WriteString(S); end;", "var W: TLog; begin W.WriteString(S); end;"),
+        ("indy-text", "begin S := H.HashStringAsHex(T); end;", "begin S := H.HashStringAsHex(T, IndyTextEncoding(1252)); end;"),
+        ("handle-32bit", "var H: THandle; begin if H = $FFFFFFFF then Exit; end;",
+         "var H: THandle; begin if H = INVALID_HANDLE_VALUE then Exit; end;"),
+        ("nested-callback", "procedure Sort;\n  function ByName(A, B: Pointer): Integer;\n  begin\n  end;\nbegin\n  L.Sort(@ByName);\nend;",
+         "function ByName(A, B: Pointer): Integer;\nbegin\nend;\nprocedure Sort;\nbegin\n  L.Sort(@ByName);\nend;"),
+        ("string-bytes", "var C: Char; begin F.Read(C, 1); end;", "var C: AnsiChar; begin F.Read(C, 1); end;"),
+        ("string-bytes", CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S)); end;",
+         CRC + "var S: AnsiString; begin N := CrcOf(Pointer(S), Length(S)); end;"),
+        ("string-bytes", CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S)); end;",
+         CRC + "var S: string; begin N := CrcOf(Pointer(S), Length(S) * SizeOf(Char)); MessageBox(0, Pointer(S), nil, 0); end;"),
+        ("string-bytes", CRC + "var S: string; begin N := Length(S); X := CrcOf(Pointer(S), N); end;",
+         CRC + "var S: string; begin N := Length(S) * SizeOf(Char); X := CrcOf(Pointer(S), N); end;"),
+        ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
+         "type TSlot = record\n  case Kind: TKind of\n    kCode: (Code: Integer);\n    kItem: (Item: TObject);\nend;"),
+        ("overlay-32bit", "type TSlot = record\n  case Boolean of\n    False: (Code: Integer);\n    True: (Item: TObject);\nend;",
+         "type TSlot = record\n  case Boolean of\n    False: (Code: Integer; Item: TObject);\n    True: (B: Byte);\nend;"),
+        ("count-64bit", PUT + "procedure A(L: TList); begin Put(L.Count); end;",
+         PUT + "procedure A(L: TList); begin end;\nprocedure B(L: TStringList); begin Put(L.Count); end;"),
+        ("count-64bit", "var L: TList; begin F.WriteData(L.Count); end;",
+         "procedure TA.WriteData(N: Integer); begin end;\nvar L: TList; begin WriteData(L.Count); end;"),
+        ("new-member", "function Equals(N: Integer): Boolean; begin end;\nprocedure TA.Go; begin B := Equals(1); end;",
+         "function Equals(N: Integer): Boolean; begin end;\nprocedure TA.Go; var Equals: Boolean; begin B := Equals; end;"),
+        ("string-bytes", "type PKey = ^TKey; var S: string; K: PKey; begin K := Pointer(S); end;",
+         "type PKey = ^TKey; var S: AnsiString; K: PKey; begin K := Pointer(S); end;"),
+        ("single-power", "var B, N: Single; begin R := Power(B, N); end;", "var B, N: Double; begin R := Power(B, N); end;"),
+        ("less-precision", "var V: Extended; begin R := V - Int(V / 97) * 97; end;", "var V: Int64; begin R := V mod 97; end;"),
+        ("pointer-stride", "type TAll = array[0..MaxInt div 4 - 1] of TObject;", "type TAll = array[0..MaxInt div 4 - 1] of Integer;"),
+        ("pointer-stride", SLOTS + "Move(P^[1], P^[2], N * Slot); end;", SLOTS + "Move(P^[1], P^[2], N * SizeOf(Pointer)); end;"),
     )
 
     def rules(self, text):
@@ -177,6 +225,24 @@ class NewerTrapsTest(unittest.TestCase):
                 self.assertIn(rule, self.rules(unit + broken + "\nend."))
                 self.assertNotIn(rule, self.rules(unit + safe + "\nend."))
 
+    def test_type_of_another_unit_that_comes_later(self):
+        own = "unit Own;\ninterface\ntype TBytes = array of Byte;\nimplementation\nend."
+        user = "unit U;\ninterface\nuses {};\nvar B: TBytes;\nimplementation\nend."
+        for uses, rules in (("Own, SysUtils", {"new-type"}), ("SysUtils, Own", set()), ("SysUtils", set())):
+            found = across_units({Path("Own.pas"): own, Path("U.pas"): user.format(uses)})
+            self.assertEqual({f.rule for rows in found.values() for f in rows}, rules, uses)
+
+    def test_types_of_other_units(self):
+        types = "unit T;\ninterface\ntype TItem = class end;\n  TName = array[0..9] of Char;\nimplementation\nend."
+        user = "unit U;\ninterface\ntype TRow = packed record\n  Name: TName;\n  Item: TItem;\nend;\nimplementation\nend."
+        self.assertEqual(set(), {f.rule for f in analyze(user)})
+        self.assertEqual({"char-layout", "pointer-layout"}, {f.rule for f in analyze(user, shared=shared_by((types, user)))})
+
+    def test_a_parameter_elsewhere_says_nothing_about_a_field(self):
+        other = "unit A;\ninterface\nprocedure Save(Data: string);\nimplementation\nend."
+        user = "unit U;\ninterface\nimplementation\nbegin F.WriteBuffer(Node.Data^, SizeOf(TRec)); Move(Node.Data^, X, 4); end."
+        self.assertEqual([], analyze(user, shared=shared_by((other, user))))
+
     def test_mask_set_somewhere(self):
         texts = {Path("A.pas"): "begin try X; except on EZeroDivide do; end; end.", Path("B.dpr"): "begin SetExceptionMask([]); end."}
         self.assertEqual({}, across_units(texts))
@@ -187,6 +253,12 @@ class NewerTrapsTest(unittest.TestCase):
             f"  TInfo{n} = record\n    Name, Text: PWideChar;\n    Size, Flags, Owner, Kind: Integer;\n  end;\n" for n in range(1500))
         begin = time.time()
         analyze(unit + "implementation\nend.\n")
+        self.assertLess(time.time() - begin, 10)
+
+    def test_headings_that_never_close(self):
+        text = "unit U;\ninterface\n" + "procedure Foo(P: Pointer; A: Integer; B: string\n" * 120 + "implementation\nend."
+        begin = time.time()
+        across_units({Path("U.pas"): text})
         self.assertLess(time.time() - begin, 10)
 
     def test_every_rule_has_a_correction(self):

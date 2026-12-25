@@ -1,0 +1,39 @@
+{
+  "level": 4,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "HtPrinter",
+      "what": "keeps a stream as an Integer in the UserData of a text file with its own driver: Win64 loses half of the address",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "HtJournal",
+      "what": "calculates the address of a record in an Integer",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "HtPhones",
+      "what": "reads the bytes of a file into an array of Char",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "HtKeyCard",
+      "what": "keeps bytes in a string and moves records into and out of its memory",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "HtLocator",
+      "what": "uses Include with a set of Char, whose elements are now AnsiChar",
+      "delphi": "refuses",
+      "fpc": "shows"
+    }
+  ]
+}

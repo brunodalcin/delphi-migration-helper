@@ -1,0 +1,36 @@
+{
+  "level": 4,
+  "traps": ["unicode", "win64"],
+  "problems": [
+    {
+      "unit": "PkTicket",
+      "what": "a function in assembler expects its parameters in EAX and DL, but on Win64 they come in ECX and DL",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PkStays",
+      "what": "moves a part of an array of objects with 4 bytes for each one, which on Win64 has 8",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PkGate",
+      "what": "keeps the bytes of a frame in strings: numbers are copied into their memory, and the frame is written with its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PkDisplay",
+      "what": "FillChar puts bytes of 32 into an array of Char, which makes the character 2020 and not spaces",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "PkJournal",
+      "what": "BlockWrite of an array of Char with StrLen as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

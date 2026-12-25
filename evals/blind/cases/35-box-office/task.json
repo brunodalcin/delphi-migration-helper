@@ -1,0 +1,4 @@
+{
+  "main_unit": "BoxOffice",
+  "contract": "The box office of a theatre. OpenBoxOffice loads the halls and the shows (text in Windows-1252, fields separated by semicolons). Seats are sold, one by one or the best ones side by side, and orders can be cancelled. TicketText gives the tickets, MailText the message of docs/mail.md and SettlementText the CSV for the promoter, in which every text is in quotation marks and no number is. SaveSeats and LoadSeats use the file of docs/seat-map.md, SaveOrders and LoadOrders that of docs/order-file.md; files go to and come from installations of the old version. All prices, texts and files stay as the old version made them. Public routine names and signatures stay."
+}

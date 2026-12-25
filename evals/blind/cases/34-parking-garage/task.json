@@ -1,0 +1,4 @@
+{
+  "main_unit": "ParkGarage",
+  "contract": "A parking garage with tickets, permits and coupons. OpenGarage loads the tariff, the permits and the coupons (text in Windows-1252). Cars come in, pay and leave; every event goes to the journal, described in docs/journal.md, and every command for the barriers to the file of docs/barrier-commands.md. Ticket numbers follow docs/ticket-number.md. DisplayRow gives a row of the pay machine with exactly 20 characters. Names of permit holders and notes hold only characters from 32 to 126 and from 160 to 255 of Windows-1252. Prices, texts and files stay as the old version made them, and journals of the old version must be readable. Public routine names and signatures stay."
+}

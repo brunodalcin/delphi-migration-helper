@@ -1,0 +1,41 @@
+{
+  "level": 4,
+  "traps": [
+    "compiler",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "SmText",
+      "what": "knows the new compilers only by the symbols VER140 and VER150: the branch for Delphi 5 is taken, which cuts the marks at the comma",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "SmMarks",
+      "what": "drops the decimals of a division and relies on the 80 bits of Extended, which in Win64 is a Double",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "SmBookFile",
+      "what": "arrays of Char in the record of a typed file double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "SmLetter",
+      "what": "reads the bytes of a file into a buffer of PChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "SmRtf",
+      "what": "writes the code of a character as two hexadecimal digits, but it is now the one of Unicode",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ],
+  "note": "The old version was checked in Free Pascal with FPC in the place of VER150, because the symbol of the compiler is part of a problem. The rest of the code is unchanged."
+}

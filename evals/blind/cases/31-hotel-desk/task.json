@@ -1,0 +1,4 @@
+{
+  "main_unit": "HotelDesk",
+  "contract": "The front desk of a hotel. OpenHotel loads the rooms and the prices (text in Windows-1252, fields separated by semicolons, dates as dd/mm/yyyy, amounts with a decimal point). Stays are booked, checked in, charged, paid and checked out. RunNight puts the night on the bills and PostCalls the telephone calls, from the file described in docs/exchange-file.md. BillText, IncomeText and BoardText give the same text on any Windows, whatever its regional settings: dates as dd/mm/yyyy, times as hh:nn, amounts as 1,234.50 and totals as EUR 1,234.50. DoorCard gives the command of docs/card-encoder.md and SaveRegistration writes the file of docs/registration-file.md. All results stay as the old version made them. Public routine names and signatures stay."
+}

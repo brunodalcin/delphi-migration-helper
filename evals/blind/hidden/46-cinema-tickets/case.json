@@ -1,0 +1,33 @@
+{
+  "level": 4,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "CbSum",
+      "what": "a function in assembler for 32 bits, which the compiler for Win64 refuses and which goes over the bytes of a string that now has two for each character",
+      "delphi": "refuses",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CbSeatFile",
+      "what": "arrays of Char in the page of a file double in size",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CbJournal",
+      "what": "gives the memory of a string to FileWrite with its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "CbClip",
+      "what": "copies the memory of a string to a block for CF_TEXT with its length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

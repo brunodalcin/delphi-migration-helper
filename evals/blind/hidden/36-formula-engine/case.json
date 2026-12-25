@@ -1,0 +1,37 @@
+{
+  "level": 4,
+  "traps": ["rtl", "unicode", "win64"],
+  "notes": "Free Pascal does not define VER150, so the legacy code was checked there with -dVER150, as Delphi 7 defines it.",
+  "problems": [
+    {
+      "unit": "FxRun",
+      "what": "floating-point exceptions are masked since Delphi 12: a division by zero gives INF or NAN and the except blocks never run",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "FxNumber",
+      "what": "a list of VERxxx symbols ends with Delphi 7, so a newer compiler takes the branch for Delphi 3 with whole numbers of 32 bits",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "FxCode",
+      "what": "gives an address 4 bytes in the compiled code, but on Win64 it has 8 and the next instruction writes over it",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "FxArgs",
+      "what": "strings and characters in an array of const arrive as vtUnicodeString and vtWideChar, which the function does not know",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "FxStore",
+      "what": "writes and reads the memory of strings with their length as the number of bytes",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

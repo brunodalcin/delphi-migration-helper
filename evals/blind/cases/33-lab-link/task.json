@@ -1,0 +1,4 @@
+{
+  "main_unit": "LabLink",
+  "contract": "Connects an analyzer of blood samples with the laboratory. OpenLab loads the list of tests (Windows-1252, fields separated by semicolons, decimal point). ImportCapture reads the raw bytes that came from the analyzer, checks the frames, joins the records and closes the samples; frames with wrong check digits are counted and dropped. SampleReport prints a sample, ExportSample writes the message of docs/hospital-file.md and SendOrders the bytes of docs/worklist.md. The analyzer works in Windows-1252, and names may hold any character of it. All results, texts and files stay as the old version made them. Public routine names and signatures stay."
+}

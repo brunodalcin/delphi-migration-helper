@@ -121,7 +121,7 @@ class Changes:
         del self.pending[key]
         commit = self.git("rev-parse", "HEAD").stdout.strip()
         return {"change": key, "commit": commit, "branch": BRANCH, "files": names,
-                "next": "Run test. If it fails, call undo with this change id."}
+                "next": "Compile and test it. If it fails, call undo with this change id."}
 
     def before(self):
         """Return the commit before the first change this server applied, or None."""
