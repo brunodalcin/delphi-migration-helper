@@ -274,6 +274,9 @@ def declared(code, name, types):
     return any(pattern.match(code, at) for _, at in declarations(code).get(name.lower(), ()))
 
 
+TWO_BYTES = re.compile(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)|\*\s*2\b", re.I)
+
+
 class Types:
     """Guess what a name holds from the declaration nearest above it, and then from the other units."""
 
@@ -288,7 +291,7 @@ class Types:
 
     def __init__(self, code, aliases, shared=None):
         self.code, self.aliases, self.heads = code, aliases, None
-        self.starts, self.bodies = None, {}
+        self.starts, self.bodies, self.sizes = None, {}, None
         others, fields = shared or ((), ())
         self.types, self.fields = dict(others) | types_in(code), dict(fields)
 
@@ -357,10 +360,29 @@ class Types:
             return "unknown"        # what it points at is only known with its own declaration
         return self.of(name[1], position) if name else "unknown"
 
-    def routine(self, position):
-        """Return the text from the routine's heading to the next heading."""
+    def set_in_bytes(self, name, position):
+        """Was this variable set to a size in bytes: before this place in its routine or, if it is not set there, anywhere?"""
+        if self.sizes is None:      # once for each unit, because a unit may have thousands of calls
+            self.sizes = {}
+            for m in re.finditer(r"\b([A-Za-z_]\w*)\s*:=", self.code):
+                value = self.code[m.end():m.end() + 500].split(";", 1)[0]
+                self.sizes.setdefault(m[1].lower(), []).append((m.start(), bool(TWO_BYTES.search(value))))
+            self.sized = {name for name, sets in self.sizes.items() if any(good for _, good in sets)}
+        name = name.lower()
+        if name not in self.sized:
+            return False
+        sets, at = self.sizes[name], bisect_right(self.headings(), position)
+        here = sets[bisect_left(sets, (self.starts[at - 1] if at else 0,)):bisect_left(sets, (position,))]
+        return any(good for _, good in here) if here else True
+
+    def headings(self):
         if self.starts is None:
             self.starts = [m.start() for m in self.ROUTINE.finditer(self.code)]
+        return self.starts
+
+    def routine(self, position):
+        """Return the text from the routine's heading to the next heading."""
+        self.headings()
         at = bisect_right(self.starts, position)
         if at not in self.bodies:
             body = self.code[self.starts[at - 1] if at else 0:self.starts[at] if at < len(self.starts) else len(self.code)]
@@ -857,11 +879,10 @@ def library_across(codes, uses, shared, found):
     for full, code in codes.items():
         types = None
         for match, parts in calls(code, r"\b(?:" + "|".join(map(re.escape, takers)) + ")") if takers else ():
-            sizes = [*parts, *(v for p in parts if re.fullmatch(r"[A-Za-z_]\w*", p) for v in re.findall(rf"\b{p}\s*:=([^;]*);", code, re.I))]
-            if len(parts) > 1 and not re.search(r"\bSizeOf\s*\(\s*(?:Wide)?Char\s*\)|\*\s*2\b", ",".join(sizes), re.I):
+            texts = [p for p in parts if re.fullmatch(r"(?:Pointer|PByte)\s*\([^()]*\)|@\s*\w+\s*\[\s*1\s*\]", p, re.I)]
+            if len(parts) > 1 and texts and not TWO_BYTES.search(",".join(parts)):
                 types = types or Types(code, INT32, shared.part(code))
-                if any(re.fullmatch(r"(?:Pointer|PByte)\s*\([^()]*\)|@\s*\w+\s*\[\s*1\s*\]", p, re.I)
-                       and types.root(p, match.start()) == "text" for p in parts):
+                if any(types.root(p, match.start()) == "text" for p in texts) and not any(types.set_in_bytes(p, match.start()) for p in parts):
                     found(full, "string-bytes", match.start())
         for match, parts in calls(code, r"\b(?:" + "|".join([*map(re.escape, choices), *streams]) + ")"):
             name = re.match(r"\w+", match[0])[0].lower()
