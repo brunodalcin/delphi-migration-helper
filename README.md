@@ -22,7 +22,7 @@ correct them, propose changes for your approval, and build and run the result in
 
 ## Does it work?
 
-**It helps, mainly because the AI can build and run its work in your real Delphi.** That is not fully proven yet.
+**It probably helps, and mostly because the AI can build and run its work in your real Delphi.** That is not proven yet.
 
 ![Migrations that work in Delphi 13](docs/charts/replication.svg)
 
@@ -30,7 +30,7 @@ correct them, propose changes for your approval, and build and run the result in
   [study before](evals/improvement/README.md) gave 58 of 60 against 33 of 60.
 - **Not a proof:** the new study missed the limit that we fixed before it (p = 0.06 for the small model, 0.025 needed).
 - **Most of the help is `build`.** With that tool alone, 58 of 60 work. The warnings added nothing that we could measure.
-- **Delphi must have the last word.** All 25 migrations that failed there had passed the same test in Free Pascal.
+- **Delphi must have the last word.** Of the 25 migrations that failed there, 19 had passed the same test in Free Pascal.
 - **`analyze` misses traps.** It found 58 of 90 new ones, with 5 false alarms on 50 safe snippets.
 
 Claude wrote the programs too, and they are made up. [Rules, data and limits](evals/replication/README.md).

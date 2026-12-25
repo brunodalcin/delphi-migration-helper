@@ -25,11 +25,22 @@ The [rules](#why) were committed and pushed before any run. The Git history show
 
 What we looked at only after seeing the data, so it is a hint and not a proof:
 
-- **All 25 migrations that failed in Delphi had passed the hidden test in Free Pascal,** in Win32 and Win64.
+- **Of the 25 migrations that failed in Delphi, 19 had passed the hidden test in Free Pascal,** in Win32 and Win64.
 - **`build` alone against no server:** Haiku does better in 7 programs and worse in none (p = 0.016).
 - **The whole server may lead Haiku to Free Pascal.** With all the tools, Haiku called `build` 89 times and `test`, which uses Free Pascal,
   167 times. With only `build`, it called it 221 times. That may be why it lost 6 of 40 and not 2. The next version should be tried with
   Delphi first, on new programs.
+
+### Judges
+
+**All 12 preferred the new version** (rule: at least 10), with 4 or 5 of 5 for how sure they were. They compared `6a3f5b4` with `7d5be15`.
+The whole answers are in `judges.json`.
+
+- **What they liked:** the example at the top, the comparison with only `build`, and results that are published although they hurt.
+- **What they criticised:** most said that the value of the server beyond `build` is unclear. We agree, and it is the next thing to solve.
+- **They found an error of ours.** We had written that all 25 failures had passed in Free Pascal. It is 19 of 25: our count took any answer
+  for a pass. We corrected that, and a too strong first sentence in the README, after the judges and did not ask them again.
+- **They could guess which version is new,** because this folder is only in one of them.
 
 ### What to know before you trust this
 

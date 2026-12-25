@@ -22,7 +22,7 @@ December 2026, with Delphi 13 Community Edition and Free Pascal 3.2.2. Each answ
 - **Delphi does not warn.** Our first 20 cases build for Win64 with no error and no warning, except one that does not build. None of
   them works.
 - **Free Pascal is a good first filter and a bad judge.** Of the 7 Sonnet migrations that failed in Delphi, 6 had passed everything
-  there. In the newest study it was all 25 of 25.
+  there. In the newest study it was 19 of 25.
 - **More tools can be worse.** With the whole server, Haiku tested more in Free Pascal and built less in Delphi, and it lost 6 of 40 migrations.
   With `build` alone it lost 2. That difference can be chance.
 - **A warning at the start is not enough.** Haiku corrected the unit it was asked to, and left the same trap in two others that `analyze`
