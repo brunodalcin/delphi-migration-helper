@@ -7,10 +7,13 @@ For the summary of each system, with success and time with and without the MCP, 
 
 ## Summary
 
+- **With the current server, 58 of 60 migrations by Claude Haiku work in Delphi 13.** Without a server, 33 of 60, and
+  with the version before, 49 of 60. These are 10 small programs with hidden tests, and the rules were written first.
+  See the [study](../evals/improvement/README.md).
 - **Sonnet migrated all six projects in Delphi 13.** Of the 100 runs, 93 passed everything at the first
   build. Of the other 7, 5 did not compile in Delphi and 2 compiled with wrong results. SysTools only
   passed after Sonnet read Delphi's error.
-- **With and without the server it was almost the same:** 47 of 50 with it and 46 of 50 without it.
+- **For Sonnet, with and without the server was almost the same:** 47 of 50 with it and 46 of 50 without it.
 - **We found no gain from semantic search (RAG with embeddings).** Word search,
   with terms suggested by Claude, was much better. For that reason, semantic search stayed
   out of the tool.
@@ -24,21 +27,21 @@ For the summary of each system, with success and time with and without the MCP, 
   In the set of 10 cases it is still a tie, 29 of 30 with the server and 28 of 30 without it.
 - **A small system with screens was migrated with the server** and passed 24 of 24 tests in Delphi 13.
   The original, which also compiles, passes 3. The details are in [demo](../demo/README.md).
-- **We have not yet proved** that the server makes Claude migrate better, nor that this holds for large
-  systems, with many screens and a database.
+- **We have not proved** a gain for Sonnet, for large systems with many screens and a database, or in time.
 
 ## What is being built
 
 `delphi-migration-helper` helps Claude Code take code from Delphi 7 to 2007 to Delphi 12.
-MCP is the protocol that lets Claude use external tools. The server offers six:
+MCP is the protocol that lets Claude use external tools. The server offers seven:
 
 | Tool | Function |
 |---|---|
-| `analyze` | Points out lines that may break, related units and where each routine is used |
+| `analyze` | Points out lines that may break and how to fix them, related units and where each routine is used. Without a unit, it says where to start |
 | `search` | Looks for rules in the project's documents and code |
 | `propose` | Prepares the change and shows the diff, without altering anything |
 | `apply` | Applies the approved change on a separate branch |
-| `test` | Compiles and tests in 32 and 64 bits, and shows only the new warnings |
+| `test` | Compiles and tests in Free Pascal in 32 and 64 bits, and shows only the new warnings |
+| `build` | Builds in Delphi for Win32 and Win64, returns its messages and, if asked, runs the program |
 | `undo` | Undoes a specific change |
 
 Claude understands the code and writes the fix. The server provides information and control.
@@ -129,7 +132,11 @@ with 14 traps and 8 safe snippets, was frozen before we changed any rule.
 - **The number to trust is that of the held-out set.** Even that one is optimistic, because the same author
   wrote the rules and both sets.
 - **The improvement came from looking at the declared type of the variables**, and not only at the text of the line.
-- **The 4 misses were left unfixed on purpose.** Fixing them now would spoil the measure.
+- **The 4 misses were left unfixed at first,** to keep the measure honest. That set is now open, and the current rules find
+  all 14.
+- **The current measure uses traps by other authors,** who did not see the rules, each proven in Delphi 13. `analyze` finds 49 of
+  80, against 36 before, with 9 false alarms in 40 safe snippets, against 14. It gained nothing for 64 bits.
+  See the [study](../evals/improvement/README.md).
 - **The report by module got 300 of 300 right** on a generated system. The first time it was 275: a
   module with two problems at once could receive one status or the other, depending on the order.
 
@@ -279,8 +286,8 @@ Getting 20 of 20 right does not mean that migrating a real system this way is sa
 ## Next steps
 
 1. **Migrate a project with screens** that we did not write and test it in Delphi 13.
-2. **Compare with and without the server on something harder,** with at least 3 runs on each side.
-   Abbrevia gave a sign in its favour, in success and in time, but with only 2 runs on each side.
+2. **Measure the current server on large projects and with Sonnet,** with at least 3 runs on each side. The new study has
+   only small programs and Haiku.
 3. **Measure whether the list of uses and the new warnings help** in a migration. In the tests with
    Sonnet and Haiku they already existed, but their effect was not measured separately.
 4. **Repeat SysTools with the new warnings from `test`,** which point out errors that only Delphi reports, such as

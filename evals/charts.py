@@ -135,14 +135,14 @@ WORDS = {
            "sub": "Claude Sonnet 5.6. Mean minutes per run, before the first Delphi build",
            "cols": ("Average time", "Runs", "Each run, min", "Passed*"), "with": "With server", "without": "Without",
            "range": "{} to {}", "pair": "{} and {}", "of": "{} of {}",
-           "total": "All 50 runs added: {} min with the server, {} min without it.",
+           "total": "All 50 runs added: {} min with the server, {} without. Chance can explain it (p = 0.32).",
            "note": "* Passed every check in Delphi 13 at the first build. Several runs shared the machine."},
     "pt": {"title": "Tempo médio de cada migração, com e sem o MCP",
            "sub": "Claude Sonnet 5.6. Média de minutos por execução, antes da primeira compilação no Delphi",
            "cols": ("Tempo médio", "Execuções", "Cada uma, min", "Passaram*"), "with": "Com MCP", "without": "Sem MCP",
            "cases": "20 casos pequenos", "lockbox3": "LockBox3 (já funcionava)", "mercadinho": "Mercadinho (telas)",
            "range": "{} a {}", "pair": "{} e {}", "of": "{} de {}",
-           "total": "Soma das 50 execuções de cada lado: {} min com o MCP, {} min sem ele.",
+           "total": "Soma das 50 execuções: {} min com o MCP, {} sem. O acaso pode explicar (p = 0,32).",
            "note": "* Passaram em tudo no Delphi 13 na primeira compilação. Várias rodaram ao mesmo tempo na mesma máquina."}}
 
 
@@ -339,7 +339,18 @@ def story():
                 body, 500)
 
 
-CHARTS = {"overview": overview, "story": story, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
+def improvement():
+    runs = json.loads((ROOT / "evals/improvement/migrations.json").read_text("utf-8"))["runs"]
+    rows = [(label, sum(r["solved"] for r in runs if r["arm"] == arm), arm == "new") for label, arm in (
+        ("This server", "new"), ("The server before", "old"), ("No server", "without"))]
+    total = len(runs) // 3
+    return bars(f"With this server, {rows[0][1]} of {total} migrations work in Delphi 13. Without it, {rows[2][1]}.",
+                "10 small programs, written by an agent that did not see the server. 6 migrations each by Claude Haiku 5.5",
+                [("Migrations that pass the hidden test at the first build, Win32 and Win64", rows)], total,
+                "The gain over the server before comes from 2 of the 10 programs. Data: evals/improvement.")
+
+
+CHARTS = {"improvement": improvement, "overview": overview, "story": story, "sonnet": sonnet, "risks": risks, "time": time, "time-pt": lambda: time("pt"), "stress": stress, "modules": modules, "delphi13": delphi, "search": retrieval}
 
 
 def outdated():

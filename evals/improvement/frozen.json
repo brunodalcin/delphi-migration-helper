@@ -1,0 +1,59 @@
+[
+ {
+  "measure": "A",
+  "when": "2026-12-24T19:37:02-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "682df997a0279779d236850f120a176d90545266de19375ca23933e0aa5dd9ec",
+   "src/delphi_migration_helper": "6e6160306eaa5ebc758b09ae0f86ca65446cc4476d13d1e44c335bd52c4d3789",
+   "evals/stress/blind.txt": "d16cb9ec8165741623ad56ddc84dcb5b423978f53769f6b028df7314189ed831"
+  }
+ },
+ {
+  "measure": "B",
+  "when": "2026-12-24T19:50:07-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "3861827df0abe94c4116c5c727201800340b64b31e4d2939f1f388d6952e2597",
+   "src/delphi_migration_helper": "56b78089f55b05697cf82ef774553dca11928336b3f6b4f2f898f7aaa1637b11",
+   "evals/blind": "02b8e48f7eee218ed2a32ee74f571e6647382db3b27bcffad8f46b0c8c111986"
+  }
+ },
+ {
+  "measure": "A2",
+  "when": "2026-12-24T20:02:53-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "3861827df0abe94c4116c5c727201800340b64b31e4d2939f1f388d6952e2597",
+   "src/delphi_migration_helper": "56b78089f55b05697cf82ef774553dca11928336b3f6b4f2f898f7aaa1637b11",
+   "evals/stress/blind2.txt": "d04a3af673f726c168f183ae6338912f1e8f98faa5b1f2ed79d015b5bc2c2e0e",
+   "evals/stress/stress.py": "583b9f2bd77779befc370cbf40d79e23a09ade79f052451ac937e1f5724dae6c"
+  }
+ },
+ {
+  "measure": "B",
+  "when": "2026-12-24T20:03:08-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "3861827df0abe94c4116c5c727201800340b64b31e4d2939f1f388d6952e2597",
+   "src/delphi_migration_helper": "56b78089f55b05697cf82ef774553dca11928336b3f6b4f2f898f7aaa1637b11",
+   "evals/blind": "02b8e48f7eee218ed2a32ee74f571e6647382db3b27bcffad8f46b0c8c111986"
+  }
+ },
+ {
+  "measure": "C",
+  "when": "2026-12-24T22:30:40-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "ab7f8053087b9bba7bf059bf69b6bf6d53f4aceb3db35d5729506e1cb9c74169",
+   "src/delphi_migration_helper": "56b78089f55b05697cf82ef774553dca11928336b3f6b4f2f898f7aaa1637b11",
+   "evals/docs/quiz.json": "c0a7f6c7bcddf349cc527d6a33459bf3bafc7b8eb418a6e14503f95f76cc1d09",
+   "README.md": "3db459faf3e4bad5dc8fcddd3a6944fd73804d4d56c87c4725c65f13f9166b98"
+  }
+ },
+ {
+  "measure": "C2",
+  "when": "2026-12-24T22:34:48-03:00",
+  "sha256": {
+   "evals/improvement/README.md": "47bbf37850877c11b9dc492fd659a9313dc0ed8186523cec118704a249a74689",
+   "src/delphi_migration_helper": "56b78089f55b05697cf82ef774553dca11928336b3f6b4f2f898f7aaa1637b11",
+   "evals/docs/quiz2.json": "4879638f2afa4055b64b7fb4eb179dd0f9260cc9d43165445462a145854fbae2",
+   "README.md": "f0f58764dfefdea48f793f3341ff07c59ff7e2a8d036241e71b3b76547ce7785"
+  }
+ }
+]

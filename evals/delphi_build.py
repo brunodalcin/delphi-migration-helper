@@ -27,7 +27,7 @@ if __name__ == "__main__":
     begin = time.time()
     try:
         program = ide.find_ide()
-        built = ide.build_group(args.folder, args.minutes * 60, lambda group, limit: ide.run_ide(program, group, limit))
+        built = ide.build_group(args.folder, args.minutes * 60, lambda group, limit: ide.run_ide_alone(program, group, limit))
     except ToolError as error:
         sys.exit(str(error))
     found = {name: [] if good else ide.failures(log) for name, (good, log) in built.items()}

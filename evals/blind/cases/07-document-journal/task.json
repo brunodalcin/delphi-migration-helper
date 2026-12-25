@@ -1,0 +1,4 @@
+{
+  "main_unit": "DocumentJournal",
+  "contract": "Journal of documents. SaveJournal writes the journal and, beside it, the author index with extension .idx; both formats are in docs/journal-files.md and other programs read them, so the bytes must be the same as before. Journals from the old version must load. OpenCents adds up the documents still open whose subject starts with exactly the given text. Public routine names and signatures stay."
+}

@@ -49,6 +49,9 @@ Two rounds, two arms, 25 tasks: 100 runs. `freepascal.json` and `delphi13.json` 
 | Time, all runs added | 174 min | 224 min |
 | Cost at list price | $31.27 | $31.00 |
 
+**The difference in time is not evidence of a gain.** Compared task by task, chance alone gives one this large about 1 time
+in 3 (p = 0.32). Abbrevia and LockBox3 make up almost all of it.
+
 **The 100 runs are not all alike.** 80 of them are small cases, and 79 of those pass at the first build. Of the 20
 runs on the five larger projects, 14 pass at the first build and 18 after the second chance.
 

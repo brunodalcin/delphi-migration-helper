@@ -1,0 +1,4 @@
+{
+  "main_unit": "LoanSchedule",
+  "contract": "Loans with fixed installments. Installments and balances are in the contracts of the customers, so they must be the same to the cent as the old version calculated, for large loans too. A loan is found by its code of 8 characters, the whole code counts. The loan file has records of 24 bytes and is shared with the old version: same bytes, and old files must load. Public routine names and signatures stay."
+}

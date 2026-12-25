@@ -1,0 +1,1279 @@
+=== balanca-send-command trap unicode
+type
+  TPorta_ = class
+  public
+    Log: array[0..63] of Byte;
+    Used: Integer;
+    procedure WriteCom(const Buf; Count: Integer);
+    procedure Command(const Cmd: string);
+  end;
+
+procedure TPorta_.WriteCom(const Buf; Count: Integer);
+begin
+  Move(Buf, Log[Used], Count);
+  Inc(Used, Count);
+end;
+
+procedure TPorta_.Command(const Cmd: string);
+var
+  Frame: string;
+begin
+  Frame := #2 + Cmd + #3;
+  WriteCom(Frame[1], Length(Frame));
+end;
+
+function Check: Boolean;
+var
+  P: TPorta_;
+begin
+  P := TPorta_.Create;
+  try
+    P.Command('PESO');
+    Result := (P.Used = 6) and (P.Log[0] = 2) and (P.Log[1] = Ord('P')) and
+      (P.Log[4] = Ord('O')) and (P.Log[5] = 3);
+  finally
+    P.Free;
+  end;
+end;
+=== label-zero-terminated-stream trap unicode
+procedure PutLabel_(Dest: TStream; const Caption: string);
+var
+  Len: Integer;
+begin
+  Len := Length(Caption);
+  Inc(Len);
+  Dest.WriteBuffer(PChar(Caption)^, Len);
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    PutLabel_(M, 'ETIQ');
+    PutLabel_(M, 'OK');
+    Result := (M.Size = 8) and (StrPas(PAnsiChar(M.Memory)) = 'ETIQ') and
+      (StrPas(PAnsiChar(M.Memory) + 5) = 'OK');
+  finally
+    M.Free;
+  end;
+end;
+=== riff-chunk-tag-reader trap unicode
+function NextTag_(Src: TStream; out Size: Longint): string;
+begin
+  SetLength(Result, 4);
+  Src.ReadBuffer(Result[1], 4);
+  Src.ReadBuffer(Size, SizeOf(Size));
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..7] of Byte = (Ord('d'), Ord('a'), Ord('t'), Ord('a'), 16, 0, 0, 0);
+var
+  M: TMemoryStream;
+  N: Longint;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    M.Position := 0;
+    Result := (NextTag_(M, N) = 'data') and (N = 16);
+  finally
+    M.Free;
+  end;
+end;
+=== cnab-header-overlay trap unicode
+type
+  PHeader_ = ^THeader_;
+  THeader_ = packed record
+    Banco: array[1..3] of Char;
+    Lote: array[1..4] of Char;
+    Tipo: Char;
+    Resto: array[1..12] of Char;
+  end;
+
+function BancoDoArquivo_(Linha: Pointer; out Tipo: string): Integer;
+var
+  H: PHeader_;
+begin
+  H := Linha;
+  Tipo := H^.Tipo;
+  Result := StrToIntDef(H^.Banco[1] + H^.Banco[2] + H^.Banco[3], -1);
+end;
+
+function Check: Boolean;
+var
+  Raw: AnsiString;
+  T: string;
+begin
+  Raw := '34100015             ' + StringOfChar(AnsiChar(' '), 40);
+  Result := (BancoDoArquivo_(PAnsiChar(Raw), T) = 341) and (T = '5');
+end;
+=== blank-print-line trap unicode
+type
+  TLinha_ = array[0..11] of Char;
+
+function Coluna_(const Texto: string; Pos: Integer): string;
+var
+  L: TLinha_;
+  I: Integer;
+begin
+  FillChar(L, SizeOf(L), ' ');
+  for I := 1 to Length(Texto) do
+    L[Pos + I - 1] := Texto[I];
+  Result := '';
+  for I := Low(L) to High(L) do
+    Result := Result + L[I];
+end;
+
+function Check: Boolean;
+begin
+  Result := Coluna_('TOTAL', 3) = '   TOTAL    ';
+end;
+=== product-code-strlcopy trap unicode
+type
+  TProduto_ = packed record
+    Codigo: array[0..7] of Char;
+    Preco: Integer;
+    Descricao: array[0..39] of Char;
+  end;
+
+procedure GravaCodigo_(var P: TProduto_; const Codigo: string);
+begin
+  StrLCopy(P.Codigo, PChar(Codigo), SizeOf(P.Codigo) - 1);
+end;
+
+function Check: Boolean;
+var
+  P: TProduto_;
+begin
+  P.Preco := 1990;
+  GravaCodigo_(P, '7891000315507-CX12');
+  Result := (P.Preco = 1990) and (StrLen(P.Codigo) = 7);
+end;
+=== receipt-text-sum trap unicode
+function SomaTexto_(const S: string): Word;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 1 to Length(S) do
+    Result := Result + Ord(S[I]);
+end;
+
+function Check: Boolean;
+var
+  A: AnsiString;
+begin
+  A := 'A-B';
+  A[2] := AnsiChar($96);
+  Result := SomaTexto_(string(A)) = 65 + $96 + 66;
+end;
+=== file-attributes-import trap unicode
+function FileAttr_(Name: PChar): LongWord; stdcall;
+  external 'kernel32.dll' name 'GetFileAttributesA';
+
+function ArquivoPresente_(const Nome: string): Boolean;
+begin
+  Result := FileAttr_(PChar(Nome)) <> $FFFFFFFF;
+end;
+
+function Check: Boolean;
+begin
+  Result := ArquivoPresente_(ParamStr(0)) and not ArquivoPresente_(ParamStr(0) + '.nao');
+end;
+=== dos-printer-oem-text trap unicode
+type
+  TBloco_ = array[0..79] of Byte;
+
+function ToOemBuff_(Src: Pointer; Dst: Pointer; Len: LongWord): LongBool; stdcall;
+  external 'user32.dll' name 'CharToOemBuffA';
+
+function TextoDos_(const S: string; var Bloco: TBloco_): Integer;
+begin
+  Result := Length(S);
+  ToOemBuff_(PChar(S), @Bloco, Result);
+end;
+
+function Check: Boolean;
+var
+  B: TBloco_;
+begin
+  FillChar(B, SizeOf(B), 0);
+  Result := (TextoDos_('CUPOM', B) = 5) and (B[0] = Ord('C')) and (B[1] = Ord('U')) and
+    (B[4] = Ord('M'));
+end;
+=== modbus-crc-bytearray trap unicode
+function Crc16_(const Telegrama: string): Word;
+var
+  Dados: PByteArray;
+  I, B: Integer;
+begin
+  Result := $FFFF;
+  Dados := PByteArray(PChar(Telegrama));
+  for I := 0 to Length(Telegrama) - 1 do
+  begin
+    Result := Result xor Dados^[I];
+    for B := 1 to 8 do
+      if Odd(Result) then
+        Result := (Result shr 1) xor $A001
+      else
+        Result := Result shr 1;
+  end;
+end;
+
+function Check: Boolean;
+begin
+  Result := Crc16_('123456789') = $4B37;
+end;
+=== tree-item-text-copy trap unicode
+type
+  PNoInfo_ = ^TNoInfo_;
+  TNoInfo_ = record
+    Id: Integer;
+    Text: PChar;
+  end;
+
+function NovoNo_(Id: Integer; const Texto: string): PNoInfo_;
+var
+  Bytes: Integer;
+begin
+  New(Result);
+  Result^.Id := Id;
+  Bytes := Length(Texto) + 1;
+  Result^.Text := AllocMem(Bytes + 64);
+  Move(Pointer(Texto)^, Result^.Text^, Bytes);
+end;
+
+function Check: Boolean;
+var
+  N: PNoInfo_;
+begin
+  N := NovoNo_(7, 'Plano de contas');
+  Result := (N^.Id = 7) and (N^.Text = string('Plano de contas'));
+  FreeMem(N^.Text);
+  Dispose(N);
+end;
+=== zero-pad-move trap unicode
+function Zeros_(const Numero: string; Largura: Integer): string;
+var
+  Falta: Integer;
+begin
+  Falta := Largura - Length(Numero);
+  if Falta <= 0 then
+  begin
+    Result := Numero;
+    Exit;
+  end;
+  Result := StringOfChar('0', Largura);
+  Move(Numero[1], Result[Falta + 1], Length(Numero));
+end;
+
+function Check: Boolean;
+begin
+  Result := (Zeros_('4711', 10) = '0000004711') and (Zeros_('55', 2) = '55');
+end;
+=== binary-key-from-integer trap unicode
+function Chave_(Filial: Word; Numero: Longint): string;
+begin
+  SetLength(Result, SizeOf(Filial) + SizeOf(Numero));
+  Move(Filial, Result[1], SizeOf(Filial));
+  Move(Numero, Result[3], SizeOf(Numero));
+end;
+
+function Check: Boolean;
+var
+  K: string;
+begin
+  K := Chave_($0102, $11223344);
+  Result := (Ord(K[1]) = 2) and (Ord(K[2]) = 1) and (Ord(K[3]) = $44) and (Ord(K[6]) = $11);
+end;
+=== legacy-password-shift trap unicode
+function Embaralha_(const Senha: string; Chave: Integer): string;
+var
+  I: Integer;
+begin
+  Result := Senha;
+  for I := 1 to Length(Result) do
+    Result[I] := Char(Ord(Result[I]) + Chave + I);
+end;
+
+function Check: Boolean;
+var
+  S: string;
+begin
+  S := Embaralha_('zy', 170);
+  Result := (Ord(S[1]) = 37) and (Ord(S[2]) = 37);
+end;
+=== zip-signature-test trap unicode
+function PareceZip_(const Conteudo: string): Boolean;
+type
+  PAssinatura = ^Longint;
+begin
+  Result := (Length(Conteudo) > 4) and (PAssinatura(@Conteudo[1])^ = $04034B50);
+end;
+
+function Check: Boolean;
+begin
+  Result := PareceZip_('PK'#3#4#20#0#0#0) and not PareceZip_('%PDF-1.4');
+end;
+=== same-key-comparemem trap unicode
+function MesmaChave_(const A, B: string): Boolean;
+begin
+  Result := Length(A) = Length(B);
+  if Result and (A <> '') then
+    Result := CompareMem(PChar(A), PChar(B), Length(A));
+end;
+
+function Check: Boolean;
+begin
+  Result := MesmaChave_('NF-000123', 'NF-000123') and not MesmaChave_('NF-000123', 'NF-000124');
+end;
+=== csv-field-by-address trap unicode
+function PrimeiroCampo_(const Linha: string; Sep: Char): string;
+var
+  Ini, P: PChar;
+  Tam: Integer;
+begin
+  Ini := PChar(Linha);
+  P := Ini;
+  while (P^ <> #0) and (P^ <> Sep) do
+    Inc(P);
+  Tam := Integer(P) - Integer(Ini);
+  Result := Copy(Linha, 1, Tam);
+end;
+
+function Check: Boolean;
+begin
+  Result := PrimeiroCampo_('1020;Parafuso;3,50', ';') = '1020';
+end;
+=== log-read-in-chunks trap unicode
+function TextoDoStream_(Origem: TStream): string;
+var
+  Buf: array[0..15] of Char;
+  Parte: string;
+  Lidos: Integer;
+begin
+  Result := '';
+  repeat
+    Lidos := Origem.Read(Buf, SizeOf(Buf));
+    SetString(Parte, Buf, Lidos);
+    Result := Result + Parte;
+  until Lidos < SizeOf(Buf);
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+  A: AnsiString;
+begin
+  A := '08:00 abertura do caixa 01';
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(A[1], Length(A));
+    M.Position := 0;
+    Result := TextoDoStream_(M) = '08:00 abertura do caixa 01';
+  finally
+    M.Free;
+  end;
+end;
+=== export-file-of-char trap unicode
+procedure Exporta_(const Nome, Texto: string);
+var
+  F: file of Char;
+  I: Integer;
+  C: Char;
+begin
+  AssignFile(F, Nome);
+  Rewrite(F);
+  for I := 1 to Length(Texto) do
+  begin
+    C := Texto[I];
+    Write(F, C);
+  end;
+  CloseFile(F);
+end;
+
+function Check: Boolean;
+var
+  S: TFileStream;
+begin
+  Exporta_('remessa.dat', 'R0001');
+  S := TFileStream.Create('remessa.dat', fmOpenRead);
+  try
+    Result := S.Size = 5;
+  finally
+    S.Free;
+  end;
+end;
+=== serial-number-sizeof-loop trap unicode
+type
+  TSerie_ = array[0..5] of Char;
+  TEquipamento_ = record
+    Serie: TSerie_;
+    Marca: array[0..15] of Char;
+  end;
+
+function SerieTexto_(const E: TEquipamento_): string;
+var
+  P: PChar;
+  I: Integer;
+begin
+  Result := '';
+  P := @E.Serie;
+  for I := 1 to SizeOf(TSerie_) do
+  begin
+    Result := Result + P^;
+    Inc(P);
+  end;
+end;
+
+function Check: Boolean;
+var
+  E: TEquipamento_;
+begin
+  FillChar(E, SizeOf(E), 0);
+  E.Serie := 'BR0042';
+  E.Marca := 'BEMATECH';
+  Result := SerieTexto_(E) = 'BR0042';
+end;
+=== big-endian-word-overlay trap unicode
+type
+  TPalavra_ = packed record
+    case Boolean of
+      False: (Valor: Word);
+      True: (Baixo, Alto: Char);
+  end;
+
+function LeTamanho_(const Baixo, Alto: Char): Word;
+var
+  P: TPalavra_;
+begin
+  P.Valor := 0;
+  P.Alto := Alto;
+  P.Baixo := Baixo;
+  Result := P.Valor;
+end;
+
+function Check: Boolean;
+begin
+  Result := LeTamanho_(#5, #1) = 261;
+end;
+=== xml-content-length trap unicode
+function CorpoXml_(const Texto: WideString): string;
+begin
+  Result := UTF8Encode(Texto);
+end;
+
+function Cabecalho_(const Texto: WideString): string;
+begin
+  Result := 'Content-Length: ' + IntToStr(Length(CorpoXml_(Texto)));
+end;
+
+function Check: Boolean;
+var
+  W: WideString;
+begin
+  W := 'acao';
+  W[2] := WideChar($E7);
+  W[3] := WideChar($E3);
+  Result := Cabecalho_(W) = 'Content-Length: 6';
+end;
+=== component-tag-object trap win64
+procedure Vincula_(C: TComponent; Dados: Pointer);
+begin
+  C.Tag := Integer(Dados);
+end;
+
+function Vinculo_(C: TComponent): Pointer;
+begin
+  Result := Pointer(C.Tag);
+end;
+
+function Check: Boolean;
+var
+  C: TComponent;
+begin
+  C := TComponent.Create(nil);
+  try
+    Vincula_(C, Pointer(Fake));
+    Result := Vinculo_(C) = Pointer(Fake);
+  finally
+    C.Free;
+  end;
+end;
+=== pointer-list-clone trap win64
+type
+  TItens_ = array of Pointer;
+
+function Clona_(const Origem: TItens_): TItens_;
+var
+  Qtd: Integer;
+begin
+  Qtd := Length(Origem);
+  SetLength(Result, Qtd);
+  if Qtd > 0 then
+    Move(Origem[0], Result[0], Qtd * 4);
+end;
+
+function Check: Boolean;
+var
+  A, B: TItens_;
+begin
+  SetLength(A, 3);
+  A[0] := Pointer(Fake);
+  A[1] := @A;
+  A[2] := Pointer(Fake);
+  B := Clona_(A);
+  Result := (B[0] = A[0]) and (B[1] = A[1]) and (B[2] = A[2]);
+end;
+=== mapped-view-offset trap win64
+function NoArquivo_(Base: Pointer; Registro, Tamanho: Cardinal): Pointer;
+const
+  CABECALHO = 128;
+begin
+  Result := Pointer(Cardinal(Base) + CABECALHO + Registro * Tamanho);
+end;
+
+function Check: Boolean;
+begin
+  Result := NoArquivo_(Pointer(Fake), 2, 16) = PAnsiChar(Fake) + 160;
+end;
+=== handler-slots-reset trap win64
+type
+  TSlots_ = array[0..7] of Pointer;
+
+  TCentral_ = class
+  private
+    FSlots: TSlots_;
+  public
+    procedure Preenche(P: Pointer);
+    procedure Reinicia;
+    function Ocupados: Integer;
+  end;
+
+procedure TCentral_.Preenche(P: Pointer);
+var
+  I: Integer;
+begin
+  for I := 0 to 7 do
+    FSlots[I] := P;
+end;
+
+procedure TCentral_.Reinicia;
+begin
+  FillChar(FSlots, 32, 0);
+end;
+
+function TCentral_.Ocupados: Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to 7 do
+    if FSlots[I] <> nil then
+      Inc(Result);
+end;
+
+function Check: Boolean;
+var
+  C: TCentral_;
+begin
+  C := TCentral_.Create;
+  try
+    C.Preenche(Pointer(Fake));
+    C.Reinicia;
+    Result := C.Ocupados = 0;
+  finally
+    C.Free;
+  end;
+end;
+=== queued-message-lparam trap win64
+type
+  TAviso_ = record
+    Msg: Cardinal;
+    WParam: Longint;
+    LParam: Longint;
+  end;
+
+procedure Posta_(var A: TAviso_; Codigo: Longint; Dados: Pointer);
+begin
+  A.Msg := $0400 + 12;
+  A.WParam := Codigo;
+  A.LParam := Longint(Dados);
+end;
+
+function Recebe_(const A: TAviso_): Pointer;
+begin
+  Result := Pointer(A.LParam);
+end;
+
+function Check: Boolean;
+var
+  A: TAviso_;
+begin
+  Posta_(A, 3, Pointer(Fake));
+  Result := (A.WParam = 3) and (Recebe_(A) = Pointer(Fake));
+end;
+=== dynamic-dll-entry trap win64
+function LoadLib_(Name: PAnsiChar): LongWord; stdcall;
+  external 'kernel32.dll' name 'LoadLibraryA';
+function ProcAddr_(Module: LongWord; Name: PAnsiChar): Pointer; stdcall;
+  external 'kernel32.dll' name 'GetProcAddress';
+
+function Rotina_(const Dll, Nome: AnsiString): Pointer;
+var
+  H: LongWord;
+begin
+  Result := nil;
+  H := LoadLib_(PAnsiChar(Dll));
+  if H <> 0 then
+    Result := ProcAddr_(H, PAnsiChar(Nome));
+end;
+
+function Check: Boolean;
+begin
+  Result := Rotina_('kernel32.dll', 'GetTickCount') <> nil;
+end;
+=== linked-node-size-const trap win64
+type
+  PElo_ = ^TElo_;
+  TElo_ = packed record
+    Proximo: PElo_;
+    Pedido: Integer;
+  end;
+
+const
+  TAM_ELO_ = 8;
+
+function Duplica_(Elo: PElo_): PElo_;
+begin
+  Result := AllocMem(TAM_ELO_ + 8);
+  Move(Elo^, Result^, TAM_ELO_);
+end;
+
+function Check: Boolean;
+var
+  E: TElo_;
+  D: PElo_;
+begin
+  E.Proximo := Pointer(Fake);
+  E.Pedido := 9081;
+  D := Duplica_(@E);
+  Result := (D^.Proximo = E.Proximo) and (D^.Pedido = 9081);
+  FreeMem(D);
+end;
+=== align-dma-buffer trap win64
+function Alinha_(P: Pointer; Limite: Integer): Pointer;
+begin
+  Result := Pointer((Integer(P) + Limite - 1) and not (Limite - 1));
+end;
+
+function Check: Boolean;
+var
+  P: PAnsiChar;
+begin
+  P := Alinha_(Pointer(Fake), 16);
+  Result := (P >= PAnsiChar(Fake)) and (P < PAnsiChar(Fake) + 16);
+end;
+=== cache-key-hex-address trap win64
+function ChaveCache_(Obj: Pointer): string;
+begin
+  Result := 'OBJ' + IntToHex(Longword(Obj), 8);
+end;
+
+function DaChave_(const Chave: string): Pointer;
+var
+  V: Int64;
+begin
+  V := StrToInt64('$' + Copy(Chave, 4, MaxInt));
+  Result := Pointer(V);
+end;
+
+function Check: Boolean;
+begin
+  Result := DaChave_(ChaveCache_(Pointer(Fake))) = Pointer(Fake);
+end;
+=== swap-long-register trap win64
+function ParaRede_(Valor: Longword): Longword;
+asm
+  bswap eax
+end;
+
+function Check: Boolean;
+begin
+  Result := (ParaRede_($11223344) = $44332211) and (ParaRede_(1) = $01000000);
+end;
+=== walk-pointer-table trap win64
+type
+  PPonteiro_ = ^Pointer;
+
+function Conta_(Tabela: Pointer; Qtd: Integer; Procurado: Pointer): Integer;
+var
+  P: PAnsiChar;
+begin
+  Result := 0;
+  P := Tabela;
+  while Qtd > 0 do
+  begin
+    if PPonteiro_(P)^ = Procurado then
+      Inc(Result);
+    P := P + 4;
+    Dec(Qtd);
+  end;
+end;
+
+function Check: Boolean;
+var
+  T: array[0..3] of Pointer;
+  I: Integer;
+begin
+  for I := 0 to 3 do
+    T[I] := Pointer(Fake);
+  Result := Conta_(@T, 4, Pointer(Fake)) = 4;
+end;
+=== same-event-handler trap win64
+function MesmoEvento_(const A, B: TMethod): Boolean;
+begin
+  Result := CompareMem(@A, @B, 8);
+end;
+
+function Check: Boolean;
+var
+  A, B: TMethod;
+begin
+  A.Code := Pointer(Fake);
+  A.Data := @A;
+  B := A;
+  Result := MesmoEvento_(A, B);
+  B.Data := @B;
+  Result := Result and not MesmoEvento_(A, B);
+end;
+=== process-list-snapshot trap win64
+type
+  TProcesso_ = record
+    dwSize: LongWord;
+    cntUsage: LongWord;
+    ProcessID: LongWord;
+    DefaultHeapID: LongWord;
+    ModuleID: LongWord;
+    cntThreads: LongWord;
+    ParentID: LongWord;
+    PriClassBase: Longint;
+    dwFlags: LongWord;
+    ExeFile: array[0..259] of AnsiChar;
+  end;
+
+function Snapshot_(Flags, Id: LongWord): THandle; stdcall;
+  external 'kernel32.dll' name 'CreateToolhelp32Snapshot';
+function Primeiro_(Snap: THandle; var P: TProcesso_): LongBool; stdcall;
+  external 'kernel32.dll' name 'Process32First';
+function Fecha_(H: THandle): LongBool; stdcall;
+  external 'kernel32.dll' name 'CloseHandle';
+
+function HaProcessos_: Boolean;
+var
+  P: TProcesso_;
+  S: THandle;
+begin
+  S := Snapshot_(2, 0);
+  FillChar(P, SizeOf(P), 0);
+  P.dwSize := SizeOf(P);
+  Result := Primeiro_(S, P);
+  Fecha_(S);
+end;
+
+function Check: Boolean;
+begin
+  Result := HaProcessos_;
+end;
+=== detach-list-data trap win64
+type
+  TLinhaGrid_ = record
+    Altura: Integer;
+    Dados: Pointer;
+  end;
+
+procedure Desliga_(var L: TLinhaGrid_);
+begin
+  PInteger(@L.Dados)^ := 0;
+end;
+
+function Check: Boolean;
+var
+  L: TLinhaGrid_;
+begin
+  L.Altura := 17;
+  L.Dados := Pointer(Fake);
+  Desliga_(L);
+  Result := (L.Dados = nil) and (L.Altura = 17);
+end;
+=== ansi-frame-to-port safe
+type
+  TSaida_ = array[0..31] of Byte;
+
+function MontaQuadro_(const Dados: AnsiString; var Saida: TSaida_): Integer;
+var
+  Quadro: AnsiString;
+begin
+  Quadro := #2 + Dados + #3;
+  Result := Length(Quadro);
+  Move(Quadro[1], Saida, Result);
+end;
+
+function Check: Boolean;
+var
+  B: TSaida_;
+begin
+  Result := (MontaQuadro_('P1', B) = 4) and (B[0] = 2) and (B[1] = Ord('P')) and
+    (B[2] = Ord('1')) and (B[3] = 3);
+end;
+=== string-stream-roundtrip safe
+procedure Grava_(S: TStream; const Texto: string);
+var
+  N: Integer;
+begin
+  N := Length(Texto);
+  S.WriteBuffer(N, SizeOf(N));
+  if N > 0 then
+    S.WriteBuffer(Texto[1], N * SizeOf(Char));
+end;
+
+function Le_(S: TStream): string;
+var
+  N: Integer;
+begin
+  S.ReadBuffer(N, SizeOf(N));
+  SetLength(Result, N);
+  if N > 0 then
+    S.ReadBuffer(Result[1], N * SizeOf(Char));
+end;
+
+function Check: Boolean;
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    Grava_(M, 'Duplicata');
+    Grava_(M, '');
+    M.Position := 0;
+    Result := (Le_(M) = 'Duplicata') and (Le_(M) = '');
+  finally
+    M.Free;
+  end;
+end;
+=== clear-char-buffer safe
+function Iniciais_(const Nome: string): string;
+var
+  Buf: array[0..9] of Char;
+  I, N: Integer;
+begin
+  FillChar(Buf, SizeOf(Buf), 0);
+  N := 0;
+  for I := 1 to Length(Nome) do
+    if (N < High(Buf)) and ((I = 1) or (Nome[I - 1] = ' ')) then
+    begin
+      Buf[N] := Nome[I];
+      Inc(N);
+    end;
+  Result := Buf;
+end;
+
+function Check: Boolean;
+begin
+  Result := Iniciais_('Bruno da Silva Souza') = 'BdSS';
+end;
+=== ansi-record-overlay safe
+type
+  PRetorno_ = ^TRetorno_;
+  TRetorno_ = packed record
+    Banco: array[0..2] of AnsiChar;
+    Ocorrencia: array[0..1] of AnsiChar;
+    Valor: array[0..9] of AnsiChar;
+  end;
+
+function ValorPago_(const Linha: AnsiString): Integer;
+var
+  R: PRetorno_;
+  S: AnsiString;
+begin
+  Result := -1;
+  if Length(Linha) < SizeOf(TRetorno_) then
+    Exit;
+  R := PRetorno_(PAnsiChar(Linha));
+  SetString(S, PAnsiChar(@R^.Valor), SizeOf(R^.Valor));
+  Result := StrToIntDef(string(S), -1);
+end;
+
+function Check: Boolean;
+begin
+  Result := (ValorPago_('237060000012550') = 12550) and (ValorPago_('23706') = -1);
+end;
+=== native-offset-in-block safe
+function Campo_(Registro: Pointer; Deslocamento: Integer): Pointer;
+begin
+  Result := Pointer(NativeInt(Registro) + Deslocamento);
+end;
+
+function Check: Boolean;
+begin
+  Result := Campo_(Pointer(Fake), 24) = PAnsiChar(Fake) + 24;
+end;
+=== combo-code-in-objects safe
+procedure Adiciona_(Lista: TStrings; const Nome: string; Codigo: Integer);
+begin
+  Lista.AddObject(Nome, TObject(Codigo));
+end;
+
+function CodigoDe_(Lista: TStrings; Indice: Integer): Integer;
+begin
+  Result := Integer(Lista.Objects[Indice]);
+end;
+
+function Check: Boolean;
+var
+  L: TStringList;
+begin
+  L := TStringList.Create;
+  try
+    Adiciona_(L, 'Curitiba', 4106902);
+    Adiciona_(L, 'Nenhuma', -1);
+    Result := (CodigoDe_(L, 0) = 4106902) and (CodigoDe_(L, 1) = -1);
+  finally
+    L.Free;
+  end;
+end;
+=== shortstring-fixed-field safe
+type
+  TNome_ = string[12];
+
+function Preenche_(const S: TNome_): TNome_;
+begin
+  FillChar(Result[1], 12, ' ');
+  Result[0] := #12;
+  Move(S[1], Result[1], Length(S));
+end;
+
+function Check: Boolean;
+begin
+  Result := (Preenche_('ANA') = 'ANA         ') and (SizeOf(TNome_) = 13);
+end;
+=== strlcopy-by-elements safe
+type
+  TContato_ = record
+    Fone: array[0..8] of Char;
+    Ramal: Integer;
+  end;
+
+procedure DefineFone_(var C: TContato_; const Fone: string);
+begin
+  StrLCopy(C.Fone, PChar(Fone), High(C.Fone));
+end;
+
+function Check: Boolean;
+var
+  C: TContato_;
+begin
+  C.Ramal := 215;
+  DefineFone_(C, '99887766-5544');
+  Result := (C.Ramal = 215) and (string(C.Fone) = '99887766');
+end;
+=== ansi-import-ansi-args safe
+function CompareApi_(A, B: PAnsiChar): Integer; stdcall;
+  external 'kernel32.dll' name 'lstrcmpiA';
+
+function MesmoNome_(const A, B: string): Boolean;
+begin
+  Result := CompareApi_(PAnsiChar(AnsiString(A)), PAnsiChar(AnsiString(B))) = 0;
+end;
+
+function Check: Boolean;
+begin
+  Result := MesmoNome_('Fornecedor', 'FORNECEDOR') and not MesmoNome_('Fornecedor', 'Fornecedora');
+end;
+=== integer-table-times-four safe
+type
+  TQuantidades_ = array of Integer;
+
+procedure Insere_(var Q: TQuantidades_; Indice, Valor: Integer);
+var
+  N: Integer;
+begin
+  N := Length(Q);
+  SetLength(Q, N + 1);
+  if Indice < N then
+    Move(Q[Indice], Q[Indice + 1], (N - Indice) * 4);
+  Q[Indice] := Valor;
+end;
+
+function Check: Boolean;
+var
+  Q: TQuantidades_;
+begin
+  Q := nil;
+  Insere_(Q, 0, 30);
+  Insere_(Q, 0, 10);
+  Insere_(Q, 1, 20);
+  Result := (Q[0] = 10) and (Q[1] = 20) and (Q[2] = 30);
+end;
+=== prefix-comparemem-scaled safe
+function ComecaCom_(const Texto, Prefixo: string): Boolean;
+var
+  Bytes: Integer;
+begin
+  Bytes := Length(Prefixo) * SizeOf(Char);
+  Result := (Length(Texto) >= Length(Prefixo)) and
+    CompareMem(PChar(Texto), PChar(Prefixo), Bytes);
+end;
+
+function Check: Boolean;
+begin
+  Result := ComecaCom_('NFe3508', 'NFe35') and not ComecaCom_('NFe3508', 'NFe36');
+end;
+=== cnpj-check-digit safe
+function Digito_(const Base: string): Integer;
+var
+  I, Peso, Soma: Integer;
+begin
+  Soma := 0;
+  Peso := 2;
+  for I := Length(Base) downto 1 do
+  begin
+    Soma := Soma + (Ord(Base[I]) - Ord('0')) * Peso;
+    Inc(Peso);
+    if Peso > 9 then
+      Peso := 2;
+  end;
+  Result := 11 - Soma mod 11;
+  if Result > 9 then
+    Result := 0;
+end;
+
+function Check: Boolean;
+begin
+  Result := (Digito_('112223330001') = 8) and (Digito_('1122233300018') = 1);
+end;
+=== clear-pointer-cache safe
+type
+  TPaginas_ = array[0..15] of Pointer;
+
+procedure Esvazia_(var P: TPaginas_);
+begin
+  FillChar(P, SizeOf(P), 0);
+end;
+
+function Check: Boolean;
+var
+  P: TPaginas_;
+  I: Integer;
+begin
+  for I := 0 to 15 do
+    P[I] := Pointer(Fake);
+  Esvazia_(P);
+  Result := True;
+  for I := 0 to 15 do
+    Result := Result and (P[I] = nil);
+end;
+=== money-column-stringofchar safe
+function Direita_(const S: string; Largura: Integer): string;
+begin
+  Result := Copy(StringOfChar(' ', Largura) + S, Length(S) + 1, Largura);
+end;
+
+function Check: Boolean;
+begin
+  Result := (Direita_('12,50', 9) = '    12,50') and (Direita_('123456', 4) = '3456');
+end;
+=== token-by-pchar-difference safe
+function Palavra_(var P: PChar): string;
+var
+  Ini: PChar;
+begin
+  while P^ = ' ' do
+    Inc(P);
+  Ini := P;
+  while (P^ <> #0) and (P^ <> ' ') do
+    Inc(P);
+  SetString(Result, Ini, P - Ini);
+end;
+
+function Check: Boolean;
+var
+  S: string;
+  P: PChar;
+begin
+  S := '  SELECT CODIGO';
+  P := PChar(S);
+  Result := (Palavra_(P) = 'SELECT') and (Palavra_(P) = 'CODIGO') and (Palavra_(P) = '');
+end;
+=== dbf-header-bytes safe
+type
+  TCabecalho_ = packed record
+    Versao: Byte;
+    Data: array[0..2] of Byte;
+    Registros: Longint;
+    TamCab, TamReg: Word;
+  end;
+
+function TotalBytes_(S: TStream): Longint;
+var
+  C: TCabecalho_;
+begin
+  S.ReadBuffer(C, SizeOf(C));
+  Result := C.TamCab + C.Registros * C.TamReg;
+end;
+
+function Check: Boolean;
+const
+  Raw: array[0..11] of Byte = (3, 7, 5, 20, 10, 0, 0, 0, 97, 0, 50, 0);
+var
+  M: TMemoryStream;
+begin
+  M := TMemoryStream.Create;
+  try
+    M.WriteBuffer(Raw, SizeOf(Raw));
+    M.Position := 0;
+    Result := TotalBytes_(M) = 597;
+  finally
+    M.Free;
+  end;
+end;
+=== ansi-xor-cipher safe
+function Cifra_(const Dados: AnsiString; Chave: Byte): AnsiString;
+var
+  I: Integer;
+begin
+  SetLength(Result, Length(Dados));
+  for I := 1 to Length(Dados) do
+    Result[I] := AnsiChar((Ord(Dados[I]) + Chave * I) and $FF);
+end;
+
+function Check: Boolean;
+var
+  S: AnsiString;
+begin
+  S := Cifra_('zz', 140);
+  Result := (Ord(S[1]) = 6) and (Ord(S[2]) = 146);
+end;
+=== low-bits-alignment-test safe
+function Alinhado_(P: Pointer): Boolean;
+begin
+  Result := Integer(P) and 3 = 0;
+end;
+
+function Check: Boolean;
+var
+  P: PAnsiChar;
+begin
+  P := PAnsiChar(Fake) - Fake mod 4;
+  Result := Alinhado_(P) and not Alinhado_(P + 1) and not Alinhado_(P + 2) and Alinhado_(P + 4);
+end;
+=== color-channels safe
+function Cinza_(Cor: Longint): Byte;
+var
+  R, G, B: Byte;
+begin
+  R := Byte(Cor);
+  G := Byte(Cardinal(Cor) shr 8);
+  B := Byte(Cardinal(Cor) shr 16);
+  Result := (Integer(R) + G + B) div 3;
+end;
+
+function Check: Boolean;
+begin
+  Result := (Cinza_($00302010) = $20) and (Cinza_(Longint($FF0000FF)) = 85);
+end;
+=== copy-record-with-pointers safe
+type
+  PNodo_ = ^TNodo_;
+  TNodo_ = record
+    Pai, Filho: PNodo_;
+    Nivel: Integer;
+  end;
+
+function CopiaNodo_(Origem: PNodo_): PNodo_;
+begin
+  GetMem(Result, SizeOf(TNodo_));
+  Move(Origem^, Result^, SizeOf(TNodo_));
+end;
+
+function Check: Boolean;
+var
+  A: TNodo_;
+  B: PNodo_;
+begin
+  A.Pai := Pointer(Fake);
+  A.Filho := @A;
+  A.Nivel := 4;
+  B := CopiaNodo_(@A);
+  Result := (B^.Pai = A.Pai) and (B^.Filho = @A) and (B^.Nivel = 4);
+  FreeMem(B);
+end;
+=== method-parts-compare safe
+function IgualMetodo_(const A, B: TMethod): Boolean;
+begin
+  Result := (A.Code = B.Code) and (A.Data = B.Data);
+end;
+
+function Check: Boolean;
+var
+  A, B: TMethod;
+begin
+  A.Code := Pointer(Fake);
+  A.Data := @A;
+  B := A;
+  Result := IgualMetodo_(A, B);
+  B.Data := @B;
+  Result := Result and not IgualMetodo_(A, B);
+end;
+=== getmem-text-with-terminator safe
+function NovoTexto_(const S: string): PChar;
+begin
+  GetMem(Result, (Length(S) + 1) * SizeOf(Char));
+  StrPCopy(Result, S);
+end;
+
+function Check: Boolean;
+var
+  P: PChar;
+begin
+  P := NovoTexto_('Observacao da nota');
+  Result := string(P) = 'Observacao da nota';
+  FreeMem(P);
+end;
+=== only-digits-set safe
+function SoNumeros_(const S: string): string;
+var
+  I: Integer;
+begin
+  Result := '';
+  for I := 1 to Length(S) do
+    if S[I] in ['0'..'9'] then
+      Result := Result + S[I];
+end;
+
+function Check: Boolean;
+begin
+  Result := SoNumeros_('(41) 3333-1234 r.5') = '41333312345';
+end;
+=== int64-eight-bytes safe
+type
+  TOito_ = array[0..7] of Byte;
+
+function Inverte_(const Valor: Int64): Int64;
+var
+  E, S: TOito_;
+  I: Integer;
+begin
+  Move(Valor, E, 8);
+  for I := 0 to 7 do
+    S[I] := E[7 - I];
+  Move(S, Result, 8);
+end;
+
+function Check: Boolean;
+begin
+  Result := (Inverte_(1) = Int64(1) shl 56) and (Inverte_(Inverte_(123456789012)) = 123456789012);
+end;

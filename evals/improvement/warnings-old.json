@@ -1,0 +1,502 @@
+{
+ "traps": 36,
+ "found": 24,
+ "safe": 24,
+ "false_alarms": 9,
+ "snippets": [
+  {
+   "name": "balanca-send-command",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "label-zero-terminated-stream",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "riff-chunk-tag-reader",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "cnab-header-overlay",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "blank-print-line",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "product-code-strlcopy",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count",
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "receipt-text-sum",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "file-attributes-import",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "dos-printer-oem-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "modbus-crc-bytearray",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "tree-item-text-copy",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count",
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "zero-pad-move",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "binary-key-from-integer",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "legacy-password-shift",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "zip-signature-test",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "same-key-comparemem",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "csv-field-by-address",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "log-read-in-chunks",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "export-file-of-char",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "serial-number-sizeof-loop",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "big-endian-word-overlay",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "xml-content-length",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "component-tag-object",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "pointer-list-clone",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-stride"
+   ],
+   "right": true
+  },
+  {
+   "name": "mapped-view-offset",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "handler-slots-reset",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "queued-message-lparam",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "dynamic-dll-entry",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "linked-node-size-const",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "align-dma-buffer",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "cache-key-hex-address",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "swap-long-register",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "inline-asm"
+   ],
+   "right": true
+  },
+  {
+   "name": "walk-pointer-table",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "same-event-handler",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "process-list-snapshot",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "detach-list-data",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "ansi-frame-to-port",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage",
+    "char-count"
+   ],
+   "right": false
+  },
+  {
+   "name": "string-stream-roundtrip",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "string-bytes"
+   ],
+   "right": false
+  },
+  {
+   "name": "clear-char-buffer",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "ansi-record-overlay",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage",
+    "char-count"
+   ],
+   "right": false
+  },
+  {
+   "name": "native-offset-in-block",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "combo-code-in-objects",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "shortstring-fixed-field",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "strlcopy-by-elements",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "ansi-import-ansi-args",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "integer-table-times-four",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "prefix-comparemem-scaled",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-count"
+   ],
+   "right": false
+  },
+  {
+   "name": "cnpj-check-digit",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "clear-pointer-cache",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "money-column-stringofchar",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "token-by-pchar-difference",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "dbf-header-bytes",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "ansi-xor-cipher",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "low-bits-alignment-test",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "color-channels",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "copy-record-with-pointers",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "method-parts-compare",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "getmem-text-with-terminator",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "only-digits-set",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "int64-eight-bytes",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  }
+ ]
+}

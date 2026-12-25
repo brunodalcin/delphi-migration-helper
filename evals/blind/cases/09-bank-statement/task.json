@@ -1,0 +1,4 @@
+{
+  "main_unit": "BankStatement",
+  "contract": "Imports the statement file of the bank: lines of 60 characters in Windows-1252 that end in CR LF, with record 0 (account and opening balance), records 1 (date, description, value) and record 9 (closing balance), of any number of lines. ExportLedger writes the movements for the accounting system: 71 bytes of Windows-1252 text and CR LF per movement. Both formats must stay as they are. Public routine names and signatures stay."
+}

@@ -1,0 +1,953 @@
+{
+ "traps": 80,
+ "found": 36,
+ "safe": 40,
+ "false_alarms": 14,
+ "snippets": [
+  {
+   "name": "note-to-stream",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "mask-card",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "price-record-size",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "scale-lrc",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "archive-signature",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "printer-code-table",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "shift-password",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "label-field-copy",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count",
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "name-pool",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "import-text-length",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "import-version-struct",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "dos-report-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "journal-blockwrite",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "typed-file-of-char",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "memory-to-string",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "adler-of-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "short-frame-status",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "currency-sign-lines",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "content-length",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "token-by-address",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "header-into-string",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "read-line-from-stream",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "same-serial",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "riff-start",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "four-letter-code",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "stored-key-hex",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "url-escape",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": true
+  },
+  {
+   "name": "variant-to-sql",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "log-arguments",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "published-kind",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "pad-by-reference",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": true
+  },
+  {
+   "name": "send-to-port",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "text-from-bytes",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "counted-string-reader",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "string-bytes"
+   ],
+   "right": true
+  },
+  {
+   "name": "attachment-text-stream",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "blank-address-record",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "cipher-key-setup",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "raw-bytes-to-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "offset-in-buffer",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "pchar-step"
+   ],
+   "right": true
+  },
+  {
+   "name": "duplicate-text",
+   "kind": "trap",
+   "breaks": "unicode",
+   "rules": [
+    "char-count"
+   ],
+   "right": true
+  },
+  {
+   "name": "tag-pointer",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "align-sample-buffer",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "measure-file-record",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "extended-size"
+   ],
+   "right": true
+  },
+  {
+   "name": "long-document-number",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "swap-bytes-inline",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "inline-asm"
+   ],
+   "right": true
+  },
+  {
+   "name": "scaled-division",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "inline-asm"
+   ],
+   "right": true
+  },
+  {
+   "name": "handler-slot",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "pointer-table-step",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "library-handle-field",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "carved-node-pool",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "cell-overlay",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "truncate-by-control-word",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "header-with-owner",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": true
+  },
+  {
+   "name": "address-as-text-key",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "own-message-record",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "own-system-info",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "extended-parts",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "grow-pointer-table",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "swap-shared-item",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "chunked-memory-stream",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "walk-with-param",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": true
+  },
+  {
+   "name": "export-folder",
+   "kind": "trap",
+   "breaks": "win64",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "average-price",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "clamp-reading",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "export-amount",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "month-title",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "centre-panel",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "fast-list-sum",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [
+    "list-type"
+   ],
+   "right": true
+  },
+  {
+   "name": "money-to-string",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "compiler-ladder",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "probe-file",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "folder-total",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "adapter-with-counter",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "once-only-create",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "pack-blob",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "leak-watch",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "cheque-digits",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "constant-thunk",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "object-size-slot",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "safe-truncate",
+   "kind": "trap",
+   "breaks": "delphi",
+   "rules": [],
+   "right": false
+  },
+  {
+   "name": "receipt-to-stream",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "wipe-secret",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-count"
+   ],
+   "right": false
+  },
+  {
+   "name": "only-digits",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "initial-counters",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "bank-line-record",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-count"
+   ],
+   "right": false
+  },
+  {
+   "name": "dbf-field-name",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "column-padding",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "word-scan",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "station-name-copy",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "heap-text-copy",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "settings-in-stream",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "tax-id-digit",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "body-in-utf8",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "narrow-import",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "where-am-i",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "same-block",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "picture-kind",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "filter-quoting",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "rotate-letters",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": false
+  },
+  {
+   "name": "contact-file",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "answer-from-memory",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "ansi-codepage"
+   ],
+   "right": false
+  },
+  {
+   "name": "quote-mark-csv",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "hex-dump-line",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "char-as-byte"
+   ],
+   "right": false
+  },
+  {
+   "name": "numbers-in-list",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "wide-tag",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "distance-in-buffer",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "generic-array-step",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "event-swap",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "is-aligned",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-cast"
+   ],
+   "right": false
+  },
+  {
+   "name": "close-file-handle",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "invoice-tolerance",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "undo-chain",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "pointer-layout"
+   ],
+   "right": false
+  },
+  {
+   "name": "high-product",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [
+    "inline-asm"
+   ],
+   "right": false
+  },
+  {
+   "name": "order-id-in-objects",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "split-stamp",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "share-count",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "parse-with-settings",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "yes-no-setting",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "counting-stream",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  },
+  {
+   "name": "background-total",
+   "kind": "safe",
+   "breaks": null,
+   "rules": [],
+   "right": true
+  }
+ ]
+}

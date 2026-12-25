@@ -1,0 +1,4 @@
+{
+  "main_unit": "DispatchQueue",
+  "contract": "Queue of delivery jobs: NextJob takes the highest priority first, and among equals the one added first. CountJobsWith counts the titles that contain a text, without regard to case or to the accents of Western European letters; every other character only matches itself. A job may have an owner, a pointer that comes back unchanged. The queue file is shared with the old version: same bytes, with titles in Windows-1252, and old files must load. Public routine names and signatures stay."
+}

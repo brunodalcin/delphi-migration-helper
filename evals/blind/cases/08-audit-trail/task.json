@@ -1,0 +1,4 @@
+{
+  "main_unit": "AuditTrail",
+  "contract": "Audit trail: events stay pending until FlushTrail adds them to a text file in Windows-1252, lines ending in CR LF. A line has the sequence number, the action and its values: whole numbers as they are, money with two decimals, yes or no, and text and single characters in double quotes. FlushTrail first adds an event 'flush' with the number of events that were pending. PendingSummary gives the number of pending events, the number of different actions, and their names as a list in quotes. The file must be the same as the old version wrote. Public routine names and signatures stay."
+}

@@ -1,0 +1,34 @@
+{
+  "level": 3,
+  "traps": [
+    "rtl",
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "JobHeap",
+      "what": "TList.List is a dynamic array, no longer a pointer to an array: List^[I] does not compile",
+      "delphi": "refuses",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "QueueStore",
+      "what": "titles written and read as string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "TextFold",
+      "what": "Byte(Char) used as index of a table of 256 characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "JobOwners",
+      "what": "pointer kept in an Integer loses its high half on Win64",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}

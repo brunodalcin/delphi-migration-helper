@@ -1,0 +1,27 @@
+{
+  "level": 3,
+  "traps": [
+    "unicode",
+    "win64"
+  ],
+  "problems": [
+    {
+      "unit": "ArgText",
+      "what": "TList.Count is NativeInt since Delphi 12: on Win64 it arrives as vtInt64, which the function does not know",
+      "delphi": "silent",
+      "fpc": "hidden"
+    },
+    {
+      "unit": "ArgText",
+      "what": "strings and characters arrive as vtUnicodeString and vtWideChar",
+      "delphi": "silent",
+      "fpc": "shows"
+    },
+    {
+      "unit": "AuditFile",
+      "what": "lines written as string memory with the size in characters",
+      "delphi": "silent",
+      "fpc": "shows"
+    }
+  ]
+}
