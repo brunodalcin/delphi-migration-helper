@@ -93,6 +93,8 @@ Always finish in Delphi, with your own data.
 
 - [What we tested, and what we learned](docs/report.md): all studies on one page, also what did not work.
 - [Demo](demo/README.md): a small shop with screens, before and after.
+- [A real system from 2001](https://github.com/brunodalcin/WBS/blob/master/MIGRATION.md), made for internet cafés in Delphi 5 and now
+  running in Delphi 13. Only recompiled, 377 of 524 results stay the same. Migrated, all 524 do. The BDE part was done apart from the server.
 - [Patches](evals/turbopack/README.md) for SysTools and PowerPDF, which compile in Delphi 13 and give wrong results.
 - `python evals/check_all.py` repeats our checks. It needs only Python, Git and Free Pascal.
 
