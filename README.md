@@ -30,7 +30,7 @@ correct them, propose changes for your approval, and build and run the result in
 - **Not a full proof:** only the first study met, alone, the rule that we fixed before it. In the newest it was 31 against 26 of 32 (p = 0.25).
 - **Most of the help is `build`.** With that tool alone it was 68 of 72, and 65 of 72 with the whole server. That is no real difference.
 - **`analyze` misses traps.** In the newest programs it warned about 63 of 79 units with a problem, and about 4 of 121 without one.
-- **Why Haiku:** a stronger model, Sonnet, solves nearly all of these programs alone, so they cannot show a gain. [Comparison](evals/README.md)
+- **We measure with Haiku 5.5,** and these results are only about it. We do not claim the same gain for other models.
 
 Claude wrote the programs too, and they are made up. [Rules, data and limits](evals/delphi-first/README.md).
 
