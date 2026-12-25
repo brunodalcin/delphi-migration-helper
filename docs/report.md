@@ -6,11 +6,10 @@ December 2026, with Delphi 13 Community Edition and Free Pascal 3.2.2. Each answ
 |---|---|
 | Does the server help? | **Probably, with a small model.** In three studies with Haiku, 123 of 132 migrations work with it and 84 of 132 without. We added them up after seeing the data. Alone, only the first study met its rule. [Newest study](../evals/delphi-first/README.md) |
 | What in it helps? | **Building in Delphi.** With only the tool `build`, 68 of 72 work, and 65 of 72 with the whole server. The rest has no proven value. [Same study](../evals/delphi-first/README.md) |
-| Why measure with Haiku? | Sonnet, which is stronger, solves nearly all of these programs alone. We do not claim that the server helps it. [Comparison](../evals/README.md) |
+| Which model do we measure with? | Claude Haiku 5.5. The results are about it, and we do not claim the same gain for other models |
 | Is it faster or cheaper? | **No.** In the newest study a migration cost $0.36 with the server and $0.14 without |
-| Can Claude migrate a real library? | Sonnet: Abbrevia, PowerPDF and SysTools, yes, but SysTools only after it read Delphi's errors. [Study](../evals/results/README.md) |
-| And a smaller model? | **Not a library.** None of Haiku's 9 migrations of Abbrevia works in Delphi 13. [Study](../evals/models/README.md) |
-| And a program with screens and a database? | 2 of 2 work with `build`, 0 of 2 without it. All 4 work after one round of Delphi's messages. [Study](../evals/registration/README.md) |
+| Can Haiku migrate a real library? | **No.** None of its 9 migrations of Abbrevia works in Delphi 13. [Study](../evals/models/README.md) |
+| And a program with screens and a database? | Older study, with another model: 2 of 2 work with `build`, 0 of 2 without it. All 4 work after one round of Delphi's messages. [Study](../evals/registration/README.md) |
 | Does semantic search (RAG) help? | **No.** Words that Claude chooses found 31 of 40 documents, and semantic search 9. [Study](../evals/retrieval/README.md) |
 
 ## What surprised us
@@ -20,14 +19,13 @@ December 2026, with Delphi 13 Community Edition and Free Pascal 3.2.2. Each answ
   place. With [our patches](../evals/turbopack/README.md) both pass everything. LockBox3 was fine already.
 - **Delphi does not warn.** Our first 20 cases build for Win64 with no error and no warning, except one that does not build. None of
   them works.
-- **Free Pascal is a good first filter and a bad judge.** Of the 7 Sonnet migrations that failed in Delphi, 6 had passed everything
-  there. In the study with 20 programs it was 19 of 25.
+- **Free Pascal is a good first filter and a bad judge.** In the study with 20 programs, 25 migrations failed in Delphi, and 19
+  of them had passed everything there.
 - **More tools can be worse.** With the whole server, Haiku tested more in Free Pascal and built less in Delphi, and it lost 6 of 40 migrations.
   With `build` alone it lost 2. So with Delphi installed the server now shows only `build`, and Haiku lost 1 of 32. Both can be chance.
 - **New warnings hardly helped on new programs.** They went from 74 to 95 of 99 units on programs we had read, and from 60 to 63 of 79 on new ones.
 - **A warning at the start is not enough.** Haiku corrected the unit it was asked to, and left the same trap in two others that `analyze`
   had named. Since the server repeats what is left (`risks_left`), it solves that case 20 times of 20, against 10 before and 14 without a server.
-- **A strong model needs no list of rules.** Sonnet knows them. What helps is to see its own program run in Delphi.
 - **Approval was the weak point in real use.** The Claude desktop app did not show the server's question, so nothing was changed. The
   option `--approval client` leaves the question to the app.
 
